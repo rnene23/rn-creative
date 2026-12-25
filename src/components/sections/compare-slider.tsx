@@ -8,6 +8,9 @@ type CompareImage = { src: string; alt: string; name: string };
 
 type CompareSliderProps = {
   label: string;
+  /** Pixel size shared by both images. The frame takes this shape, so nothing is cropped. */
+  width: number;
+  height: number;
   before: CompareImage;
   after: CompareImage;
   /** Load the images early when the slider is above the fold. */
@@ -20,7 +23,14 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
  * Before/after image comparison. Drag anywhere on the image, or focus the
  * handle and use the arrow keys, Page Up/Down, Home and End.
  */
-export function CompareSlider({ label, before, after, preload = false }: CompareSliderProps) {
+export function CompareSlider({
+  label,
+  width,
+  height,
+  before,
+  after,
+  preload = false,
+}: CompareSliderProps) {
   const [position, setPosition] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -59,7 +69,8 @@ export function CompareSlider({ label, before, after, preload = false }: Compare
   return (
     <div
       ref={frameRef}
-      className="relative aspect-[1088/643] cursor-ew-resize touch-pan-y overflow-hidden rounded-md bg-brand-ink select-none"
+      style={{ aspectRatio: `${width} / ${height}` }}
+      className="relative cursor-ew-resize touch-pan-y overflow-hidden rounded-md bg-brand-ink select-none"
       onPointerDown={(event) => {
         dragging.current = true;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -78,7 +89,7 @@ export function CompareSlider({ label, before, after, preload = false }: Compare
         sizes={sizes}
         preload={preload}
         draggable={false}
-        className="object-cover object-left-top"
+        className="object-cover"
       />
       <div
         className="absolute inset-0"
@@ -91,7 +102,7 @@ export function CompareSlider({ label, before, after, preload = false }: Compare
           sizes={sizes}
           preload={preload}
           draggable={false}
-          className="object-cover object-left-top"
+          className="object-cover"
         />
       </div>
 

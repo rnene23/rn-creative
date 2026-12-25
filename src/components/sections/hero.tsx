@@ -50,6 +50,8 @@ export function Hero() {
           <div className="rounded-lg bg-card p-2 sm:p-4">
             <CompareSlider
               label={hero.compare.label}
+              width={hero.compare.width}
+              height={hero.compare.height}
               before={hero.compare.before}
               after={hero.compare.after}
               preload

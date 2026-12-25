@@ -33,13 +33,16 @@ export const hero = {
   secondaryCta: { label: "Explore my work", href: "/#works" },
   compare: {
     label: "Compare the dark and light versions of the Recova dashboard",
+    // Both screens are 2880x1674. A new file name avoids stale cached resizes.
+    width: 2880,
+    height: 1674,
     before: {
-      src: "/images/recova-customers-dark.jpg",
+      src: "/images/recova-customers-dark-v2.jpg",
       alt: "Recova customers dashboard, dark theme",
       name: "Dark",
     },
     after: {
-      src: "/images/recova-customers-light.jpg",
+      src: "/images/recova-customers-light-v2.jpg",
       alt: "Recova customers dashboard, light theme",
       name: "Light",
     },
