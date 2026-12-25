@@ -11,6 +11,7 @@ import "./globals.css";
 const googleSans = Google_Sans({
   subsets: ["latin"],
   display: "swap",
+  style: ["normal", "italic"],
   variable: "--font-google-sans",
   adjustFontFallback: false,
   fallback: ["system-ui", "arial"],

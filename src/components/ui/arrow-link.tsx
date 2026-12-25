@@ -13,7 +13,7 @@ const arrowLinkVariants = cva(
     variants: {
       size: {
         sm: "h-10 gap-2 pr-1.5 pl-5 text-small",
-        lg: "h-12 gap-3 pr-2 pl-6 text-body",
+        lg: "h-12 gap-3 pr-2 pl-6 text-small",
       },
     },
     defaultVariants: { size: "sm" },

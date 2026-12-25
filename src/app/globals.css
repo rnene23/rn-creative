@@ -57,6 +57,7 @@
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
     --color-subtle-foreground: var(--subtle-foreground);
+    --color-grid-line: var(--grid-line);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -119,6 +120,7 @@
     --muted: #e8e8e8; /* ~ not in the design, neutral step below the page */
     --muted-foreground: #3b3b3b; /* body copy, 9.9:1 on page */
     --subtle-foreground: #636363; /* captions, 5.3:1 on page */
+    --grid-line: #e6e6e6; /* hero background grid */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
     --destructive: oklch(0.577 0.245 27.325);
