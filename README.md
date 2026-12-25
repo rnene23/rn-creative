@@ -98,7 +98,7 @@ Home page: built (hero, works, services, case study, process, contact CTA, secti
 
 Open items (search the code for `TODO`):
 
-- Images: 5 project thumbnails (`src/content/projects.ts`), the case study phone mockup and the cut-out portrait (`src/content/home.ts`)
+- Images: 5 project thumbnails (`src/content/projects.ts`) and the case study phone mockup (`src/content/home.ts`)
 - Real copy for services, process, case study and the two section intros (currently lorem ipsum or reused text from the design)
 - The hero slider compares the Recova dark and light screens; the design shows 3 stages (discovery, wireframe, final)
 - Link targets: "Request my resume", "Case study details", the /work, /about and /contact pages

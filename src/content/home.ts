@@ -97,8 +97,12 @@ export const contactCta = {
   resume: { label: "Request my resume", href: "/#contact" },
   // TODO: mailto: link once the public email address is confirmed.
   primary: { label: siteConfig.cta.label, href: "/#contact" },
-  // TODO: cut-out portrait that sits over the lime R.
-  portrait: null as { src: string; alt: string } | null,
+  // Cut-out portrait (transparent PNG) that stands inside the lime R. Decorative.
+  portrait: { src: "/images/randy-portrait.png", width: 1319, height: 1193 } as {
+    src: string;
+    width: number;
+    height: number;
+  } | null,
 };
 
 /** Sections listed by the side dots, in page order. */
