@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * ("Case study details"). Sizes: sm 40px, md 44px, lg 48px.
  */
 const pillLinkVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       tone: {

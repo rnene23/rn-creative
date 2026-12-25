@@ -20,21 +20,21 @@
     --text-display: clamp(2.75rem, 1.82rem + 3.98vw, 5rem); /* 44px to 80px */
     --text-display--line-height: 1.25; /* 100px at 80px */
     --text-display--letter-spacing: -0.02em; /* ~ */
-    --text-display--font-weight: 500; /* ~ */
+    --text-display--font-weight: 700; /* measured: stroke width matches bold */
 
     --text-heading: clamp(2.25rem, 1.73rem + 2.21vw, 3.5rem); /* 36px to 56px */
     --text-heading--line-height: 1.15; /* ~ */
     --text-heading--letter-spacing: -0.02em; /* ~ */
-    --text-heading--font-weight: 500; /* ~ */
+    --text-heading--font-weight: 700; /* measured: stroke width matches bold */
 
     --text-subheading: clamp(2rem, 1.59rem + 1.77vw, 3rem); /* 32px to 48px */
     --text-subheading--line-height: 1.25; /* 60px at 48px */
     --text-subheading--letter-spacing: -0.01em; /* ~ */
-    --text-subheading--font-weight: 500; /* ~ */
+    --text-subheading--font-weight: 700; /* measured: stroke width matches bold */
 
     --text-title: 1.5rem; /* 24px card titles */
     --text-title--line-height: 1.25;
-    --text-title--font-weight: 500; /* ~ */
+    --text-title--font-weight: 600; /* measured: stroke width matches semibold */
 
     --text-body: 1rem; /* 16px */
     --text-body--line-height: 1.5; /* 24px */

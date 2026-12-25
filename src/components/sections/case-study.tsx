@@ -5,7 +5,7 @@ import { PillLink } from "@/components/ui/pill-link";
 
 export function CaseStudy() {
   return (
-    <section id="case-study" aria-labelledby="case-study-title" className="mt-28 scroll-mt-28">
+    <section id="case-study" aria-labelledby="case-study-title" className="mt-30 scroll-mt-28">
       <div className="mx-auto grid w-[calc(100%-2rem)] max-w-content items-center gap-8 rounded-lg bg-card p-4 sm:p-6 md:grid-cols-[537fr_495fr] md:gap-10">
         <div className="relative aspect-[537/387] overflow-hidden rounded-md bg-muted">
           {caseStudy.image ? (
@@ -29,7 +29,7 @@ export function CaseStudy() {
             <span className="size-1.5 rounded-full bg-brand-lime" aria-hidden="true" />
             {caseStudy.eyebrow}
           </p>
-          <h2 id="case-study-title" className="mt-8 max-w-[26rem] text-subheading">
+          <h2 id="case-study-title" className="mt-6 max-w-[26rem] text-subheading">
             {caseStudy.title}
           </h2>
           <p className="mt-6 max-w-[28rem] text-small leading-5 text-muted-foreground">

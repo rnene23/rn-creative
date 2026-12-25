@@ -23,7 +23,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[52rem] bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:194px_194px] bg-[position:center_top] [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
       />
 
-      <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 text-center md:pt-26">
+      <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 text-center md:pt-28">
         <h1 id="hero-title" className="text-display">
           <span className="md:block">
             {title.lead} <Highlight>{title.highlightOne}</Highlight>

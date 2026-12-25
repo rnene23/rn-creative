@@ -50,14 +50,16 @@ Both are loaded with `next/font/google` (Latin, `display: swap`). Next.js has no
 
 ### Type scale
 
+Heading weights were measured by comparing stroke widths in the design render with our page (bold 700 for display and headings, semibold 600 for card titles). Buttons use semibold.
+
 Each class sets the size, line height and, where listed, the letter spacing and weight. The first three scale fluidly between 375px and 1280px viewports.
 
 | Class | Size | Line height | Letter spacing | Weight | Example in the design |
 | --- | --- | --- | --- | --- | --- |
-| `text-display` | 44px to 80px | 1.25 | -0.02em ~ | 500 ~ | Hero "Designing digital experiences" |
-| `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 500 ~ | "My works", "Design services" |
-| `text-subheading` | 32px to 48px | 1.25 | -0.01em ~ | 500 ~ | Case study title |
-| `text-title` | 24px | 1.25 | | 500 ~ | Card titles ("Product Design") |
+| `text-display` | 44px to 80px | 1.25 | -0.02em ~ | 700 | Hero "Designing digital experiences" |
+| `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 700 | "My works", "Design services" |
+| `text-subheading` | 32px to 48px | 1.25 | -0.01em ~ | 700 | Case study title |
+| `text-title` | 24px | 1.25 | | 600 | Card titles ("Product Design") |
 | `text-body` | 16px | 1.5 | | | Paragraphs |
 | `text-small` | 14px | 1.25 | | | Card copy |
 | `text-caption` | 12px ~ | 1.4 | | | Image captions |

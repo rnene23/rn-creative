@@ -30,7 +30,7 @@ export const hero = {
   intro:
     "I'm Randy Nene, a multidisciplinary designer crafting meaningful digital experiences and expanding my expertise into front-end development to turn my designs into functional digital products.",
   primaryCta: siteConfig.cta,
-  secondaryCta: { label: "Explore my work", href: "/work" },
+  secondaryCta: { label: "Explore my work", href: "/#works" },
   compare: {
     label: "Compare the dark and light versions of the Recova dashboard",
     before: {
@@ -84,8 +84,8 @@ export const caseStudy = {
   title: "Digital Identity Verification App",
   // TODO: placeholder copy from the design.
   body: "Lorem ipsum dolor sit amet consectetur. Turpis ornare ut sed purus cursus vulputate arcu quisque. Posuere neque dictum ornare sed non quam non placerat quis.",
-  // TODO: link to the case study page once /work/[slug] exists.
-  cta: { label: "Case study details", href: "/work" },
+  // TODO: link to the case study once it exists (no case study pages yet).
+  cta: { label: "Case study details", href: "/#case-study" },
   // TODO: phone mockup image (537 x 387 in the design).
   image: null as { src: string; alt: string } | null,
 };
@@ -94,8 +94,9 @@ export const contactCta = {
   title: "Have a project in mind?",
   body: "I'm open to freelance projects, collaborations and full-time roles. Tell me what you need and I'll reply by email.",
   // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
-  resume: { label: "Request my resume", href: "/contact" },
-  primary: siteConfig.cta,
+  resume: { label: "Request my resume", href: "/#contact" },
+  // TODO: mailto: link once the public email address is confirmed.
+  primary: { label: siteConfig.cta.label, href: "/#contact" },
   // TODO: cut-out portrait that sits over the lime R.
   portrait: null as { src: string; alt: string } | null,
 };
