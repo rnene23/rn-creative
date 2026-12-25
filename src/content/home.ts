@@ -1,4 +1,23 @@
+import {
+  CodeXml,
+  Grid2x2Plus,
+  Map as MapIcon,
+  MonitorSmartphone,
+  Palette,
+  Rocket,
+  Search,
+  Telescope,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
+
+export type IconItem = { title: string; body: string; icon: LucideIcon };
+
+// TODO: placeholder copy from the design.
+const serviceBody =
+  "Lorem ipsum dolor sit amet consectetur. Turpis ornare ut sed purus cursus vulputate arcu quisque. Posuere neque dictum ornare sed non quam non placerat quis.";
+const stepBody =
+  "Lorem ipsum dolor sit amet consectetur. Dis metus metus lorem a amet enim nibh tellus integer. Lacus magna laoreet vulputate id.";
 
 /** Home page copy. Text marked TODO is placeholder copy from the design. */
 export const hero = {
@@ -32,4 +51,30 @@ export const works = {
   title: "My works",
   intro:
     "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
+};
+
+export const services = {
+  title: "Design services",
+  // TODO: the design reuses the "My works" intro here.
+  intro: works.intro,
+  items: [
+    { title: "Product Design", body: serviceBody, icon: Grid2x2Plus },
+    { title: "UX/UI Design", body: serviceBody, icon: MonitorSmartphone },
+    { title: "Graphic Design", body: serviceBody, icon: Palette },
+    { title: "Front-end", body: serviceBody, icon: CodeXml },
+  ] satisfies IconItem[],
+};
+
+export const process = {
+  title: "From idea to live website.",
+  // TODO: the design reuses the "My works" intro here.
+  intro: works.intro,
+  items: [
+    { title: "Discover", body: stepBody, icon: Search },
+    { title: "Research", body: stepBody, icon: Telescope },
+    { title: "Plan", body: stepBody, icon: MapIcon },
+    { title: "Design", body: stepBody, icon: Palette },
+    { title: "Develop", body: stepBody, icon: CodeXml },
+    { title: "Deliver", body: stepBody, icon: Rocket },
+  ] satisfies IconItem[],
 };
