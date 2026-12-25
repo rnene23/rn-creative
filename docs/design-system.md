@@ -61,7 +61,7 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 | `text-body` | 16px | 1.5 | | | Paragraphs |
 | `text-small` | 14px | 1.25 | | | Card copy |
 | `text-caption` | 12px ~ | 1.4 | | | Image captions |
-| `text-eyebrow` | 12px ~ | 1 | 0.04em ~ | 600 ~ | "CASE STUDY" (use with `uppercase`) |
+| `text-eyebrow` | 14px | 1 | 0.04em ~ | 600 ~ | "CASE STUDY" (use with `uppercase`) |
 
 ## Layout
 
@@ -73,14 +73,21 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 
 shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, `rounded-md` about 13px, `rounded-xl` about 22px.
 
-### Not tokens yet
+### Component specs
 
-These are set when the components are built:
+| Component | File | Spec |
+| --- | --- | --- |
+| `ArrowLink` | `src/components/ui/arrow-link.tsx` | Lime pill with an ink arrow circle. `sm` 40px (header), `md` 44px (CTA panel), `lg` 48px (hero) |
+| `PillLink` | `src/components/ui/pill-link.tsx` | Pill without an arrow, `tone` white or lime, same sizes |
+| `Logo` | `src/components/layout/logo.tsx` | Lime icon, wordmark in the current text colour, 24px tall |
+| `LogoMark` | `src/components/layout/logo-mark.tsx` | The lime R alone (decoration in the CTA panel) |
+| `IconCard` | `src/components/sections/icon-card.tsx` | White card, 24px padding, 64px ink tile with a lime icon |
+| `ProjectCard` | `src/components/sections/project-card.tsx` | 349 x 276px thumbnail card |
+| Header | `src/components/layout/site-header.tsx` | 1120 x 64px, white at 80% with blur, sticky 16px from the top |
 
-- Buttons are pills (`rounded-full`), about 48px tall in the hero.
-- Cards sit about 24px apart.
-- The header is white at about 80% opacity over the page.
-- Icon tiles are 64px, ink with lime icons.
+- Cards and grid items sit 24px apart (`gap-6`).
+- Home sections are separated by `mt-28` (112px).
+- The hero grid uses `--grid-line` (`#E6E6E6`), 194px cells.
 
 ## Icons
 

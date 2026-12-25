@@ -2,7 +2,7 @@
 
 Portfolio website for RN Creative, the design studio of Randy Nene: UX/UI, web, branding and front-end work.
 
-This repository currently holds the **project foundation** only: framework, component library and design tokens. The pages are designed and built in later phases, one at a time, after approval.
+The foundation (framework, component library, design tokens) is complete, and the **home page** is built from the approved design. Some images and copy are still placeholders (see Open items). Other pages are built one at a time, after approval.
 
 ## Requirements
 
@@ -79,7 +79,7 @@ docs/
 
 ## Routes
 
-Planned routes are listed in `src/config/site.ts` (Work, About, Contact). Only the home page exists, as a placeholder.
+Planned routes are listed in `src/config/site.ts` (Work, About, Contact). Only the home page exists so far; its links to `/work` and `/contact` lead to 404 pages until those pages are built.
 
 ## Status
 
@@ -94,8 +94,14 @@ Planned routes are listed in `src/config/site.ts` (Work, About, Contact). Only t
 | 7. Validation | Approved |
 | 8. Version control | Approved (local repository only, not pushed) |
 
-Open items:
+Home page: built (hero, works, services, case study, process, contact CTA, section dots).
 
-- Dribbble, Behance and LinkedIn profile URLs for `siteConfig.social`
+Open items (search the code for `TODO`):
+
+- Images: 5 project thumbnails (`src/content/projects.ts`), the case study phone mockup and the cut-out portrait (`src/content/home.ts`)
+- Real copy for services, process, case study and the two section intros (currently lorem ipsum or reused text from the design)
+- The hero slider compares the Recova dark and light screens; the design shows 3 stages (discovery, wireframe, final)
+- Link targets: "Request my resume", "Case study details", the /work, /about and /contact pages
+- Dribbble, Behance and LinkedIn profile URLs for `siteConfig.social` (the footer icons appear once set)
 - Confirm the values marked "~" in `docs/design-system.md`
-- Decide on dark mode
+- Decide on dark mode (the header theme toggle is left out until then)
