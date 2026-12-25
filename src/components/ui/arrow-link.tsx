@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+/**
+ * Lime pill link with an ink arrow circle, as used for "Start a project".
+ * Sizes from the design: sm 40px (header), lg 48px (hero).
+ */
+const arrowLinkVariants = cva(
+  "group/arrow inline-flex shrink-0 items-center rounded-full bg-primary font-medium whitespace-nowrap text-primary-foreground transition-colors outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  {
+    variants: {
+      size: {
+        sm: "h-10 gap-2 pr-1.5 pl-5 text-small",
+        lg: "h-12 gap-3 pr-2 pl-6 text-body",
+      },
+    },
+    defaultVariants: { size: "sm" },
+  },
+);
+
+const circleSize = { sm: "size-7", lg: "size-8" } as const;
+
+type ArrowLinkProps = React.ComponentProps<typeof Link> &
+  VariantProps<typeof arrowLinkVariants>;
+
+export function ArrowLink({ className, size, children, ...props }: ArrowLinkProps) {
+  return (
+    <Link className={cn(arrowLinkVariants({ size }), className)} {...props}>
+      {children}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "grid place-items-center rounded-full bg-brand-ink text-brand-lime",
+          circleSize[size ?? "sm"],
+        )}
+      >
+        <ArrowRight className="size-4 transition-transform group-hover/arrow:translate-x-0.5 motion-reduce:transition-none" />
+      </span>
+    </Link>
+  );
+}

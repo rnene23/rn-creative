@@ -14,6 +14,8 @@ export type SocialLink = {
 export type SiteConfig = {
   name: string;
   description: string;
+  tagline: string;
+  copyrightYear: number;
   nav: NavItem[];
   cta: NavItem;
   social: SocialLink[];
