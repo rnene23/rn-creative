@@ -11,7 +11,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 export function SiteHeader() {
   return (
     <header className="sticky top-4 z-40 mx-auto mt-6 w-[calc(100%-2rem)] max-w-content md:mt-10">
-      <div className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-lg bg-white/80 pr-3 pl-6 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
+      <div className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-full bg-white/80 pr-3 pl-6 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}

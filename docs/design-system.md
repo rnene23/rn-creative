@@ -71,7 +71,7 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 | --- | --- | --- |
 | `--container-content` | `max-w-content` | 1120px content width |
 | `--spacing-header` | `h-header` | 64px header height |
-| `--radius` | `rounded-lg` | 16px for cards, panels, header and icon tiles |
+| `--radius` | `rounded-lg` | 16px for cards, panels and icon tiles |
 
 shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, `rounded-md` about 13px, `rounded-xl` about 22px.
 
@@ -85,7 +85,7 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | The lime R alone (decoration in the CTA panel) |
 | `IconCard` | `src/components/sections/icon-card.tsx` | White card, 24px padding, 64px ink tile with a lime icon |
 | `ProjectCard` | `src/components/sections/project-card.tsx` | 349 x 276px thumbnail card |
-| Header | `src/components/layout/site-header.tsx` | 1120 x 64px, white at 80% with blur, sticky 16px from the top |
+| Header | `src/components/layout/site-header.tsx` | 1120 x 64px pill (`rounded-full`), white at 80% with blur, sticky 16px from the top |
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
