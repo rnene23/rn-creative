@@ -1,0 +1,96 @@
+# RN Creative design system
+
+The design tokens live in `src/app/globals.css`, and the fonts in `src/app/layout.tsx`.
+
+Values were measured from the approved home page design (`public/images/home.jpg`, 1920px wide). Values marked **~** are estimates and need confirming in Figma.
+
+## Colours
+
+The light theme is the only theme for now.
+
+| Token | Tailwind class | Value | Used for |
+| --- | --- | --- | --- |
+| `--brand-lime` | `bg-brand-lime` | `#CBF402` | Highlights, main CTA, icon strokes on dark |
+| `--brand-ink` | `bg-brand-ink`, `text-brand-ink` | `#151515` | Dark section, icon tiles, text on lime |
+| `--background` | `bg-background` | `#F1F1F1` | Page |
+| `--foreground` | `text-foreground` | `#151515` | Headings and primary text |
+| `--card` | `bg-card` | `#FFFFFF` | Cards and panels |
+| `--primary` | `bg-primary` | lime | Main CTA ("Start a project") |
+| `--primary-foreground` | `text-primary-foreground` | ink | Text on lime |
+| `--secondary` | `bg-secondary` | `#FFFFFF` | White buttons ("Explore my work") |
+| `--muted-foreground` | `text-muted-foreground` | `#3B3B3B` | Body copy |
+| `--subtle-foreground` | `text-subtle-foreground` | `#636363` | Captions |
+| `--muted`, `--accent` | `bg-muted`, `bg-accent` | `#E8E8E8` ~ | Hover and quiet backgrounds (not in the design) |
+| `--border`, `--input` | `border-border` | `#DADADA` ~ | Dividers and inputs |
+| `--ring` | `ring-ring` | ink | Focus ring |
+
+### Contrast rules
+
+Measured with the WCAG 2 formula:
+
+| Pair | Ratio | Result |
+| --- | --- | --- |
+| Ink on page | 16.2:1 | AAA |
+| Ink on lime | 14.3:1 | AAA |
+| Body copy on page | 9.9:1 | AAA |
+| Captions on page | 5.3:1 | AA |
+| Lime on page | 1.1:1 | Fails |
+
+- **Never use lime as text, or as an icon or line, on a light background.** Use lime only as a background with ink on top, or as a colour on ink.
+- **The focus ring is ink, not lime,** so it shows on light backgrounds.
+
+## Typography
+
+| Role | Font | CSS variable | Tailwind class |
+| --- | --- | --- | --- |
+| Headings, display | Google Sans | `--font-google-sans` | `font-heading` (applied to `h1` to `h6` by default) |
+| Body, UI | Inter | `--font-inter` | `font-sans` (default) |
+
+Both are loaded with `next/font/google` (Latin, `display: swap`). Next.js has no fallback metrics for Google Sans, so headings fall back to `system-ui` or `arial` without size matching.
+
+### Type scale
+
+Each class sets the size, line height and, where listed, the letter spacing and weight. The first three scale fluidly between 375px and 1280px viewports.
+
+| Class | Size | Line height | Letter spacing | Weight | Example in the design |
+| --- | --- | --- | --- | --- | --- |
+| `text-display` | 44px to 80px | 1.25 | -0.02em ~ | 500 ~ | Hero "Designing digital experiences" |
+| `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 500 ~ | "My works", "Design services" |
+| `text-subheading` | 32px to 48px | 1.25 | -0.01em ~ | 500 ~ | Case study title |
+| `text-title` | 24px | 1.25 | | 500 ~ | Card titles ("Product Design") |
+| `text-body` | 16px | 1.5 | | | Paragraphs |
+| `text-small` | 14px | 1.25 | | | Card copy |
+| `text-caption` | 12px ~ | 1.4 | | | Image captions |
+| `text-eyebrow` | 12px ~ | 1 | 0.04em ~ | 600 ~ | "CASE STUDY" (use with `uppercase`) |
+
+## Layout
+
+| Token | Tailwind class | Value |
+| --- | --- | --- |
+| `--container-content` | `max-w-content` | 1120px content width |
+| `--spacing-header` | `h-header` | 64px header height |
+| `--radius` | `rounded-lg` | 16px for cards, panels, header and icon tiles |
+
+shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, `rounded-md` about 13px, `rounded-xl` about 22px.
+
+### Not tokens yet
+
+These are set when the components are built:
+
+- Buttons are pills (`rounded-full`), about 48px tall in the hero.
+- Cards sit about 24px apart.
+- The header is white at about 80% opacity over the page.
+- Icon tiles are 64px, ink with lime icons.
+
+## Icons
+
+- **Lucide** (`lucide-react`) for all UI icons. It is the shadcn default.
+- **Tabler** (`@tabler/icons-react`) **only for brand logos** such as Dribbble, Behance and LinkedIn, which Lucide does not include.
+
+## Motion
+
+`tw-animate-css` is installed for shadcn's CSS animations. No JavaScript animation library is used yet.
+
+## Dark mode
+
+Not approved yet. The `.dark` block in `globals.css` holds shadcn's neutral defaults and nothing turns it on.
