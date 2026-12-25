@@ -27,3 +27,9 @@ export const hero = {
     caption: "Drag the divider to compare the dark and light versions.",
   },
 };
+
+export const works = {
+  title: "My works",
+  intro:
+    "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
+};
