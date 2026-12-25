@@ -78,3 +78,34 @@ export const process = {
     { title: "Deliver", body: stepBody, icon: Rocket },
   ] satisfies IconItem[],
 };
+
+export const caseStudy = {
+  eyebrow: "Case study",
+  title: "Digital Identity Verification App",
+  // TODO: placeholder copy from the design.
+  body: "Lorem ipsum dolor sit amet consectetur. Turpis ornare ut sed purus cursus vulputate arcu quisque. Posuere neque dictum ornare sed non quam non placerat quis.",
+  // TODO: link to the case study page once /work/[slug] exists.
+  cta: { label: "Case study details", href: "/work" },
+  // TODO: phone mockup image (537 x 387 in the design).
+  image: null as { src: string; alt: string } | null,
+};
+
+export const contactCta = {
+  title: "Have a project in mind?",
+  body: "I'm open to freelance projects, collaborations and full-time roles. Tell me what you need and I'll reply by email.",
+  // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
+  resume: { label: "Request my resume", href: "/contact" },
+  primary: siteConfig.cta,
+  // TODO: cut-out portrait that sits over the lime R.
+  portrait: null as { src: string; alt: string } | null,
+};
+
+/** Sections listed by the side dots, in page order. */
+export const homeSections = [
+  { id: "intro", label: "Intro" },
+  { id: "works", label: "My works" },
+  { id: "services", label: "Design services" },
+  { id: "case-study", label: "Case study" },
+  { id: "process", label: "Process" },
+  { id: "contact", label: "Contact" },
+];

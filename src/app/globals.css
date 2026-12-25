@@ -45,7 +45,7 @@
     --text-caption: 0.75rem; /* ~12px */
     --text-caption--line-height: 1.4;
 
-    --text-eyebrow: 0.75rem; /* ~ "CASE STUDY" label, uppercase */
+    --text-eyebrow: 0.875rem; /* 14px "CASE STUDY" label (10px cap height), uppercase */
     --text-eyebrow--line-height: 1;
     --text-eyebrow--letter-spacing: 0.04em; /* ~ */
     --text-eyebrow--font-weight: 600; /* ~ */
@@ -196,4 +196,10 @@
   h6 {
     @apply font-heading;
     }
+}
+/* Smooth in-page scrolling (section dots), only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

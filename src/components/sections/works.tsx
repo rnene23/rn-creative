@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
 
 export function Works() {
   return (
-    <section aria-labelledby="works-title" className="mt-24">
+    <section id="works" aria-labelledby="works-title" className="mt-24 scroll-mt-28">
       <SectionHeading id="works-title" title={works.title} intro={works.intro} />
       <div className="mt-16">
         <WorksMarquee projects={projects} />

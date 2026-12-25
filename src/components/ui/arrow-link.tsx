@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Lime pill link with an ink arrow circle, as used for "Start a project".
- * Sizes from the design: sm 40px (header), lg 48px (hero).
+ * Sizes from the design: sm 40px (header), md 44px (CTA panel), lg 48px (hero).
  */
 const arrowLinkVariants = cva(
   "group/arrow inline-flex shrink-0 items-center rounded-full bg-primary font-medium whitespace-nowrap text-primary-foreground transition-colors outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -13,6 +13,7 @@ const arrowLinkVariants = cva(
     variants: {
       size: {
         sm: "h-10 gap-2 pr-1.5 pl-5 text-small",
+        md: "h-11 gap-2.5 pr-2 pl-5 text-small",
         lg: "h-12 gap-3 pr-2 pl-6 text-small",
       },
     },
@@ -20,7 +21,7 @@ const arrowLinkVariants = cva(
   },
 );
 
-const circleSize = { sm: "size-7", lg: "size-8" } as const;
+const circleSize = { sm: "size-7", md: "size-7", lg: "size-8" } as const;
 
 type ArrowLinkProps = React.ComponentProps<typeof Link> &
   VariantProps<typeof arrowLinkVariants>;

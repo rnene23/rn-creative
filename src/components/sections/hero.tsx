@@ -16,7 +16,7 @@ export function Hero() {
   const { title } = hero;
 
   return (
-    <section aria-labelledby="hero-title" className="relative">
+    <section id="intro" aria-labelledby="hero-title" className="relative scroll-mt-28">
       {/* Decorative grid: 1px lines every 194px, fading out below the buttons. */}
       <div
         aria-hidden="true"
