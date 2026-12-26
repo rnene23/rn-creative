@@ -8,7 +8,8 @@ export type SocialPlatform = "dribbble" | "behance" | "linkedin";
 export type SocialLink = {
   platform: SocialPlatform;
   label: string;
-  href: string;
+  /** Profile URL. null until it is supplied: the icon then shows as "coming soon". */
+  href: string | null;
 };
 
 export type SiteConfig = {

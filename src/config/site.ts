@@ -13,6 +13,11 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   cta: { label: "Start a project", href: "/contact" },
-  // TODO: add the Dribbble, Behance and LinkedIn profile URLs (shown in the footer design).
-  social: [],
+  // TODO: add the Dribbble, Behance and LinkedIn profile URLs. Until then the
+  // footer shows each icon as a "coming soon" placeholder that is not a link.
+  social: [
+    { platform: "dribbble", label: "Dribbble", href: null },
+    { platform: "behance", label: "Behance", href: null },
+    { platform: "linkedin", label: "LinkedIn", href: null },
+  ],
 } satisfies SiteConfig;
