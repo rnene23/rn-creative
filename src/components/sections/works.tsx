@@ -7,7 +7,8 @@ export function Works() {
   return (
     <section id="works" aria-labelledby="works-title" className="mt-25 scroll-mt-28">
       <SectionHeading id="works-title" title={works.title} intro={works.intro} />
-      <div className="mt-14">
+      {/* Clips the rows while they slide in, so the page never scrolls sideways. */}
+      <div className="mt-14 overflow-x-clip">
         <WorksMarquee projects={projects} />
       </div>
     </section>

@@ -13,13 +13,7 @@ import { siteConfig } from "@/config/site";
 
 export type IconItem = { title: string; body: string; icon: LucideIcon };
 
-// TODO: placeholder copy from the design.
-const serviceBody =
-  "Lorem ipsum dolor sit amet consectetur. Turpis ornare ut sed purus cursus vulputate arcu quisque. Posuere neque dictum ornare sed non quam non placerat quis.";
-const stepBody =
-  "Lorem ipsum dolor sit amet consectetur. Dis metus metus lorem a amet enim nibh tellus integer. Lacus magna laoreet vulputate id.";
-
-/** Home page copy. Text marked TODO is placeholder copy from the design. */
+/** Home page copy. */
 export const hero = {
   title: {
     lead: "Designing",
@@ -30,23 +24,24 @@ export const hero = {
   intro:
     "I'm Randy Nene, a multidisciplinary designer crafting meaningful digital experiences and expanding my expertise into front-end development to turn my designs into functional digital products.",
   primaryCta: siteConfig.cta,
-  secondaryCta: { label: "Explore my work", href: "/#works" },
+  secondaryCta: { label: "Explore my work", href: "/work" },
   compare: {
-    label: "Compare the dark and light versions of the Recova dashboard",
-    // Both screens are 2880x1674. A new file name avoids stale cached resizes.
+    label: "Compare the low and high fidelity designs of the Recova dashboard",
+    // Both images are 2880x1674 with the same layout, so the divider lines up.
+    // The wireframe SVG is drawn over the light screen's layout.
     width: 2880,
     height: 1674,
     before: {
-      src: "/images/recova-customers-dark-v2.jpg",
-      alt: "Recova customers dashboard, dark theme",
-      name: "Dark",
+      src: "/images/recova-customers-wireframe.svg",
+      alt: "Recova customers dashboard, low fidelity wireframe",
+      name: "Low fidelity",
     },
     after: {
       src: "/images/recova-customers-light-v2.jpg",
-      alt: "Recova customers dashboard, light theme",
-      name: "Light",
+      alt: "Recova customers dashboard, high fidelity design",
+      name: "High fidelity",
     },
-    caption: "Drag the divider to compare the dark and light versions.",
+    caption: "Drag the divider to compare the low and high fidelity designs.",
   },
 };
 
@@ -58,37 +53,76 @@ export const works = {
 
 export const services = {
   title: "Design services",
-  // TODO: the design reuses the "My works" intro here.
-  intro: works.intro,
+  intro:
+    "From the first idea to the finished product, I help businesses design and build digital products that people enjoy using.",
   items: [
-    { title: "Product Design", body: serviceBody, icon: Grid2x2Plus },
-    { title: "UX/UI Design", body: serviceBody, icon: MonitorSmartphone },
-    { title: "Graphic Design", body: serviceBody, icon: Palette },
-    { title: "Front-end", body: serviceBody, icon: CodeXml },
+    {
+      title: "Product Design",
+      body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
+      icon: Grid2x2Plus,
+    },
+    {
+      title: "UX/UI Design",
+      body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
+      icon: MonitorSmartphone,
+    },
+    {
+      title: "Graphic Design",
+      body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
+      icon: Palette,
+    },
+    {
+      title: "Front-end",
+      body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
+      icon: CodeXml,
+    },
   ] satisfies IconItem[],
 };
 
 export const process = {
   title: "From idea to live website.",
-  // TODO: the design reuses the "My works" intro here.
-  intro: works.intro,
+  intro:
+    "A clear, collaborative process that takes your project from the first conversation to a live, working website.",
   items: [
-    { title: "Discover", body: stepBody, icon: Search },
-    { title: "Research", body: stepBody, icon: Telescope },
-    { title: "Plan", body: stepBody, icon: MapIcon },
-    { title: "Design", body: stepBody, icon: Palette },
-    { title: "Develop", body: stepBody, icon: CodeXml },
-    { title: "Deliver", body: stepBody, icon: Rocket },
+    {
+      title: "Discover",
+      body: "We talk through your goals, audience and constraints, so the project starts with a clear brief and a shared idea of success.",
+      icon: Search,
+    },
+    {
+      title: "Research",
+      body: "I study your users, your competitors and any existing product to find the problems worth solving and the chances to stand out.",
+      icon: Telescope,
+    },
+    {
+      title: "Plan",
+      body: "I map out the structure, user flows and content, and we agree on scope and timeline before any visual design begins.",
+      icon: MapIcon,
+    },
+    {
+      title: "Design",
+      body: "Wireframes become polished, interactive prototypes, refined with your feedback until every screen looks and works right.",
+      icon: Palette,
+    },
+    {
+      title: "Develop",
+      body: "I build the design as a responsive, accessible website, checking each page against the design and testing on real devices.",
+      icon: CodeXml,
+    },
+    {
+      title: "Deliver",
+      body: "After final checks the site goes live, and you get the files, documentation and support you need to keep it running well.",
+      icon: Rocket,
+    },
   ] satisfies IconItem[],
 };
 
 export const caseStudy = {
   eyebrow: "Case study",
   title: "Digital Identity Verification App",
-  // TODO: placeholder copy from the design.
-  body: "Lorem ipsum dolor sit amet consectetur. Turpis ornare ut sed purus cursus vulputate arcu quisque. Posuere neque dictum ornare sed non quam non placerat quis.",
-  // TODO: link to the case study once it exists (no case study pages yet).
-  cta: { label: "Case study details", href: "/#case-study" },
+  // TODO: confirm this summary matches the real project.
+  body: "A mobile app that lets people verify their identity from their phone. I designed a simple flow for scanning an ID and taking a selfie, with clear guidance at every step.",
+  cta: { label: "Case study details", href: "/work/identity-verification" },
   // TODO: phone mockup image (537 x 387 in the design).
   image: null as { src: string; alt: string } | null,
 };
@@ -97,9 +131,9 @@ export const contactCta = {
   title: "Have a project in mind?",
   body: "I'm open to freelance projects, collaborations and full-time roles. Tell me what you need and I'll reply by email.",
   // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
-  resume: { label: "Request my resume", href: "/#contact" },
+  resume: { label: "Request my resume", href: "/contact" },
   // TODO: mailto: link once the public email address is confirmed.
-  primary: { label: siteConfig.cta.label, href: "/#contact" },
+  primary: { label: siteConfig.cta.label, href: siteConfig.cta.href },
   // Cut-out portrait (transparent PNG) that stands inside the lime R. Decorative.
   portrait: { src: "/images/randy-portrait.png", width: 1319, height: 1193 } as {
     src: string;

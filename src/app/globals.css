@@ -16,6 +16,18 @@
     --container-content: 70rem; /* 1120px content width: max-w-content */
     --spacing-header: 4rem; /* 64px header height: h-header */
 
+    /*
+     * Smooth interaction (approved 2026-12-26, after tritally.com.au): one
+     * curve for every animation, and layered ink shadows that bloom on hover.
+     * Never lime shadows. Utilities: ease-smooth, shadow-soft-lg, shadow-btn-hover, shadow-chip, shadow-halo.
+     */
+    --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --shadow-soft-lg: 0 0 0 1px rgb(21 21 21 / 0.05), 0 1px 2px rgb(21 21 21 / 0.05), 0 12px 24px -12px rgb(21 21 21 / 0.12), 0 36px 64px -28px rgb(21 21 21 / 0.28);
+    --shadow-btn-hover: 0 1px 2px rgb(21 21 21 / 0.08), 0 10px 20px -10px rgb(21 21 21 / 0.28), 0 22px 40px -22px rgb(21 21 21 / 0.3);
+    --shadow-chip: 0 8px 16px -10px rgb(21 21 21 / 0.45);
+    --shadow-halo: 0 0 0 6px rgb(21 21 21 / 0.1), 0 6px 14px -6px rgb(21 21 21 / 0.4); /* compare handle */
+
+
     /* Type scale. Large sizes scale fluidly from 375px to 1280px wide. */
     --text-display: clamp(2.75rem, 1.82rem + 3.98vw, 5rem); /* 44px to 80px */
     --text-display--line-height: 1.25; /* 100px at 80px */
@@ -201,5 +213,294 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Hero and page intros (GSAP, src/components/motion/hero-motion.tsx and
+ * page-intro.tsx). Parts marked data-hero-reveal or data-intro-reveal start hidden, so they do not flash before the intro plays.
+ * Only when scripts run and motion is welcome; GSAP then shows them. If the
+ * script never loads, the fallback animation shows them after 3 seconds.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero-reveal],
+  [data-intro-reveal] {
+    visibility: hidden;
+    animation: hero-reveal-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes hero-reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+
+/*
+ * Smooth interaction (see "Motion" in docs/design-system.md). The reference
+ * timings play at 2x, matching motionTokens in src/components/motion/tokens.ts:
+ * buttons and chips 0.6s, cards 0.8s, presses 0.2s. Hover effects only on
+ * devices that hover; presses work on touch too. Reduced motion: nothing moves,
+ * only colours and shadows change.
+ */
+
+/*
+ * Focus outlines ease in. In the base layer, so any component's own transition
+ * (a utility) wins; the smooth-* utilities list box-shadow too.
+ */
+@layer base {
+  :where(a, button, [role="slider"], [tabindex]) {
+    transition: box-shadow 0.5s var(--ease-smooth);
+  }
+}
+
+/* Buttons: lift 2px as the shadow blooms; press in softly. */
+@utility smooth-btn {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 0.6s;
+  transition-timing-function: var(--ease-smooth);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      @apply shadow-btn-hover;
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 0.2s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Chips and round buttons: lift 1px with a small shadow; press in softly. */
+@utility smooth-chip {
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 0.6s;
+  transition-timing-function: var(--ease-smooth);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-1px);
+      @apply shadow-chip;
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 0.2s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* A soft light sweep across lime buttons on hover. */
+@utility smooth-sheen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform 1.8s var(--ease-smooth);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      transform: translateX(120%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* Cards: lift 4px as a large soft shadow blooms. */
+@utility smooth-card {
+  transition-property: transform, box-shadow;
+  transition-duration: 0.8s;
+  transition-timing-function: var(--ease-smooth);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      @apply shadow-soft-lg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Cards that are links: press in softly (also on touch). Use with smooth-card. */
+@utility smooth-press {
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 0.5s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Link underline: draws in from the left on hover, leaves to the right.
+ * aria-current="page" keeps it drawn.
+ */
+@utility smooth-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.9s var(--ease-smooth);
+  }
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+/*
+ * Rolling label (RollLabel): on hover or keyboard focus of the button, the
+ * label slides up and out while a copy slides in from below.
+ */
+.roll-label {
+  display: grid;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.roll-label > span {
+  grid-area: 1 / 1;
+  transition: transform 0.84s var(--ease-smooth);
+}
+.roll-label > span + span {
+  transform: translateY(130%);
+}
+@media (hover: hover) {
+  :hover > .roll-label > span:first-child {
+    transform: translateY(-130%);
+  }
+  :hover > .roll-label > span + span {
+    transform: none;
+  }
+}
+:focus-visible > .roll-label > span:first-child {
+  transform: translateY(-130%);
+}
+:focus-visible > .roll-label > span + span {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-label > span {
+    transition: none;
+  }
+  .roll-label > span + span {
+    display: none;
+  }
+  :hover > .roll-label > span:first-child,
+  :focus-visible > .roll-label > span:first-child {
+    transform: none;
+  }
+}
+
+/* Cursor drift layers (Drift, motion/drift.tsx) ease toward the cursor and back. */
+[data-depth] {
+  transition: translate 1.8s var(--ease-smooth);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-depth] {
+    translate: none !important;
+  }
+}
+
+/*
+ * Images fade in from a soft blur once loaded (FadeImage). Only when scripts
+ * run, so a picture never stays hidden without them.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  img[data-fade] {
+    opacity: 0;
+    filter: blur(12px);
+    scale: 1.04;
+    transition:
+      opacity 1.6s var(--ease-smooth),
+      filter 2s var(--ease-smooth),
+      scale 2.4s var(--ease-smooth);
+  }
+  img[data-fade][data-loaded] {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}
+
+/*
+ * Page transitions (PageTransition, React <ViewTransition>): the old page
+ * fades out quickly, the new one rises in. The header and footer stay put.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.4s var(--ease-smooth) both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 1.2s var(--ease-smooth) 0.4s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

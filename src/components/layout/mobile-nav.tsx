@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { motion, stagger } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { riseIn } from "@/components/motion/reveal";
+import { motionTokens } from "@/components/motion/tokens";
 import {
   Sheet,
   SheetClose,
@@ -12,22 +15,31 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-/** Menu for screens below md. The design has no mobile layout yet. */
+/** Menu for screens below md. The design has no mobile layout yet. Links rise in one by one when it opens. */
 export function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger
-        className="grid size-10 place-items-center rounded-full bg-muted text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring md:hidden"
+        className="smooth-chip grid size-10 place-items-center rounded-full bg-muted text-foreground outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" />
       </SheetTrigger>
-      <SheetContent side="right" className="gap-0 bg-card p-6 pt-16">
+      {/* Glides in on the smooth curve (1.1s at 2x) and leaves faster (0.6s). */}
+      <SheetContent
+        side="right"
+        className="gap-0 bg-card p-6 pt-16 duration-1100 ease-smooth data-closed:duration-600 data-[side=right]:data-open:slide-in-from-right-full data-[side=right]:data-closed:slide-out-to-right-full"
+      >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <nav aria-label="Main">
-          <ul className="flex flex-col gap-1">
+          <motion.ul
+            className="flex flex-col gap-1"
+            initial="hidden"
+            animate="show"
+            variants={{ show: { transition: { delayChildren: stagger(0.06 * motionTokens.speed, { startDelay: 0.15 * motionTokens.speed }) } } }}
+          >
             {siteConfig.nav.map((item) => (
-              <li key={item.href}>
+              <motion.li key={item.href} variants={riseIn}>
                 <SheetClose asChild>
                   <Link
                     href={item.href}
@@ -36,9 +48,9 @@ export function MobileNav() {
                     {item.label}
                   </Link>
                 </SheetClose>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </nav>
         <SheetClose asChild>
           <ArrowLink href={siteConfig.cta.href} className="mt-8 self-start">

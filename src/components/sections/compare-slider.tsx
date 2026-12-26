@@ -3,6 +3,9 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronsLeftRight } from "lucide-react";
+import { motion } from "motion/react";
+import { gsap, useGSAP } from "@/components/motion/gsap";
+import { motionOk, motionTokens, smooth } from "@/components/motion/tokens";
 
 type CompareImage = { src: string; alt: string; name: string };
 
@@ -15,6 +18,8 @@ type CompareSliderProps = {
   after: CompareImage;
   /** Load the images early when the slider is above the fold. */
   preload?: boolean;
+  /** Sweep the divider once after load, to show that it can be dragged. */
+  introSweep?: boolean;
 };
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
@@ -30,10 +35,35 @@ export function CompareSlider({
   before,
   after,
   preload = false,
+  introSweep = false,
 }: CompareSliderProps) {
   const [position, setPosition] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const sweep = useRef<gsap.core.Timeline | null>(null);
+
+  // GSAP drives a plain number and hands it to React state. It waits for the
+  // hero intro, and stops for good as soon as the visitor takes over.
+  useGSAP(() => {
+    if (!introSweep) return;
+    const mm = gsap.matchMedia();
+    mm.add(motionOk, () => {
+      const value = { position: 50 };
+      const k = motionTokens.speed;
+      const update = () => setPosition(value.position);
+      sweep.current = gsap
+        .timeline({ delay: 1.8 * k, defaults: { ease: "power2.inOut", onUpdate: update } })
+        .to(value, { position: 28, duration: 0.9 * k })
+        .to(value, { position: 72, duration: 1.2 * k })
+        .to(value, { position: 50, duration: 0.9 * k, ease: motionTokens.gsapEase });
+    });
+    return () => mm.revert();
+  });
+
+  function takeOver() {
+    sweep.current?.kill();
+    sweep.current = null;
+  }
 
   function moveTo(clientX: number) {
     const frame = frameRef.current;
@@ -43,6 +73,7 @@ export function CompareSlider({
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    takeOver();
     const steps: Record<string, number> = {
       ArrowLeft: -5,
       ArrowDown: -5,
@@ -72,6 +103,7 @@ export function CompareSlider({
       style={{ aspectRatio: `${width} / ${height}` }}
       className="relative cursor-ew-resize touch-pan-y overflow-hidden rounded-md bg-brand-ink select-none"
       onPointerDown={(event) => {
+        takeOver();
         dragging.current = true;
         event.currentTarget.setPointerCapture(event.pointerId);
         moveTo(event.clientX);
@@ -111,7 +143,7 @@ export function CompareSlider({
         style={{ left: `${position}%` }}
         aria-hidden="true"
       />
-      <div
+      <motion.div
         role="slider"
         tabIndex={0}
         aria-label={label}
@@ -121,11 +153,15 @@ export function CompareSlider({
         aria-valuenow={rounded}
         aria-valuetext={`${rounded}% ${before.name.toLowerCase()}, ${100 - rounded}% ${after.name.toLowerCase()}`}
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-lime text-brand-ink shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+        className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-lime text-brand-ink shadow-sm transition-shadow duration-700 ease-smooth outline-none hover:shadow-halo focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
         style={{ left: `${position}%` }}
+        whileHover={{ scale: 1.15 }}
+        whileTap={{ scale: 1.05 }}
+        whileFocus={{ scale: 1.15 }}
+        transition={smooth(motionTokens.duration.button * 1.17)}
       >
         <ChevronsLeftRight className="size-4" aria-hidden="true" />
-      </div>
+      </motion.div>
     </div>
   );
 }

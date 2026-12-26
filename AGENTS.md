@@ -27,7 +27,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ### Off limits for now
 
 - Do not reuse or change any code from the separate RN Designs project.
-- Do not add Supabase, authentication, analytics, email services or JavaScript animation libraries.
+- Do not add Supabase, authentication, analytics or email services.
+- Animation uses GSAP and Motion only (approved 2026-12-26). Do not add other animation libraries. See "Motion" in `docs/design-system.md`.
 - Do not enable dark mode. The light theme is the only approved theme, and `.dark` is unused.
 
 ### Design rules

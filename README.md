@@ -43,6 +43,8 @@ All versions are pinned exactly in `package.json`.
 | UI icons | lucide-react | 1.96.0 |
 | Brand logos | @tabler/icons-react | 3.62.0 |
 | Animation utilities | tw-animate-css (CSS only) | 1.5.0 |
+| Scroll and timeline animation | gsap, @gsap/react | 3.15.1, 2.1.2 |
+| Component animation | motion | 15.0.3 |
 | Linting | ESLint with eslint-config-next | 9.39.5 |
 
 Notes:
@@ -59,6 +61,7 @@ src/
   app/                 Routes only (layout, pages, global CSS)
   components/
     layout/            Header, footer, page wrappers
+    motion/            Animation helpers, tokens and GSAP scenes
     sections/          Home page sections
     ui/                shadcn/ui components
   config/site.ts       Site name, description, navigation, CTA, social links
@@ -76,10 +79,11 @@ docs/
 - **Source of truth:** the Figma file "Redesign" frame (file `mXQzep8Ue0i74OXPSCngnS`, node `194:10982`), together with the full-page render in `public/images/home.jpg`.
 - **Tokens and rules:** see [docs/design-system.md](docs/design-system.md).
 - **Themes:** light only for now. Dark mode is not approved yet.
+- **Motion:** one smooth curve and soft ink shadows across buttons, cards, links and page changes, at 2× the reference timings, with a subtle cursor drift on the hero slider and the case study. See "Smooth interaction" in the design system.
 
 ## Routes
 
-Planned routes are listed in `src/config/site.ts` (Work, About, Contact). Only the home page exists so far; its links to `/work` and `/contact` lead to 404 pages until those pages are built.
+Routes: `/` (home), `/work` (filterable index), `/work/[slug]` (one case study template, prerendered for every project in `src/content/projects.ts`), `/about` and `/contact`. These are initial designs: facts not supplied yet show as dashed "[Add …]" labels.
 
 ## Status
 
@@ -99,9 +103,11 @@ Home page: built (hero, works, services, case study, process, contact CTA, secti
 Open items (search the code for `TODO`):
 
 - Images: 5 project thumbnails (`src/content/projects.ts`) and the case study phone mockup (`src/content/home.ts`)
-- Real copy for services, process, case study and the two section intros (currently lorem ipsum or reused text from the design)
-- The hero slider compares the Recova dark and light screens; the design shows 3 stages (discovery, wireframe, final)
-- Link targets: "Request my resume", "Case study details", the /work, /about and /contact pages
+- Confirm the drafted copy for services, process, the case study and the two section intros
+- The hero slider compares a low fidelity wireframe (drawn by Claude over the light screen's layout, `recova-customers-wireframe.svg`) with the high fidelity light screen; replace the wireframe with a real export if there is one. The design shows 3 stages (discovery, wireframe, final)
+- Link targets: "Request my resume" (goes to /contact until a resume exists)
+- Dark mode: the header shows the design's theme icon (`layout/theme-toggle.tsx`), but it does nothing yet
+- Case study details for every project, the About experience list, and the Contact email and profile URLs (all shown as [Add …] labels)
 - Dribbble, Behance and LinkedIn profile URLs for `siteConfig.social` (the footer icons appear once set)
 - Confirm the values marked "~" in `docs/design-system.md`
-- Decide on dark mode (the header theme toggle is left out until then)
+- Decide on dark mode (the header toggle is a placeholder until then)

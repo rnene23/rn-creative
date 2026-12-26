@@ -7,14 +7,12 @@ export const siteConfig = {
   tagline: "Design. Build. Deliver.",
   // Fixed, not computed, so pages can be prerendered with Cache Components.
   copyrightYear: 2026,
-  // Single-page site for now: links go to home page sections. Written as
-  // "/#id" so they keep working from other pages if those are added later.
   nav: [
-    { label: "Work", href: "/#works" },
-    { label: "About", href: "/#intro" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Work", href: "/work" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ],
-  cta: { label: "Start a project", href: "/#contact" },
+  cta: { label: "Start a project", href: "/contact" },
   // TODO: add the Dribbble, Behance and LinkedIn profile URLs (shown in the footer design).
   social: [],
 } satisfies SiteConfig;

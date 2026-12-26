@@ -2,13 +2,16 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { RollLabel } from "@/components/ui/roll-label";
 
 /**
  * Lime pill link with an ink arrow circle, as used for "Start a project".
  * Sizes from the design: sm 40px (header), md 44px (CTA panel), lg 48px (hero).
+ * Hover (CSS, globals.css): lifts with a soft shadow, a light sheen sweeps
+ * across, the label rolls, and the arrow circle turns white as the arrow nudges forward.
  */
 const arrowLinkVariants = cva(
-  "group/arrow inline-flex shrink-0 items-center rounded-full bg-primary font-semibold whitespace-nowrap text-primary-foreground transition-colors outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/arrow smooth-btn smooth-sheen inline-flex shrink-0 items-center rounded-full bg-primary font-semibold whitespace-nowrap text-primary-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       size: {
@@ -23,35 +26,36 @@ const arrowLinkVariants = cva(
 
 const circleSize = { sm: "size-7", md: "size-7", lg: "size-8" } as const;
 
-type ArrowLinkProps = React.ComponentProps<typeof Link> &
+const arrowMove =
+  "transition-transform duration-600 ease-smooth group-hover/arrow:translate-x-0.5 group-focus-visible/arrow:translate-x-0.5 motion-reduce:transition-none";
+
+type ArrowLinkProps = Omit<React.ComponentProps<typeof Link>, "children"> &
   VariantProps<typeof arrowLinkVariants> & {
     /** circle: arrow in an ink circle (header, hero). inline: plain arrow (CTA panel). */
     arrow?: "circle" | "inline";
+    children: React.ReactNode;
   };
 
 export function ArrowLink({ className, size, arrow = "circle", children, ...props }: ArrowLinkProps) {
   if (arrow === "inline") {
     return (
       <Link className={cn(arrowLinkVariants({ size }), "pr-5", className)} {...props}>
-        {children}
-        <ArrowRight
-          aria-hidden="true"
-          className="size-4 transition-transform group-hover/arrow:translate-x-0.5 motion-reduce:transition-none"
-        />
+        <RollLabel>{children}</RollLabel>
+        <ArrowRight className={cn("size-4", arrowMove)} aria-hidden="true" />
       </Link>
     );
   }
   return (
     <Link className={cn(arrowLinkVariants({ size }), className)} {...props}>
-      {children}
+      <RollLabel>{children}</RollLabel>
       <span
         aria-hidden="true"
         className={cn(
-          "grid place-items-center rounded-full bg-brand-ink text-brand-lime",
+          "grid place-items-center rounded-full bg-brand-ink text-brand-lime transition-colors duration-600 ease-smooth group-hover/arrow:bg-white group-hover/arrow:text-brand-ink",
           circleSize[size ?? "sm"],
         )}
       >
-        <ArrowRight className="size-4 transition-transform group-hover/arrow:translate-x-0.5 motion-reduce:transition-none" />
+        <ArrowRight className={cn("size-4", arrowMove)} />
       </span>
     </Link>
   );

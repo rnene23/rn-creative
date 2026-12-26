@@ -6,10 +6,11 @@ import { Process } from "@/components/sections/process";
 import { SectionDots } from "@/components/sections/section-dots";
 import { Services } from "@/components/sections/services";
 import { Works } from "@/components/sections/works";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <Hero />
       <Works />
       <Services />
@@ -17,6 +18,6 @@ export default function Home() {
       <Process />
       <ContactCta />
       <SectionDots sections={homeSections} />
-    </>
+    </PageTransition>
   );
 }

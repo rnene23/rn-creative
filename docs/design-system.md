@@ -83,7 +83,7 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 | `PillLink` | `src/components/ui/pill-link.tsx` | Pill without an arrow, `tone` white or lime, same sizes |
 | `Logo` | `src/components/layout/logo.tsx` | Lime icon, wordmark in the current text colour, 24px tall |
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | The lime R alone (decoration in the CTA panel) |
-| `IconCard` | `src/components/sections/icon-card.tsx` | White card, 24px padding, 64px ink tile with a lime icon |
+| `IconCard` | `src/components/sections/icon-card.tsx` | White card, 24px padding, 60px ink tile with a lime icon |
 | `ProjectCard` | `src/components/sections/project-card.tsx` | 349 x 276px thumbnail card |
 | Header | `src/components/layout/site-header.tsx` | 1120 x 64px pill (`rounded-full`), white at 80% with blur, sticky 16px from the top |
 
@@ -98,7 +98,75 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 
 ## Motion
 
-`tw-animate-css` is installed for shadcn's CSS animations. No JavaScript animation library is used yet.
+Animation uses two libraries, each with its own job. One element is animated by one library only, so they never fight.
+
+- **GSAP** (`gsap`, `@gsap/react`, with ScrollTrigger and SplitText) for timelines and scroll-driven scenes.
+- **Motion** (`motion/react`) for component states: entrances on scroll, hover, press and layout.
+- `tw-animate-css` stays for shadcn's own CSS animations (the mobile menu sheet).
+
+### Smooth interaction (approved 2026-12-26)
+
+The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, calm settling. Everything plays at **2× the reference timings** (`SPEED = 2` in `tokens.ts`; change it there to retune the whole site).
+
+- **One curve:** `cubic-bezier(.2,.7,.2,1)`. CSS: `ease-smooth` (`--ease-smooth`). Motion: `motionTokens.ease` or `smooth(duration, delay)`. GSAP: the `"smooth"` CustomEase (`motionTokens.gsapEase`), registered in `motion/gsap.ts`.
+- **Durations** (`motionTokens.duration`): press 0.2s, button 0.6s, card 0.8s, settle 1s, reveal 1.6s, intro 2s. Stagger 0.16s, rise 28px, card lift 4px.
+- **Shadows** are soft layered ink, never lime: `shadow-soft-lg` (cards, scrolled header), `shadow-btn-hover`, `shadow-chip`, `shadow-halo` (slider handle).
+- **CSS utilities** in `globals.css`:
+  - `smooth-btn`: lifts 2px and the shadow blooms (0.6s). `smooth-sheen`: a light sweep across lime buttons (1.8s).
+  - `smooth-chip`: small round buttons and pills lift 1px with a soft shadow.
+  - `smooth-card`: lifts 4px with `shadow-soft-lg` (0.8s). `smooth-press`: presses down on click.
+  - `smooth-underline`: draws in from the left and leaves to the right (0.9s); kept on `aria-current="page"`.
+  - `roll-label` (`ui/roll-label.tsx`): button labels roll up to a copy of themselves (0.84s).
+  - Images marked `data-fade` (`ui/fade-image.tsx`) fade in from a soft blur once loaded.
+  - Focus outlines ease in over 0.5s (base layer, so component transitions win).
+- **Page transitions:** each page is wrapped in `<PageTransition>` (`motion/page-transition.tsx`), React `<ViewTransition>` as the Next 16 guide describes. The old page fades and sinks (0.4s), the new one rises in (1.2s after 0.4s). Off with reduced motion.
+- **Cursor drift (subtle):** `<Drift>` (`motion/drift.tsx`) moves children marked `data-depth` by depth × 6px toward the cursor, eased over 1.8s with the CSS `translate` property, so it adds to GSAP and Motion transforms. Used on the hero slider (frame 1, screens -0.5) and the home case study media (1). Mouse only; off on touch and with reduced motion.
+- **Fast things stay fast:** the hero lens follows the cursor at 0.5s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
+
+Shared values are in `src/components/motion/tokens.ts`. Use them instead of new numbers. Import GSAP from `@/components/motion/gsap`, which registers the plugins.
+
+| Element | Effect | Library | Where |
+| --- | --- | --- | --- |
+| Hero headline | Words rise out of a mask, lime blocks wipe in | GSAP (SplitText) | `motion/hero-motion.tsx` |
+| Hero intro, buttons, slider | Rise in after the headline | GSAP | `motion/hero-motion.tsx` |
+| Hero grid | Drifts as the hero scrolls away | GSAP (ScrollTrigger) | `motion/hero-motion.tsx` |
+| Hero fidelity lens | A lens follows the cursor over the hero text and shows the same layout as a spec drawing: ink with a fine lime grid, outlined type, dashed boxes and style labels. Mouse and trackpad only; none on touch or with reduced motion | GSAP (`quickTo`) | `motion/hero-lens.tsx`, `HeroText spec` in `sections/hero.tsx` |
+| Page headers (Work, case study, About, Contact) | Title words rise out of a mask and untilt (4°); eyebrow, intro and meta rise after it | GSAP (SplitText) | `motion/page-intro.tsx`, `pages/page-header.tsx` |
+| Work filter | The ink pill slides to the chosen chip; cards leave, enter and rearrange with layout animation | Motion (`layoutId`, `layout`, `AnimatePresence`) | `pages/work-grid.tsx` |
+| Work cards | Lift with a soft shadow, press on click, picture zoom, arrow turns 45°. Filter chips lift; the ink pill glides (1s) | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
+| Case study progress | Ink bar along the top fills as you read | Motion (`useScroll`, `useSpring`) | `motion/reading-progress.tsx` |
+| Case study cover | Inset wipe and zoom as it scrolls in (same scene as the home case study) | GSAP (ScrollTrigger) | `CaseStudyScene` |
+| Case study sections | Titles stick on the left while the content reveals on the right | CSS sticky + Motion | `app/work/[slug]/page.tsx` |
+| About portrait | The R rises into the ink panel, the portrait follows, then drifts on scroll | GSAP | `PortraitScene` in `motion/scroll-scenes.tsx` |
+| Experience timeline | The rule draws downward as it scrolls in | Motion | `pages/experience-line.tsx` |
+| FAQ | Round chevron turns over and fills ink with a lime icon (0.8s); the answer opens on the smooth curve (0.9s) and its text fades in | CSS, tw-animate-css | `ui/accordion.tsx` |
+| Compare slider | Divider sweeps once after load; stops for good when the visitor drags or uses keys. Handle grows on hover and focus with a soft halo, shrinks on press. The slider drifts with the cursor | GSAP, Motion, CSS (`Drift`) | `sections/compare-slider.tsx` |
+| Header | Drops in on load; once scrolled it settles to 98.5% with a soft shadow (1s). Nav links use `smooth-underline`; the theme and menu buttons use `smooth-chip` | Motion, CSS | `layout/header-bar.tsx`, `layout/nav-links.tsx` |
+| Section headings | Rise in on scroll | Motion | `motion/reveal.tsx` (`Reveal`) |
+| Works rows | Slide in from opposite sides; on hover, focus or pause they ease to a stop and back up | Motion, rAF | `sections/works-marquee.tsx` |
+| Project cards | Soft shadow blooms, picture zooms in on hover | Motion, CSS | `sections/project-card.tsx` |
+| Service, process and contact cards | Rise in one by one; lift with a soft shadow on hover (`smooth-card`), icon tile tilts | Motion, CSS | `motion/reveal.tsx` (`StaggerList`, `HoverCard`, `HoverTile`) |
+| Case study | Image frame opens from an inset wipe and settles from a zoom, tied to scroll; text rises in. The media drifts with the cursor | GSAP (ScrollTrigger), CSS (`Drift`) | `motion/scroll-scenes.tsx` |
+| Contact panel | The R and portrait rise from the panel at different speeds; text rises in | GSAP (ScrollTrigger) | `motion/scroll-scenes.tsx` |
+| Buttons | Lift 2px, shadow blooms, lime ones get a sheen, label rolls, arrow circle turns white; press on click | CSS | `ui/arrow-link.tsx`, `ui/pill-link.tsx`, `ui/roll-label.tsx` |
+| Section dots | Bar glides between dots (1.2s); inactive dots grow on hover | Motion, CSS | `sections/section-dots.tsx` |
+| Mobile menu | Panel glides in from the edge (1.1s, out 0.6s), backdrop fades (0.8s), links rise in one by one | tw-animate-css, Motion | `layout/mobile-nav.tsx`, `ui/sheet.tsx` |
+| Footer | Rises in; links use `smooth-underline`, social icons `smooth-chip` | Motion, CSS | `motion/reveal.tsx`, `layout/site-footer.tsx` |
+| Page changes | Old page fades and sinks, new one rises in | React `ViewTransition` | `motion/page-transition.tsx` |
+
+Rules:
+
+- **Reduced motion is always respected.** Motion runs inside `MotionConfig reducedMotion="user"` (transforms off, fades kept). GSAP code goes inside `gsap.matchMedia()` with `motionOk` from the tokens, so it does not run at all.
+- **No flash before the hero intro.** Hero parts marked `data-hero-reveal` are hidden in CSS only when scripts run and motion is welcome; GSAP shows them. If the script never loads, a CSS fallback shows them after 3 seconds.
+- **Scroll entrances run once.** Content does not hide again when scrolled back.
+- **Animate transforms, opacity and clip-path only,** not layout properties, except the section-dot height and the FAQ answer height.
+- **Use the smooth utilities and tokens** for new interactive parts rather than new durations, curves or springs. Tailwind durations follow the 2× table (for example `duration-600` for buttons, `duration-800` for cards).
+- **Theme toggle is a placeholder.** `layout/theme-toggle.tsx` is the design's 40px grey round sun button beside the header CTA. It is `aria-disabled` and labelled "Dark mode, coming soon" until dark mode is approved. On hover it lifts (`smooth-chip`) and the sun turns 45°; it does nothing when clicked.
+- **`cn` knows the type tokens.** `src/lib/utils.ts` registers display, heading, subheading, title, body, small, caption and eyebrow as font sizes, so `text-body text-white` keeps both. Every component, shadcn ones included, must import `cn` from `@/lib/utils`, not from the `cn` package.
+- **Placeholders, not invented facts.** Use `<Missing>` (`ui/missing.tsx`) for any fact not supplied yet; it renders a dashed "[Add …]" label.
+- **Keep the lens copy in step.** The spec copy is the same `HeroText` markup, so a change to the hero text shows in both. Set its colours with arbitrary properties (`[color:…]`), not `text-white`: `cn` would drop the `text-display` or `text-body` size.
+- **Read `params` inside `<Suspense>`.** Partial Prefetching shares one shell for every link to a route, so a page must not await `params` at the top. Pass the promise to a child inside `<Suspense>` with a fallback shaped like the content (see `CaseStudy` and `CaseStudySkeleton` in `app/work/[slug]/page.tsx`).
+- Server components stay server components: wrap them in the client helpers (`Reveal`, `HoverCard`, the scenes) and mark parts with `data-*` attributes instead of making them client components.
 
 ## Dark mode
 
