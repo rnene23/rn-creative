@@ -26,6 +26,35 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+// A refresh always starts at the top of the page, and a #section in the
+// address is dropped. The browser decides whether to restore the scroll from
+// the setting of the page being left, so restoring is switched off as the page
+// unloads (a refresh or leaving the site), never during in-app navigation.
+// The setting is still off when the page comes back, and is switched back on
+// at the visitor's first input, so Back and Forward inside the site still
+// remember where you were. Links to a section from another page still jump to it.
+// Wrapped in a function so its names stay local (a global "top" is window.top).
+const startAtTop = `(function () {
+  if (!("scrollRestoration" in history)) return;
+  addEventListener("beforeunload", function () { history.scrollRestoration = "manual"; });
+  if (history.scrollRestoration !== "manual") return;
+  var nav = performance.getEntriesByType("navigation")[0];
+  var reload = !nav || nav.type === "reload";
+  var toTop = function () { if (reload) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+  if (reload && location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  toTop();
+  if (document.readyState === "complete") toTop();
+  else addEventListener("load", toTop, { once: true });
+  // The browser tries to restore after load, so wait for the visitor's first
+  // input before switching restoring back on.
+  var events = ["pointerdown", "keydown", "wheel", "touchstart", "click"];
+  var restore = function () {
+    history.scrollRestoration = "auto";
+    events.forEach(function (e) { removeEventListener(e, restore, true); });
+  };
+  events.forEach(function (e) { addEventListener(e, restore, { capture: true, passive: true }); });
+})();`;
+
 export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
@@ -39,6 +68,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={cn(googleSans.variable, inter.variable, "font-sans antialiased")}
     >
+      <head>
+        {/* Inline in the head, so it runs as the HTML is read, on every load and reload. */}
+        <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
+      </head>
       <body className="flex min-h-svh flex-col">
         <a
           href="#main"
