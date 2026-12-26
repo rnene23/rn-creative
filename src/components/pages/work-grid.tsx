@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import type { Project } from "@/content/projects";
+import type { Project, ProjectService } from "@/content/projects";
 import { cn } from "@/lib/utils";
 import { motionTokens, smooth } from "@/components/motion/tokens";
 import { FadeImage } from "@/components/ui/fade-image";
@@ -14,21 +14,28 @@ const { duration, stagger } = motionTokens;
 const ALL = "All";
 
 /**
- * Large project card for the work index. On hover the whole card lifts as a
- * soft shadow blooms, then the picture zooms and the arrow turns; it presses
- * in on tap.
+ * Project card for the work index (Work.jpg): picture, title and summary, 24px
+ * padding. On hover the card lifts as a soft shadow blooms and the picture
+ * zooms; it presses in on tap.
  */
 function WorkCard({ project }: { project: Project }) {
   return (
     <motion.div whileHover="hover" className="h-full">
       <Link
         href={`/work/${project.slug}`}
-        className="smooth-card smooth-press group block h-full rounded-lg bg-card p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="smooth-card smooth-press group block h-full rounded-lg bg-card p-6 outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
+        {/* 309 x 244 in the design. */}
+        <div className="relative aspect-[309/244] overflow-hidden rounded-md bg-muted">
           <motion.div className="absolute inset-0" variants={{ hover: { scale: 1.05 } }} transition={smooth(duration.reveal)}>
             {project.image ? (
-              <FadeImage src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1152px) 544px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+              <FadeImage
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                sizes="(min-width: 1152px) 309px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                className="object-cover"
+              />
             ) : null}
           </motion.div>
           {project.image ? null : (
@@ -38,73 +45,64 @@ function WorkCard({ project }: { project: Project }) {
             </span>
           )}
         </div>
-        <div className="flex items-start justify-between gap-6 px-3 pt-5 pb-3">
-          <div>
-            <p className="text-eyebrow text-subtle-foreground uppercase">{project.category}</p>
-            <h2 className="mt-2 text-title">{project.title}</h2>
-            <p className="mt-2 max-w-[28rem] text-small text-muted-foreground">
-              {project.summary ?? <Missing>a one-line summary</Missing>}
-            </p>
-          </div>
-          <motion.span
-            aria-hidden="true"
-            variants={{ hover: { rotate: 45 } }}
-            transition={smooth(duration.reveal * 0.56)}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime"
-          >
-            <ArrowUpRight className="size-5" />
-          </motion.span>
-        </div>
+        <h2 className="mt-6 text-title">{project.title}</h2>
+        <p className="mt-3.5 text-small text-muted-foreground">{project.summary ?? <Missing>a one-line summary</Missing>}</p>
       </Link>
     </motion.div>
   );
 }
 
 /**
- * Filterable project grid. The active filter is an ink pill that slides
- * between chips; cards rearrange with layout animation as the filter changes.
+ * Filterable project grid. The filters sit in one white pill; the active one
+ * is an ink pill that slides between them. Cards rearrange with layout
+ * animation as the filter changes. A project can match several services.
  */
-export function WorkGrid({ projects, categories }: { projects: Project[]; categories: string[] }) {
-  const [filter, setFilter] = useState(ALL);
+export function WorkGrid({ projects, services }: { projects: Project[]; services: readonly ProjectService[] }) {
+  const [filter, setFilter] = useState<string>(ALL);
   // Cards enter one by one on page load; after that, filter changes are immediate.
   const [entered, setEntered] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setEntered(true), 2600);
     return () => clearTimeout(timer);
   }, []);
-  const shown = filter === ALL ? projects : projects.filter((project) => project.category === filter);
-  const filters = [ALL, ...categories];
+  const matches = (project: Project, name: string) => name === ALL || project.services.includes(name as ProjectService);
+  const shown = projects.filter((project) => matches(project, filter));
+  const filters = [ALL, ...services];
 
   return (
     <div className="mx-auto w-[calc(100%-2rem)] max-w-content">
       <LayoutGroup>
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-          {filters.map((name) => {
-            const active = name === filter;
-            const count = name === ALL ? projects.length : projects.filter((p) => p.category === name).length;
-            return (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(name)}
-                className={cn(
-                  "relative h-10 rounded-full px-5 text-small font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring",
-                  active ? "text-white" : "smooth-chip bg-card text-foreground",
-                )}
-              >
-                {active ? (
-                  <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-0 rounded-full bg-brand-ink" />
-                ) : null}
-                <span className="relative">
-                  {name} <span className={active ? "text-white/70" : "text-subtle-foreground"}>{count}</span>
-                </span>
-              </button>
-            );
-          })}
+        {/* Scrolls sideways on narrow screens rather than wrapping out of the pill. */}
+        <div className="flex justify-center">
+          <div role="group" aria-label="Filter projects" className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-card px-4 py-2">
+            {filters.map((name) => {
+              const active = name === filter;
+              const count = projects.filter((project) => matches(project, name)).length;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(name)}
+                  className={cn(
+                    "relative h-8 shrink-0 rounded-full px-3 text-small font-medium whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
+                    active ? "text-white" : "text-foreground hover:bg-muted",
+                  )}
+                >
+                  {active ? (
+                    // The ink pill reaches 8px past its chip, so it has the design's 20px padding while the other chips stay tight.
+                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-y-0 -inset-x-2 rounded-full bg-brand-ink" />
+                  ) : null}
+                  <span className="relative">
+                    {name} ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <motion.ul layout className="mt-10 grid gap-6 md:grid-cols-2" aria-live="polite">
+        <motion.ul layout className="mt-12 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={true}>
             {shown.map((project, index) => (
               <motion.li
