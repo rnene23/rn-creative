@@ -9,7 +9,6 @@ import { motionOk, motionTokens } from "@/components/motion/tokens";
  * - data-hero-title: the h1, split into words that rise out of a mask
  * - data-hero-highlight: lime blocks that wipe in from the left
  * - data-hero-item: intro, buttons and slider, which rise in after the title
- * - data-hero-grid: the background grid, which drifts as the hero scrolls away
  * Parts marked data-hero-reveal stay hidden in CSS until this runs (globals.css).
  */
 export function HeroMotion({ children }: { children: React.ReactNode }) {
@@ -53,15 +52,6 @@ export function HeroMotion({ children }: { children: React.ReactNode }) {
           { autoAlpha: 0, y: 40, duration: intro, stagger: 0.12 * k },
           0.7 * k,
         );
-
-        const grid = q("[data-hero-grid]")[0];
-        if (grid) {
-          gsap.to(grid, {
-            yPercent: 18,
-            ease: "none",
-            scrollTrigger: { trigger: scope.current, start: "top top", end: "bottom top", scrub: true },
-          });
-        }
       });
     },
     { scope },

@@ -89,7 +89,7 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
-- The hero grid uses `--grid-line` (`#E6E6E6`), 194px cells.
+- The hero horizon grid uses `--grid-line` (`#D2D2D2`), 97px cells, tipped back 74° under a 520px perspective. The flat 194px grid behind the hero headline was removed on 2026-12-27.
 
 ## Icons
 
@@ -121,7 +121,7 @@ The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, c
   - Focus outlines ease in over 0.5s (base layer, so component transitions win).
 - **Page transitions:** each page is wrapped in `<PageTransition>` (`motion/page-transition.tsx`), React `<ViewTransition>` as the Next 16 guide describes. The old page fades and sinks (0.4s), the new one rises in (1.2s after 0.4s). Off with reduced motion.
 - **Cursor drift (subtle):** `<Drift>` (`motion/drift.tsx`) moves children marked `data-depth` by depth × 6px toward the cursor, eased over 1.8s with the CSS `translate` property, so it adds to GSAP and Motion transforms. Used on the hero slider (frame 1, screens -0.5) and the home case study media (1). Mouse only; off on touch and with reduced motion.
-- **Fast things stay fast:** the hero lens follows the cursor at 0.5s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
+- **Fast things stay fast:** the hero vanishing point follows the cursor at 0.6s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
 
 Shared values are in `src/components/motion/tokens.ts`. Use them instead of new numbers. Import GSAP from `@/components/motion/gsap`, which registers the plugins.
 
@@ -129,8 +129,7 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | --- | --- | --- | --- |
 | Hero headline | Words rise out of a mask, lime blocks wipe in | GSAP (SplitText) | `motion/hero-motion.tsx` |
 | Hero intro, buttons, slider | Rise in after the headline | GSAP | `motion/hero-motion.tsx` |
-| Hero grid | Drifts as the hero scrolls away | GSAP (ScrollTrigger) | `motion/hero-motion.tsx` |
-| Hero fidelity lens | A lens follows the cursor over the hero text and shows the same layout as a spec drawing: ink with a fine lime grid, outlined type, dashed boxes and style labels. Mouse and trackpad only; none on touch or with reduced motion | GSAP (`quickTo`) | `motion/hero-lens.tsx`, `HeroText spec` in `sections/hero.tsx` |
+| Hero horizon grid | A grid floor runs from just under the hero buttons to a horizon, behind the slider. It drifts toward the viewer; with a mouse the vanishing point follows the cursor and the floor speeds up as the cursor moves. Paused off screen; still with reduced motion. Chosen 2026-12-27 (option O), replacing the fidelity lens | GSAP (`quickTo`, ticker) | `motion/hero-horizon.tsx` |
 | Page headers (Work, case study, About, Contact) | Title words rise out of a mask and untilt (4°); eyebrow, intro and meta rise after it | GSAP (SplitText) | `motion/page-intro.tsx`, `pages/page-header.tsx` |
 | Work filter | The ink pill slides to the chosen chip; cards leave, enter and rearrange with layout animation | Motion (`layoutId`, `layout`, `AnimatePresence`) | `pages/work-grid.tsx` |
 | Work cards | Lift with a soft shadow, press on click, picture zoom, arrow turns 45°. Filter chips lift; the ink pill glides (1s) | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
@@ -164,7 +163,6 @@ Rules:
 - **Theme toggle is a placeholder.** `layout/theme-toggle.tsx` is the design's 40px grey round sun button beside the header CTA. It is `aria-disabled` and labelled "Dark mode, coming soon" until dark mode is approved. On hover it lifts (`smooth-chip`) and the sun turns 45°; it does nothing when clicked.
 - **`cn` knows the type tokens.** `src/lib/utils.ts` registers display, heading, subheading, title, body, small, caption and eyebrow as font sizes, so `text-body text-white` keeps both. Every component, shadcn ones included, must import `cn` from `@/lib/utils`, not from the `cn` package.
 - **Placeholders, not invented facts.** Use `<Missing>` (`ui/missing.tsx`) for any fact not supplied yet; it renders a dashed "[Add …]" label.
-- **Keep the lens copy in step.** The spec copy is the same `HeroText` markup, so a change to the hero text shows in both. Set its colours with arbitrary properties (`[color:…]`), not `text-white`: `cn` would drop the `text-display` or `text-body` size.
 - **Read `params` inside `<Suspense>`.** Partial Prefetching shares one shell for every link to a route, so a page must not await `params` at the top. Pass the promise to a child inside `<Suspense>` with a fallback shaped like the content (see `CaseStudy` and `CaseStudySkeleton` in `app/work/[slug]/page.tsx`).
 - Server components stay server components: wrap them in the client helpers (`Reveal`, `HoverCard`, the scenes) and mark parts with `data-*` attributes instead of making them client components.
 
