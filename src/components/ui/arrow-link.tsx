@@ -39,14 +39,14 @@ type ArrowLinkProps = Omit<React.ComponentProps<typeof Link>, "children"> &
 export function ArrowLink({ className, size, arrow = "circle", children, ...props }: ArrowLinkProps) {
   if (arrow === "inline") {
     return (
-      <Link data-inspect="Primary button" className={cn(arrowLinkVariants({ size }), "pr-5", className)} {...props}>
+      <Link className={cn(arrowLinkVariants({ size }), "pr-5", className)} {...props}>
         <RollLabel>{children}</RollLabel>
         <ArrowRight className={cn("size-4", arrowMove)} aria-hidden="true" />
       </Link>
     );
   }
   return (
-    <Link data-inspect="Primary button" className={cn(arrowLinkVariants({ size }), className)} {...props}>
+    <Link className={cn(arrowLinkVariants({ size }), className)} {...props}>
       <RollLabel>{children}</RollLabel>
       <span
         aria-hidden="true"

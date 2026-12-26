@@ -35,10 +35,10 @@ function HeroText() {
       </p>
 
       <div data-hero-item data-hero-reveal className="relative mt-12 flex flex-wrap items-center justify-center gap-4">
-        <PillLink href={hero.secondaryCta.href} size="lg">
+        <PillLink href={hero.secondaryCta.href} size="lg" data-inspect="Secondary button">
           {hero.secondaryCta.label}
         </PillLink>
-        <ArrowLink href={hero.primaryCta.href} size="lg">
+        <ArrowLink href={hero.primaryCta.href} size="lg" data-inspect="Primary button">
           {hero.primaryCta.label}
         </ArrowLink>
       </div>

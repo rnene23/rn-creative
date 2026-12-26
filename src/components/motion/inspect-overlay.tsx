@@ -5,20 +5,21 @@ import { cn } from "@/lib/utils";
 import { gsap } from "@/components/motion/gsap";
 
 /**
- * Inspect mode (option K, chosen 2026-12-27). Hovering a button anywhere on the
- * site, or a part of the hero marked data-inspect, selects it as in a design
- * tool: a box with corner handles, its name and style, its size, and the
- * spacing to its nearest neighbours. Everything is read live from the page.
+ * Inspect mode (option K, chosen 2026-12-27). Hovering a part marked
+ * data-inspect="Name" (the hero's headline, highlights, intro, buttons and
+ * slider) selects it as in a design tool: a box with corner handles, its name
+ * and style, its size, and the spacing to its nearest neighbours. Everything
+ * is read live from the page. Buttons elsewhere on the site are not marked
+ * (the site-wide version was reverted on 2026-12-27).
  *
- * - Buttons are found by themselves: every <button>, and links styled as
- *   buttons (smooth-btn, smooth-chip). data-inspect="Name" names a part.
- * - Spacing is measured to other inspectable parts inside the nearest
- *   data-inspect-scope, else inside the button's parent.
+ * - Links and buttons are described by their shape ("48px pill"), other parts by their font.
+ * - Spacing is measured to other marked parts inside the nearest
+ *   data-inspect-scope, else inside the part's parent.
  * - data-inspect-plain shows the name only, without the font.
  * Mouse and trackpad only. With reduced motion the box jumps instead of gliding.
  */
-const TARGETS = "[data-inspect], button, a.smooth-btn, a.smooth-chip";
-const BUTTONS = "button, a.smooth-btn, a.smooth-chip";
+const TARGETS = "[data-inspect]";
+const BUTTONS = "a, button";
 const POINTER_QUERY = "(hover: hover) and (pointer: fine)";
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const SIDES = ["up", "down", "left", "right"] as const;
@@ -42,7 +43,7 @@ function describe(el: HTMLElement, box: Box) {
   const style = getComputedStyle(el);
   const text = el.textContent?.trim() ?? "";
   const isButton = el.matches(BUTTONS);
-  const name = el.dataset.inspect || (isButton ? (text ? "Button" : "Icon button") : el.tagName.toLowerCase());
+  const name = el.dataset.inspect || el.tagName.toLowerCase();
   if (el.hasAttribute("data-inspect-plain")) return name;
 
   const size = Math.round(parseFloat(style.fontSize));

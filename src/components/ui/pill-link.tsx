@@ -32,11 +32,7 @@ type PillLinkProps = Omit<React.ComponentProps<typeof Link>, "children"> &
 
 export function PillLink({ className, tone, size, children, ...props }: PillLinkProps) {
   return (
-    <Link
-      data-inspect={tone === "lime" ? "Lime button" : "Secondary button"}
-      className={cn(pillLinkVariants({ tone, size }), className)}
-      {...props}
-    >
+    <Link className={cn(pillLinkVariants({ tone, size }), className)} {...props}>
       <RollLabel>{children}</RollLabel>
     </Link>
   );
