@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { motion, stagger } from "motion/react";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import { isCurrent } from "@/components/layout/nav-links";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { riseIn } from "@/components/motion/reveal";
 import { motionTokens } from "@/components/motion/tokens";
@@ -15,8 +18,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-/** Menu for screens below md. The design has no mobile layout yet. Links rise in one by one when it opens. */
+/**
+ * Menu for screens below md. The design has no mobile layout yet. Links rise in one by one when it opens.
+ * The current page sits in an ink pill, as in the header (no glide: the menu closes on tap).
+ */
 export function MobileNav() {
+  const pathname = usePathname();
   return (
     <Sheet>
       <SheetTrigger
@@ -43,7 +50,11 @@ export function MobileNav() {
                 <SheetClose asChild>
                   <Link
                     href={item.href}
-                    className="block rounded-md py-3 font-heading text-title outline-none focus-visible:ring-3 focus-visible:ring-ring"
+                    aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+                    className={cn(
+                      "block rounded-full px-5 py-3 font-heading text-title outline-none focus-visible:ring-3 focus-visible:ring-ring",
+                      isCurrent(pathname, item.href) ? "bg-brand-ink text-white" : "text-foreground",
+                    )}
                   >
                     {item.label}
                   </Link>
