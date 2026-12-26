@@ -132,7 +132,7 @@
     --muted: #e8e8e8; /* ~ not in the design, neutral step below the page */
     --muted-foreground: #3b3b3b; /* body copy, 9.9:1 on page */
     --subtle-foreground: #636363; /* captions, 5.3:1 on page */
-    --grid-line: #d2d2d2; /* hero horizon grid floor (darker than #e6e6e6: perspective thins the lines) */
+    --grid-line: #e6e6e6; /* hero background grid */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
     --destructive: oklch(0.577 0.245 27.325);

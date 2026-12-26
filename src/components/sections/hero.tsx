@@ -3,13 +3,18 @@ import { ArrowLink } from "@/components/ui/arrow-link";
 import { PillLink } from "@/components/ui/pill-link";
 import { CompareSlider } from "@/components/sections/compare-slider";
 import { Drift } from "@/components/motion/drift";
-import { HeroHorizon } from "@/components/motion/hero-horizon";
 import { HeroMotion } from "@/components/motion/hero-motion";
+import { HeroParallax } from "@/components/motion/hero-parallax";
 
-/** Italic word on a lime block, sized to the line box (about 96px at 80px). */
+/**
+ * Italic word on a lime block, sized to the line box (about 96px at 80px).
+ * The block is its own layer behind the word, so the highlight parallax can
+ * slip it out of register (motion/hero-parallax.tsx).
+ */
 function Highlight({ children }: { children: React.ReactNode }) {
   return (
-    <em data-hero-highlight data-inspect="Highlight · lime block" className="relative mx-[0.04em] inline-block bg-brand-lime px-[0.35em] leading-[1.2]">
+    <em data-hero-highlight data-inspect="Highlight · lime block" className="relative isolate mx-[0.04em] inline-block px-[0.35em] leading-[1.2]">
+      <span data-hero-block aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-lime" />
       {children}
     </em>
   );
@@ -50,11 +55,17 @@ export function Hero() {
   return (
     <section id="intro" aria-labelledby="hero-title" data-inspect-scope className="relative isolate scroll-mt-28">
       <HeroMotion>
-        <HeroText />
+        <HeroParallax>
+          {/* Decorative grid: 1px lines every 194px, fading out below the buttons. The wrapper drifts with
+              the cursor (HeroParallax); the grid itself drifts as the hero scrolls away (HeroMotion). */}
+          <div aria-hidden="true" data-hero-grid-drift className="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[52rem]">
+            <div
+              data-hero-grid
+              className="absolute -inset-x-6 inset-y-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:194px_194px] bg-[position:center_top] [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+            />
+          </div>
 
-        {/* The horizon sits just under the buttons: the grid floor runs from it behind the slider. */}
-        <div className="relative">
-          <HeroHorizon />
+          <HeroText />
 
           <div className="mx-auto w-[calc(100%-2rem)] max-w-content text-center">
             <figure data-hero-item data-hero-reveal className="pt-10 md:pt-16">
@@ -79,7 +90,7 @@ export function Hero() {
               <figcaption className="mt-6 text-caption text-subtle-foreground">{hero.compare.caption}</figcaption>
             </figure>
           </div>
-        </div>
+        </HeroParallax>
       </HeroMotion>
     </section>
   );

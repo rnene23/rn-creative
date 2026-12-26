@@ -89,7 +89,7 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
-- The hero horizon grid uses `--grid-line` (`#D2D2D2`), 97px cells, tipped back 74° under a 520px perspective. The flat 194px grid behind the hero headline was removed on 2026-12-27.
+- The hero grid uses `--grid-line` (`#E6E6E6`), 194px cells. (The horizon grid floor tried on 2026-12-27 was replaced by the highlight parallax the same day.)
 
 ## Icons
 
@@ -121,7 +121,7 @@ The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, c
   - Focus outlines ease in over 0.5s (base layer, so component transitions win).
 - **Page transitions:** each page is wrapped in `<PageTransition>` (`motion/page-transition.tsx`), React `<ViewTransition>` as the Next 16 guide describes. The old page fades and sinks (0.4s), the new one rises in (1.2s after 0.4s). Off with reduced motion.
 - **Cursor drift (subtle):** `<Drift>` (`motion/drift.tsx`) moves children marked `data-depth` by depth × 6px toward the cursor, eased over 1.8s with the CSS `translate` property, so it adds to GSAP and Motion transforms. Used on the hero slider (frame 1, screens -0.5) and the home case study media (1). Mouse only; off on touch and with reduced motion.
-- **Fast things stay fast:** the hero vanishing point follows the cursor at 0.6s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
+- **Fast things stay fast:** the hero highlight parallax follows the cursor at 0.6s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
 
 Shared values are in `src/components/motion/tokens.ts`. Use them instead of new numbers. Import GSAP from `@/components/motion/gsap`, which registers the plugins.
 
@@ -129,7 +129,8 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | --- | --- | --- | --- |
 | Hero headline | Words rise out of a mask, lime blocks wipe in | GSAP (SplitText) | `motion/hero-motion.tsx` |
 | Hero intro, buttons, slider | Rise in after the headline | GSAP | `motion/hero-motion.tsx` |
-| Hero horizon grid | A grid floor runs from just under the hero buttons to a horizon, behind the slider. It drifts toward the viewer; with a mouse the vanishing point follows the cursor and the floor speeds up as the cursor moves. Paused off screen; still with reduced motion. Chosen 2026-12-27 (option O), replacing the fidelity lens | GSAP (`quickTo`, ticker) | `motion/hero-horizon.tsx` |
+| Hero grid | Drifts as the hero scrolls away | GSAP (ScrollTrigger) | `motion/hero-motion.tsx` |
+| Hero highlight parallax | As the cursor moves over the hero, the headline tilts toward it (up to 6° and 8°), the lime blocks slip up to 12px behind their words like print out of register, and the grid drifts up to 10px. Eases back when the cursor leaves. Mouse and trackpad only; none on touch or with reduced motion. Chosen 2026-12-27 (option I), replacing the horizon grid | GSAP (`quickTo`) | `motion/hero-parallax.tsx` |
 | Hero inspect mode | Hovering a hero part marked `data-inspect` (headline, highlights, intro, both buttons, slider) selects it as in a design tool: an ink box with corner handles, its name and style ("Primary button · 48px pill · Inter 600, 14"), its size in lime, and the spacing to its nearest neighbours. Read live from the page. Mouse and trackpad only; the box jumps instead of gliding with reduced motion. Chosen 2026-12-27 (option K); the version on every button was reverted the same day | Canvas + GSAP ticker | `motion/inspect-overlay.tsx` (mounted once in `app/layout.tsx`) |
 | Page headers (Work, case study, About, Contact) | Title words rise out of a mask and untilt (4°); eyebrow, intro and meta rise after it | GSAP (SplitText) | `motion/page-intro.tsx`, `pages/page-header.tsx` |
 | Work filter | The ink pill slides to the chosen chip; cards leave, enter and rearrange with layout animation | Motion (`layoutId`, `layout`, `AnimatePresence`) | `pages/work-grid.tsx` |
