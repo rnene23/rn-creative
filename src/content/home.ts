@@ -41,6 +41,17 @@ export const hero = {
       alt: "Recova customers dashboard, high fidelity design",
       name: "High fidelity",
     },
+    // Notes that name each part of the wireframe as the divider passes it.
+    // x and y are the note's top-left corner, in % of the screen.
+    notes: [
+      { label: "Sidebar navigation", x: 1.6, y: 40 },
+      { label: "KPI cards", x: 14.6, y: 12 },
+      { label: "Collection chart", x: 14.6, y: 31 },
+      { label: "Customer table", x: 14.6, y: 52 },
+      { label: "Trust chart", x: 47, y: 31 },
+      { label: "Collection schedule", x: 79.6, y: 12 },
+      { label: "Activity feed", x: 79.6, y: 52 },
+    ],
     caption: "Drag the divider to compare the low and high fidelity designs.",
   },
 };

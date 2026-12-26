@@ -68,6 +68,7 @@ export function Hero() {
                       height={hero.compare.height}
                       before={hero.compare.before}
                       after={hero.compare.after}
+                      notes={hero.compare.notes}
                       preload
                       introSweep
                     />

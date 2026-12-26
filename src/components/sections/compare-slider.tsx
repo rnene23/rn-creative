@@ -1,13 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronsLeftRight } from "lucide-react";
 import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
 import { gsap, useGSAP } from "@/components/motion/gsap";
 import { motionOk, motionTokens, smooth } from "@/components/motion/tokens";
 
 type CompareImage = { src: string; alt: string; name: string };
+
+/** A note naming one part of the "before" image. x and y are its top-left corner, in % of the frame. */
+type CompareNote = { label: string; x: number; y: number };
 
 type CompareSliderProps = {
   label: string;
@@ -20,12 +24,19 @@ type CompareSliderProps = {
   preload?: boolean;
   /** Sweep the divider once after load, to show that it can be dragged. */
   introSweep?: boolean;
+  /** Notes shown on the "before" side once the divider has passed them (from md up). */
+  notes?: readonly CompareNote[];
 };
+
+/** Gap kept between a note or side label and the divider, in px. */
+const NOTE_GAP = 16;
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 /**
- * Before/after image comparison. Drag anywhere on the image, or focus the
+ * Before/after image comparison, annotated: as the divider passes a part of
+ * the "before" image, a note names it, and the side labels fade out as the
+ * divider nears their edge. Drag anywhere on the image, or focus the
  * handle and use the arrow keys, Page Up/Down, Home and End.
  */
 export function CompareSlider({
@@ -36,9 +47,29 @@ export function CompareSlider({
   after,
   preload = false,
   introSweep = false,
+  notes = [],
 }: CompareSliderProps) {
   const [position, setPosition] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
+  const noteRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const sideRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  // Frame, note and side label widths in px, so each note shows only once it fits beside the divider.
+  const [sizes, setSizes] = useState({ frame: 0, notes: [] as number[], sides: [0, 0] });
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const measure = () =>
+      setSizes({
+        frame: frame.clientWidth,
+        notes: noteRefs.current.map((el) => el?.offsetWidth ?? 0),
+        sides: sideRefs.current.map((el) => el?.offsetWidth ?? 0),
+      });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
   const dragging = useRef(false);
   const sweep = useRef<gsap.core.Timeline | null>(null);
 
@@ -53,8 +84,9 @@ export function CompareSlider({
       const update = () => setPosition(value.position);
       sweep.current = gsap
         .timeline({ delay: 1.8 * k, defaults: { ease: "power2.inOut", onUpdate: update } })
-        .to(value, { position: 28, duration: 0.9 * k })
-        .to(value, { position: 72, duration: 1.2 * k })
+        // Wide enough to pass every note, so the sweep shows them off.
+        .to(value, { position: 16, duration: 1 * k })
+        .to(value, { position: 86, duration: 1.5 * k })
         .to(value, { position: 50, duration: 0.9 * k, ease: motionTokens.gsapEase });
     });
     return () => mm.revert();
@@ -95,7 +127,12 @@ export function CompareSlider({
   }
 
   const rounded = Math.round(position);
-  const sizes = "(min-width: 1152px) 1088px, calc(100vw - 4rem)";
+  const imageSizes = "(min-width: 1152px) 1088px, calc(100vw - 4rem)";
+  /** Pixels between the divider and a point at x% of the frame. */
+  const room = (x: number) => ((position - x) / 100) * sizes.frame;
+  const measured = sizes.frame > 0;
+  const showBefore = measured && room(0) > sizes.sides[0] + NOTE_GAP * 2;
+  const showAfter = measured && -room(100) > sizes.sides[1] + NOTE_GAP * 2;
 
   return (
     <div
@@ -118,7 +155,7 @@ export function CompareSlider({
         src={after.src}
         alt={after.alt}
         fill
-        sizes={sizes}
+        sizes={imageSizes}
         preload={preload}
         draggable={false}
         className="object-cover"
@@ -131,15 +168,56 @@ export function CompareSlider({
           src={before.src}
           alt={before.alt}
           fill
-          sizes={sizes}
+          sizes={imageSizes}
           preload={preload}
           draggable={false}
           className="object-cover"
         />
       </div>
 
+      {/* The notes and labels repeat what the alt text and slider value say, so screen readers skip them. */}
+      <div aria-hidden="true">
+        {notes.map((note, i) => {
+          const shown = measured && room(note.x) > (sizes.notes[i] ?? 0) + NOTE_GAP;
+          return (
+            <span
+              key={note.label}
+              ref={(el) => {
+                noteRefs.current[i] = el;
+              }}
+              data-shown={shown}
+              className="pointer-events-none absolute hidden h-7 origin-left scale-90 items-center gap-2 rounded-full bg-brand-ink pr-3 pl-2.5 text-caption font-medium whitespace-nowrap text-white opacity-0 shadow-chip transition-[opacity,scale] duration-800 ease-smooth data-[shown=true]:scale-100 data-[shown=true]:opacity-100 md:flex"
+              style={{ left: `${note.x}%`, top: `${note.y}%` }}
+            >
+              <span className="size-2 rounded-full bg-brand-lime" />
+              {note.label}
+            </span>
+          );
+        })}
+
+        {[
+          { name: before.name, shown: showBefore, side: "left-3 sm:left-4 bg-white text-brand-ink ring-1 ring-border" },
+          { name: after.name, shown: showAfter, side: "right-3 sm:right-4 bg-brand-ink text-white" },
+        ].map((label, i) => (
+          <span
+            key={label.name}
+            ref={(el) => {
+              sideRefs.current[i] = el;
+            }}
+            data-shown={label.shown}
+            className={cn(
+              "pointer-events-none absolute top-3 flex h-7 items-center rounded-full px-3 text-caption font-medium whitespace-nowrap opacity-0 transition-opacity duration-800 ease-smooth data-[shown=true]:opacity-100 sm:top-4",
+              label.side,
+            )}
+          >
+            {label.name}
+          </span>
+        ))}
+      </div>
+
+      {/* Ink, not lime: lime is never a line on a light background. */}
       <div
-        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-brand-lime"
+        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-brand-ink"
         style={{ left: `${position}%` }}
         aria-hidden="true"
       />
@@ -153,7 +231,7 @@ export function CompareSlider({
         aria-valuenow={rounded}
         aria-valuetext={`${rounded}% ${before.name.toLowerCase()}, ${100 - rounded}% ${after.name.toLowerCase()}`}
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-lime text-brand-ink shadow-sm transition-shadow duration-700 ease-smooth outline-none hover:shadow-halo focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+        className="absolute top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-lime text-brand-ink shadow-sm ring-2 ring-brand-ink transition-shadow duration-700 ease-smooth outline-none hover:shadow-halo focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
         style={{ left: `${position}%` }}
         whileHover={{ scale: 1.15 }}
         whileTap={{ scale: 1.05 }}
