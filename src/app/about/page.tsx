@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const column = "mx-auto w-[calc(100%-2rem)] max-w-content";
-const section = "mt-24 md:mt-32";
+const section = "mt-24 md:mt-26";
 
 /** The three tool layers, top to bottom: white, ink, then grey. */
 const layers = [
@@ -143,7 +143,7 @@ export default function AboutPage() {
         <PageIntro
           className={cn(
             column,
-            "relative lg:grid lg:min-h-[42rem] lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]",
+            "relative lg:grid lg:min-h-[33.5rem] lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]",
           )}
         >
           <h1 id="about-title" className="sr-only">
@@ -167,7 +167,7 @@ export default function AboutPage() {
           </p>
 
           {portrait ? (
-            <div className="max-lg:-mx-4 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[40rem] lg:-translate-x-1/2">
+            <div className="max-lg:-mx-4 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[36rem] lg:-translate-x-1/2">
               <SplitPortrait className="relative mx-auto aspect-[1319/1193] w-[90%] max-w-[34rem] lg:w-full lg:max-w-none">
                 <Image
                   data-split="build"
@@ -176,7 +176,7 @@ export default function AboutPage() {
                   height={portrait.height}
                   alt="Randy Nene, arms crossed, in a black sweater"
                   priority
-                  sizes="(min-width: 1024px) 640px, (min-width: 640px) 544px, 90vw"
+                  sizes="(min-width: 1024px) 576px, (min-width: 640px) 544px, 90vw"
                   className="absolute inset-0 size-full [clip-path:inset(0_0_0_50%)]"
                 />
                 <Image
@@ -187,7 +187,7 @@ export default function AboutPage() {
                   alt=""
                   aria-hidden="true"
                   priority
-                  sizes="(min-width: 1024px) 640px, (min-width: 640px) 544px, 90vw"
+                  sizes="(min-width: 1024px) 576px, (min-width: 640px) 544px, 90vw"
                   className="absolute inset-0 size-full contrast-105 grayscale [clip-path:inset(0_50%_0_0)]"
                 />
               </SplitPortrait>
@@ -198,7 +198,7 @@ export default function AboutPage() {
             aria-hidden="true"
             data-intro-item
             data-intro-reveal
-            className="relative z-10 pl-[0.3em] font-heading text-hero leading-normal text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-10"
+            className="relative z-10 pl-[0.3em] font-heading text-hero leading-normal text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-3"
           >
             <em className="-ml-[0.3em] bg-brand-lime px-[0.3em] py-[0.1em] text-brand-ink">
               {title.highlight}
@@ -221,12 +221,12 @@ export default function AboutPage() {
             {services.title}
           </h2>
         </Reveal>
-        <StaggerList className="mt-12 grid gap-5 md:grid-cols-3">
+        <StaggerList className="mt-10 grid gap-5 md:grid-cols-3">
           {services.design.map((item) => (
             <IconCard key={item.title} item={item} tile="size-13" />
           ))}
         </StaggerList>
-        <Reveal className="mt-7 rounded-xl bg-card p-5">
+        <Reveal className="mt-5 rounded-xl bg-card p-5">
           <div className="grid gap-6 rounded-lg bg-brand-ink p-6 text-white md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
             <div>
               <span
@@ -263,7 +263,7 @@ export default function AboutPage() {
         </Reveal>
         <StaggerList
           as="ol"
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {process.items.map((item, index) => (
             <IconCard
@@ -281,8 +281,7 @@ export default function AboutPage() {
         data-header-ink
         className={cn(
           column,
-          section,
-          "rounded-xl bg-brand-ink px-6 py-12 text-white md:px-10 md:pt-12 md:pb-10",
+          "mt-24 rounded-xl bg-brand-ink px-6 py-12 text-white md:px-10 md:pt-12 md:pb-10",
         )}
       >
         <AboutExperience />
@@ -294,7 +293,7 @@ export default function AboutPage() {
             {tools.title}
           </h2>
         </Reveal>
-        <div className="mt-12 flex flex-col">
+        <div className="mt-10 flex flex-col">
           {tools.groups.map((group, index) => {
             const tone = layers[index % layers.length];
             return (
