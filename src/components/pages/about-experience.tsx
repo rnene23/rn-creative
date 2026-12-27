@@ -4,159 +4,159 @@ import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 const { experience } = about;
-const ROW = 3.25; // rem per year on the seam (52px)
+const years = Array.from(
+  { length: experience.to - experience.from + 1 },
+  (_, i) => experience.from + i,
+);
 
 const yearSpan = (job: Job) =>
   `${job.start}${job.end === job.start ? "" : ` – ${job.end ?? "now"}`}`;
 const endOf = (job: Job) => job.end ?? experience.to;
 
-/** Lane 0 sits next to the seam; a job that overlaps another moves one lane out. Longer jobs go first. */
-function withLanes(jobs: Job[]) {
-  const sorted = [...jobs].sort(
-    (a, b) => endOf(b) - b.start - (endOf(a) - a.start),
-  );
-  const lanes: Job[][] = [];
-  return sorted.map((job) => {
-    let lane = lanes.findIndex((taken) =>
-      taken.every(
-        (other) => job.start > endOf(other) || endOf(job) < other.start,
-      ),
-    );
-    if (lane === -1) lane = lanes.push([]) - 1;
-    lanes[lane].push(job);
-    return { job, lane };
-  });
+/** Where a job's bar starts and how wide it is, as a share of the year axis. */
+function barBox(job: Job) {
+  const left = ((job.start - experience.from) / years.length) * 100;
+  const width = ((endOf(job) - job.start + 1) / years.length) * 100;
+  return { left: `${left}%`, width: `calc(${width}% - 0.5rem)` };
 }
 
-/** Bracket and label for one job, placed on its side of the seam (md and up). */
-function SeamJob({ job, lane }: { job: Job; lane: number }) {
-  const left = job.kind === "contract";
-  const top = (job.start - experience.from) * ROW + 0.5;
-  const bottom = (endOf(job) - experience.from) * ROW + 1.1;
-  const height = Math.max(bottom - top, 1);
-  const side = left ? "right" : "left";
+const kindBar: Record<Job["kind"], string> = {
+  "full-time": "bg-brand-lime text-brand-ink",
+  contract: "border-[1.5px] border-brand-lime text-white",
+};
 
+function Legend() {
   return (
-    <>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute w-3.5 border-y-2",
-          left
-            ? "rounded-r-md border-r-2 border-brand-ink"
-            : "rounded-l-md border-l-2 border-brand-lime",
-        )}
-        style={{
-          top: `${top}rem`,
-          height: `${height}rem`,
-          [side]: `calc(50% + ${2.5 + lane * 1.5}rem)`,
-        }}
-      />
-      <div
-        className={cn(
-          "absolute max-w-[calc(50%-6rem)]",
-          left ? "text-right" : "text-white",
-        )}
-        style={{
-          top: `${top + height / 2 - 1.1}rem`,
-          [side]: "calc(50% + 5.5rem)",
-        }}
-      >
-        <p className="text-small font-semibold">{job.company}</p>
-        <p
-          className={cn(
-            "mt-1 flex flex-wrap items-center gap-1.5 text-caption",
-            left ? "justify-end text-subtle-foreground" : "text-white/70",
-          )}
-        >
-          {yearSpan(job)} ·{" "}
-          {job.role ?? (
-            <Missing
-              className={left ? undefined : "border-white/40 text-white/70"}
-            >
-              role
-            </Missing>
-          )}
-        </p>
-      </div>
-    </>
+    <ul className="flex gap-5 text-small text-white/75">
+      {(["full-time", "contract"] as const).map((kind) => (
+        <li key={kind} className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className={cn("h-2.5 w-5.5 rounded-sm", kindBar[kind])}
+          />
+          {experience.labels[kind]}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 /**
- * Experience as a timeline down the seam: contracts on the white side,
- * full-time roles on the ink side, the years on the centre line. Below md it
- * becomes one list in date order.
+ * Experience as a timeline on ink, as in the wireframe: one row per company,
+ * latest first, with a bar across the years it covers (lime for full-time,
+ * outlined for contracts). Below lg, where a one-year bar is too narrow for its dates, it becomes a list.
  */
 export function AboutExperience() {
-  const years = Array.from(
-    { length: experience.to - experience.from + 1 },
-    (_, i) => experience.from + i,
-  );
-  const milestones = new Set(
-    experience.jobs.flatMap((job) => [job.start, job.end ?? experience.to]),
-  );
-  const contracts = withLanes(
-    experience.jobs.filter((job) => job.kind === "contract"),
-  );
-  const fullTime = withLanes(
-    experience.jobs.filter((job) => job.kind === "full-time"),
-  );
+  const milestones = new Set(experience.jobs.map((job) => job.start));
+  const latestFirst = [...experience.jobs].reverse();
 
   return (
     <>
-      <div
-        className="grid grid-cols-2 text-eyebrow uppercase max-md:hidden"
-        aria-hidden="true"
-      >
-        <span className="pr-12 text-right text-subtle-foreground">
-          {experience.labels.contract}
-        </span>
-        <span className="pl-12 text-white/70">
-          {experience.labels["full-time"]}
-        </span>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal>
+          <h2 id="about-experience" className="text-heading">
+            {experience.title}
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Legend />
+        </Reveal>
       </div>
 
-      <Reveal className="relative mt-4 max-md:hidden">
-        <div
-          className="relative"
-          style={{ height: `${years.length * ROW}rem` }}
-        >
-          {years.map((year, i) => {
-            const last = i === years.length - 1;
-            return (
-              <span
-                key={year}
-                className={cn(
-                  "absolute left-1/2 -translate-x-1/2 rounded-full px-2.5 py-1 text-caption font-semibold",
-                  milestones.has(year)
-                    ? "bg-brand-lime text-brand-ink"
-                    : "border border-border bg-card text-foreground",
-                )}
-                style={{ top: `${i * ROW}rem` }}
+      <Reveal className="mt-10 max-lg:hidden">
+        <table className="w-full table-fixed border-collapse text-left">
+          <caption className="sr-only">
+            Companies I have worked with, by year
+          </caption>
+          <thead>
+            <tr className="border-b border-white/10 text-small">
+              <th
+                scope="col"
+                className="w-56 pb-4 font-normal text-white/50 xl:w-64"
               >
-                {last ? "Now" : year}
-              </span>
-            );
-          })}
-          {[...contracts, ...fullTime].map(({ job, lane }) => (
-            <SeamJob key={job.company} job={job} lane={lane} />
-          ))}
-        </div>
+                Company
+              </th>
+              <th scope="col" className="pb-4 font-normal">
+                <span className="sr-only">Years</span>
+                <span
+                  aria-hidden="true"
+                  className="grid"
+                  style={{
+                    gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))`,
+                  }}
+                >
+                  {years.map((year) => (
+                    <span
+                      key={year}
+                      className={cn(
+                        "font-semibold",
+                        milestones.has(year) || year === experience.to
+                          ? "text-white"
+                          : "text-white/40",
+                      )}
+                    >
+                      {year}
+                    </span>
+                  ))}
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {latestFirst.map((job) => (
+              <tr key={job.company} className="border-b border-white/5">
+                <th scope="row" className="py-4 pr-4 font-normal">
+                  <p className="text-body font-semibold">{job.company}</p>
+                  <p className="mt-1">
+                    {job.role ?? (
+                      <Missing className="border-white/30 text-white/60">
+                        role
+                      </Missing>
+                    )}
+                  </p>
+                </th>
+                <td className="relative py-4">
+                  <span
+                    className={cn(
+                      "absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-sm px-3 text-small font-semibold whitespace-nowrap",
+                      kindBar[job.kind],
+                    )}
+                    style={barBox(job)}
+                  >
+                    <span className="sr-only">
+                      {experience.labels[job.kind]},{" "}
+                    </span>
+                    {yearSpan(job)}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Reveal>
 
-      <StaggerList as="ol" className="flex flex-col gap-6 px-6 md:hidden">
-        {experience.jobs.map((job) => (
+      <StaggerList as="ol" className="mt-8 flex flex-col gap-6 lg:hidden">
+        {latestFirst.map((job) => (
           <StaggerItem
             key={job.company}
-            className="border-l-2 border-brand-ink pl-4"
+            className={cn(
+              "border-l-2 pl-4",
+              job.kind === "full-time"
+                ? "border-brand-lime"
+                : "border-white/30",
+            )}
           >
-            <p className="text-caption font-semibold text-subtle-foreground uppercase">
+            <p className="text-caption font-semibold text-white/60 uppercase">
               {experience.labels[job.kind]}
             </p>
             <p className="mt-1 text-body font-semibold">{job.company}</p>
-            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-small text-muted-foreground">
-              {yearSpan(job)} · {job.role ?? <Missing>role</Missing>}
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-small text-white/70">
+              {yearSpan(job)} ·{" "}
+              {job.role ?? (
+                <Missing className="border-white/30 text-white/60">
+                  role
+                </Missing>
+              )}
             </p>
           </StaggerItem>
         ))}

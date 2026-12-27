@@ -1,10 +1,56 @@
-import { process, services } from "@/content/home";
+import { CodeXml, Grid2x2Plus, MonitorSmartphone, Palette } from "lucide-react";
+import {
+  IconBrandAdobeIllustrator,
+  IconBrandAdobePhotoshop,
+  IconBrandAdobeXd,
+  IconBrandClaude,
+  IconBrandCss3,
+  IconBrandFigma,
+  IconBrandGithub,
+  IconBrandHtml5,
+  IconBrandJira,
+  IconBrandOpenai,
+  IconBrandTailwind,
+  type Icon,
+} from "@tabler/icons-react";
+import { process, type IconItem } from "@/content/home";
+
+// The four services as icon cards. The home page now shows three numbered
+// cards instead (content/home.ts), so the About page keeps its own list.
+const serviceItems = [
+  {
+    title: "Product Design",
+    body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
+    icon: Grid2x2Plus,
+  },
+  {
+    title: "UX/UI Design",
+    body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
+    icon: MonitorSmartphone,
+  },
+  {
+    title: "Graphic Design",
+    body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
+    icon: Palette,
+  },
+  {
+    title: "Front-end",
+    body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
+    icon: CodeXml,
+  },
+] satisfies IconItem[];
 
 /**
- * About page copy, laid out as "Two halves" (option D, chosen 2026-12-27 from
- * the wireframe public/images/About.jpg): the designer on the left, the
- * developer on the right. Facts not supplied yet are null and show as [Add …].
+ * About page copy, laid out from the wireframe public/images/About.jpg
+ * (updated 2026-12-27): a hero split white and ink, What I do, How I work as a
+ * zigzag, an Experience timeline and the tools in three stacked layers.
+ * Facts not supplied yet are null and show as [Add …].
  */
+
+/** A tool and its brand logo (Tabler). Where Tabler has no logo, the chip shows initials instead. */
+export type Tool =
+  | { name: string; logo: Icon; initials?: never }
+  | { name: string; logo: null; initials: string };
 
 export type Job = {
   company: string;
@@ -13,12 +59,11 @@ export type Job = {
   start: number;
   /** null means the job is current ("now"). */
   end: number | null;
-  /** Read from the wireframe: brackets above its year line, contracts; below, full-time. TODO: confirm. */
+  /** As the wireframe shows it (lime bar full-time, outlined bar contract). TODO: confirm. */
   kind: "contract" | "full-time";
 };
 
 export const about = {
-  sides: { design: "The designer", build: "The developer" },
   title: {
     design: "Designer first,",
     highlight: "building",
@@ -31,22 +76,18 @@ export const about = {
       "I'm also growing as a front-end developer, building my skills with vibe coding, HTML and CSS, so what I design launches the way it was designed. I enjoy every kind of collaboration.",
   },
   services: {
-    title: { design: "What I", build: "do", label: "What I do" },
-    // Product, UX/UI and Graphic Design on the left; Front-end on the right.
-    design: services.items.slice(0, 3),
-    build: services.items.slice(3),
+    title: "What I do",
+    // Product, UX/UI and Graphic Design in a row; Front-end in its own wide card below.
+    design: serviceItems.slice(0, 3),
+    build: serviceItems[3],
   },
   process: {
-    title: { design: "How I", build: "work", label: "How I work" },
-    // Discover to Design on the left; Develop and Deliver on the right.
-    design: process.items.slice(0, 4),
-    build: process.items.slice(4),
-    note: "No hand-off gap: the person who drew step 04 builds step 05.",
+    title: "How I work",
+    items: process.items,
   },
   experience: {
-    // Split mid-word across the seam, as in the chosen design.
-    title: { design: "Experi", build: "ence", label: "Experience" },
-    labels: { contract: "Contracts", "full-time": "Full-time" },
+    title: "Experience",
+    labels: { "full-time": "Full-time", contract: "Contract" },
     // The timeline runs from the first year to this one. Update it each year.
     from: 2018,
     to: 2026,
@@ -89,23 +130,38 @@ export const about = {
     ] satisfies Job[] as Job[],
   },
   tools: {
-    design: {
-      title: "Design tools",
-      items: [
-        "Figma",
-        "Adobe XD",
-        "Adobe Photoshop",
-        "Adobe Illustrator",
-        "Canva",
-      ],
-    },
-    build: {
-      title: "Build tools",
-      items: ["HTML", "CSS", "Tailwind CSS", "GitHub", "Claude Code", "Codex"],
-    },
-    other: {
-      title: "Other tools",
-      items: ["OutSystems", "Balsamiq", "Impeccable AI", "Jira"],
-    },
+    title: "Tech stacked",
+    groups: [
+      {
+        title: "Design",
+        items: [
+          { name: "Figma", logo: IconBrandFigma },
+          { name: "Adobe XD", logo: IconBrandAdobeXd },
+          { name: "Adobe Photoshop", logo: IconBrandAdobePhotoshop },
+          { name: "Adobe Illustrator", logo: IconBrandAdobeIllustrator },
+          { name: "Canva", logo: null, initials: "Ca" },
+        ],
+      },
+      {
+        title: "Build",
+        items: [
+          { name: "HTML", logo: IconBrandHtml5 },
+          { name: "CSS", logo: IconBrandCss3 },
+          { name: "Tailwind CSS", logo: IconBrandTailwind },
+          { name: "GitHub", logo: IconBrandGithub },
+          { name: "Claude Code", logo: IconBrandClaude },
+          { name: "Codex", logo: IconBrandOpenai },
+        ],
+      },
+      {
+        title: "Other",
+        items: [
+          { name: "OutSystems", logo: null, initials: "Os" },
+          { name: "Balsamiq", logo: null, initials: "Bq" },
+          { name: "Impeccable AI", logo: null, initials: "Im" },
+          { name: "Jira", logo: IconBrandJira },
+        ],
+      },
+    ] satisfies { title: string; items: Tool[] }[],
   },
 };

@@ -8,9 +8,9 @@ type SplitPortraitProps = { children: React.ReactNode; className?: string };
 
 /**
  * About portrait on the seam: the grey half (data-split="design") and the
- * colour half (data-split="build") open outward from the centre line, then
- * the portrait rises slowly as the hero scrolls away. With reduced motion the
- * halves are simply shown.
+ * colour half (data-split="build") open outward from the centre line. A
+ * wrapper marked data-split-drift, if there is one, rises slowly as the hero
+ * scrolls away. With reduced motion the halves are simply shown.
  */
 export function SplitPortrait({ children, className }: SplitPortraitProps) {
   const scope = useRef<HTMLDivElement>(null);
@@ -36,7 +36,9 @@ export function SplitPortrait({ children, className }: SplitPortraitProps) {
           { clipPath: "inset(0% 50% 0% 50%)" },
           { clipPath: "inset(0% 0% 0% 50%)", ...defaults },
         );
-        gsap.to(q("[data-split-drift]"), {
+        const drift = q("[data-split-drift]");
+        if (!drift.length) return;
+        gsap.to(drift, {
           yPercent: -5,
           ease: "none",
           scrollTrigger: {
