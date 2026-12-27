@@ -8,6 +8,7 @@ import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { PageTransition } from "@/components/motion/page-transition";
 import {
   CodeLines,
+  HeroGrid,
   SeamLine,
   StackLayer,
 } from "@/components/motion/about-motion";
@@ -133,6 +134,7 @@ export default function AboutPage() {
           data-header-ink
           className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] max-lg:hidden"
         >
+          <HeroGrid className="absolute inset-y-0 right-0 left-1/2" />
           <SeamLine className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-brand-lime" />
         </div>
         <div

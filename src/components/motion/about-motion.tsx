@@ -126,3 +126,23 @@ export function StackLayer({
     </motion.div>
   );
 }
+
+/**
+ * The grid on the ink half of the About hero: 1px lines every 194px, as on
+ * the home hero band. It starts on the seam, so a line sits under the lime
+ * seam line, and fades in as the page opens.
+ */
+export function HeroGrid({ className }: { className?: string }) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={cn(
+        "bg-[linear-gradient(to_right,var(--grid-ink)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-ink)_1px,transparent_1px)] bg-[size:194px_194px] bg-[position:left_top] [--grid-ink:color-mix(in_oklab,var(--color-white)_6%,transparent)]",
+        className,
+      )}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: duration.intro, ease, delay: 0.3 * speed }}
+    />
+  );
+}
