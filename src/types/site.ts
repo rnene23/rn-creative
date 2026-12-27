@@ -19,5 +19,7 @@ export type SiteConfig = {
   copyrightYear: number;
   nav: NavItem[];
   cta: NavItem;
+  /** Public email address: the contact page's email card and mailto links. */
+  email: string;
   social: SocialLink[];
 };

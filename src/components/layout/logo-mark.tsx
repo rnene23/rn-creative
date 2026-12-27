@@ -27,10 +27,12 @@ type LogoMarkProps = {
    * Every layer uses the same box, so stacked layers line up.
    */
   layer?: keyof typeof LAYERS;
+  /** lime: the brand colours. ink: one raised-ink shape (--ink-raised), for a quiet R on the ink panel. */
+  tone?: "lime" | "ink";
 };
 
-/** The lime R icon on its own, cropped to the artwork. Decorative. */
-export function LogoMark({ className, shaded = false, layer = "all" }: LogoMarkProps) {
+/** The R icon on its own, cropped to the artwork. Decorative. */
+export function LogoMark({ className, shaded = false, layer = "all", tone = "lime" }: LogoMarkProps) {
   const id = useId();
   const shapes = LAYERS[layer];
   const shadeId = `${id}-shade`;
@@ -54,7 +56,7 @@ export function LogoMark({ className, shaded = false, layer = "all" }: LogoMarkP
         </defs>
       ) : null}
       {shapes.map((shape) => (
-        <path key={shape.d} d={shape.d} fill={shape.fill} />
+        <path key={shape.d} d={shape.d} fill={tone === "ink" ? "var(--ink-raised)" : shape.fill} />
       ))}
       {shaded ? (
         <rect x="61" y="61" width="307" height="306" fill={`url(#${shadeId})`} clipPath={`url(#${clipId})`} />

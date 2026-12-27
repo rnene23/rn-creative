@@ -6,11 +6,11 @@ type SectionHeadingProps = {
   intro?: string;
 };
 
-/** Centred section title (text-heading) with an optional intro paragraph. Rises in on scroll. */
+/** Centred section title (text-section, 60px) with an optional intro paragraph. Rises in on scroll. */
 export function SectionHeading({ id, title, intro }: SectionHeadingProps) {
   return (
     <Reveal className="mx-auto w-[calc(100%-2rem)] max-w-content text-center">
-      <h2 id={id} className="text-heading">
+      <h2 id={id} className="text-section">
         {title}
       </h2>
       {intro ? (

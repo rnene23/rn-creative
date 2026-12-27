@@ -58,8 +58,10 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 | --- | --- | --- | --- | --- | --- |
 | `text-display` | 44px to 80px | 1.25 | -0.02em ~ | 700 | Hero "Designing digital experiences" |
 | `text-hero` | 40px to 68px | 1.2 | -0.02em | 700 | About hero ("Designer first", "building what I design.") |
-| `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 700 | "My works", "Design services" |
+| `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 700 | Page and panel titles ("Have a project in mind?") |
+| `text-section` | 36px to 60px | 1.15 ~ | -0.02em ~ | 700 | Centred home section titles ("My works", "Design services", process) |
 | `text-subheading` | 32px to 48px | 1.25 | -0.01em ~ | 700 | Case study title |
+| `text-panel` | 30px | 1.2 | -0.01em ~ | 600 ~ | Contact page location card title ("Based in Metro Manila, Philippines") |
 | `text-title` | 24px | 1.25 | | 600 | Card titles ("Product Design") |
 | `text-body` | 16px | 1.5 | | | Paragraphs |
 | `text-small` | 14px | 1.25 | | | Card copy |
@@ -90,7 +92,7 @@ shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, 
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
-- The hero grid uses `--grid-line` (`#E6E6E6`), 194px cells. (The horizon grid floor tried on 2026-12-27 was replaced by the highlight parallax the same day.)
+- The home hero sits on a dark band, `--ink-band` (`#1F1F1F`), from the top of the page to 200px into the slider frame (home.jpg, 2026-12-27). Its grid uses `--ink-raised` (`#262626`), 194px cells. `--ink-raised` is also the header pill over the band and the quiet R on the contact panel. `--grid-line` (`#E6E6E6`) is the grid colour on the page background. Any element marked `data-header-ink` turns the header dark while the header is over it (`layout/header-bar.tsx`).
 
 ## Icons
 
@@ -136,7 +138,6 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | Page headers (Work, case study, About, Contact) | Title words rise out of a mask and untilt (4°); eyebrow, intro and meta rise after it | GSAP (SplitText) | `motion/page-intro.tsx`, `pages/page-header.tsx` |
 | Work filter | The ink pill slides to the chosen chip; cards leave, enter and rearrange with layout animation | Motion (`layoutId`, `layout`, `AnimatePresence`) | `pages/work-grid.tsx` |
 | Work cards | Lift with a soft shadow, press on click, picture zoom. Filter chips lift; the ink pill glides (1s) | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
-| Work component peek | Panel beside the Work title: three cursors share one file. A developer selects the work card and its code slides out; the designer switches it to Featured, and the card and code change together; the second developer checks the code. A 12s loop that plays only while on screen; reduced motion shows the finished frame. Chosen 2026-12-27 (option B5) | GSAP timeline + ScrollTrigger | `motion/component-peek.tsx` |
 | Case study progress | Ink bar along the top fills as you read | Motion (`useScroll`, `useSpring`) | `motion/reading-progress.tsx` |
 | Case study cover | Inset wipe and zoom as it scrolls in (same scene as the home case study) | GSAP (ScrollTrigger) | `CaseStudyScene` |
 | Case study sections | Titles stick on the left while the content reveals on the right | CSS sticky + Motion | `app/work/[slug]/page.tsx` |

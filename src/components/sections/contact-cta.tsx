@@ -12,18 +12,20 @@ export function ContactCta() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="mt-28 scroll-mt-28 lg:pt-34">
       <ContactScene className="relative mx-auto w-[calc(100%-2rem)] max-w-content">
-        {/* Decoration: the lime R rises 54px above the panel, the portrait stands
-            inside it with the long diagonal in front, and both are clipped at the
-            panel's bottom. Portrait offsets are measured from the design. */}
+        {/* Decoration (home.jpg, 2026-12-27): a quiet raised-ink R sits in the
+            panel from its top edge, the portrait stands in front of it with the
+            head rising about 73px above the panel, and both are clipped at the
+            panel's bottom. Offsets are measured from the design; the portrait
+            keeps its place inside the R's box. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hidden [clip-path:inset(-14rem_0_0_0_round_0_0_1rem_1rem)] lg:block"
         >
-          <div className="absolute -top-[54px] left-[49%] aspect-[307/306] w-[43%] max-w-[483px]">
+          <div className="absolute top-0 left-[53.4%] aspect-[307/306] w-[38%] max-w-[426px]">
             {contactCta.portrait ? (
               <>
                 <div data-scene-back className="absolute inset-0">
-                  <LogoMark shaded layer="back" className="w-full" />
+                  <LogoMark shaded tone="ink" className="w-full" />
                 </div>
                 <div data-scene-portrait className="absolute inset-0">
                   <Image
@@ -31,17 +33,14 @@ export function ContactCta() {
                     width={contactCta.portrait.width}
                     height={contactCta.portrait.height}
                     alt=""
-                    sizes="(min-width: 1152px) 620px, 55vw"
+                    sizes="(min-width: 1152px) 545px, 49vw"
                     className="absolute top-[-17.3%] left-[-17.5%] h-auto w-[128.4%] max-w-none"
                   />
-                </div>
-                <div data-scene-front className="absolute inset-0">
-                  <LogoMark shaded layer="front" className="w-full" />
                 </div>
               </>
             ) : (
               <>
-                <LogoMark shaded className="absolute inset-0 w-full" />
+                <LogoMark shaded tone="ink" className="absolute inset-0 w-full" />
                 <span className="absolute top-1/2 left-1/4 -translate-y-1/2 rounded-full bg-brand-ink px-3 py-1.5 text-caption text-white">
                   Portrait needed
                 </span>

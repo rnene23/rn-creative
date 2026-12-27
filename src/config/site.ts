@@ -13,6 +13,8 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ],
   cta: { label: "Start a project", href: "/contact" },
+  // Public address, as shown in the contact page design (Contact.jpg, 2026-12-27).
+  email: "randy23nene@gmail.com",
   // TODO: add the Dribbble, Behance and LinkedIn profile URLs. Until then the
   // footer shows each icon as a "coming soon" placeholder that is not a link.
   social: [

@@ -1,105 +1,121 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Check } from "lucide-react";
+import { BriefcaseBusiness, Handshake, Mail, SendHorizontal, type LucideIcon } from "lucide-react";
 import { contact } from "@/content/contact";
-import { PageHeader } from "@/components/pages/page-header";
-import { HoverCard, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Missing } from "@/components/ui/missing";
+import { PageIntro } from "@/components/motion/page-intro";
 import { PageTransition } from "@/components/motion/page-transition";
+import { HoverCard, HoverTile, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
+import { ArrowLink } from "@/components/ui/arrow-link";
+import { LocationCard } from "@/components/pages/location-map";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Start a project with Randy Nene: freelance, collaborations and full-time roles.",
 };
 
-// No form yet: sending one needs an email service, which is not approved.
+/**
+ * Contact, as in public/images/Contact.jpg (2026-12-27 20:43): the Work page's
+ * dark band (640px, 175 x 160px grid) holds the centred title and intro. Three
+ * staggered white cards (For employers, For clients, Email) start 85px over the
+ * band's bottom edge; the location card (details beside a zoomable map, option
+ * E of the map canvas) follows 60px below the lowest one.
+ * No form: sending one needs an email service, which is not approved, so
+ * every action is a mailto link.
+ */
 export default function ContactPage() {
+  const { location, employers, clients, email } = contact;
   return (
     <PageTransition>
-      <PageHeader id="contact-title" eyebrow={contact.eyebrow} title={contact.title} intro={contact.intro} />
+      <div className="relative isolate">
+        {/* The band starts 160px above the page header's slot, so it also fills the space behind the header. */}
+        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 overflow-hidden bg-ink-band">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--ink-raised)_1px,transparent_1px),linear-gradient(to_bottom,var(--ink-raised)_1px,transparent_1px)] bg-[size:175px_160px] bg-[position:center_135px]" />
+        </div>
 
-      <section aria-labelledby="channels-title" className="mx-auto mt-16 w-[calc(100%-2rem)] max-w-content">
-        <h2 id="channels-title" className="sr-only">
-          {contact.channelsTitle}
-        </h2>
-        <StaggerList className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {contact.channels.map((channel) => (
-            <StaggerItem key={channel.label}>
-              <HoverCard press={Boolean(channel.href)} className="h-full rounded-lg bg-card">
-                {channel.href ? (
-                  <a
-                    href={channel.href}
-                    className="group flex h-full flex-col justify-between gap-10 rounded-lg p-6 outline-none focus-visible:ring-3 focus-visible:ring-ring"
-                  >
-                    <ChannelBody label={channel.label} value={channel.value} />
-                  </a>
-                ) : (
-                  <div className="flex h-full flex-col justify-between gap-10 p-6">
-                    <ChannelBody label={channel.label} value={channel.value} />
-                  </div>
-                )}
-              </HoverCard>
-            </StaggerItem>
-          ))}
-        </StaggerList>
-      </section>
-
-      <div className="mx-auto mt-24 mb-10 grid w-[calc(100%-2rem)] max-w-content gap-16 md:grid-cols-2 lg:mb-16">
-        <section aria-labelledby="brief-title">
-          <Reveal>
-            <h2 id="brief-title" className="text-subheading">
-              {contact.briefTitle}
-            </h2>
-            <p className="mt-4 text-body text-muted-foreground">{contact.briefIntro}</p>
-          </Reveal>
-          <StaggerList as="ol" className="mt-8 flex flex-col gap-3">
-            {contact.brief.map((line) => (
-              <StaggerItem key={line}>
-                <div className="flex items-center gap-4 rounded-lg bg-card p-4">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-ink text-brand-lime" aria-hidden="true">
-                    <Check className="size-4" />
-                  </span>
-                  <span className="text-small font-medium">{line}</span>
-                </div>
-              </StaggerItem>
+        <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-32 text-center md:pt-24 md:pb-46">
+          <h1 id="contact-title" data-intro-title data-intro-reveal className="text-display text-white">
+            <span className="md:block">
+              Let&apos;s{" "}
+              {/* 104px block at 80px, as on the Work page. Ink text: lime is only ever a background. */}
+              <em className="ml-[0.15em] inline-block bg-brand-lime px-[0.35em] leading-[1.3] text-brand-ink">build something</em>
+            </span>{" "}
+            <span className="md:block">that works</span>
+          </h1>
+          <p data-intro-item data-intro-reveal className="mx-auto mt-5 max-w-[42rem] text-body text-white md:mt-2.5">
+            {contact.intro.map((line, i) => (
+              <span key={line} className="sm:block">
+                {i > 0 && " "}
+                {line}
+              </span>
             ))}
-          </StaggerList>
-        </section>
+          </p>
+        </PageIntro>
+      </div>
 
-        <section aria-labelledby="faq-title">
-          <Reveal>
-            <h2 id="faq-title" className="text-subheading">
-              {contact.faqTitle}
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1} className="mt-6 rounded-lg bg-card px-6 py-2">
-            <Accordion type="single" collapsible>
-              {contact.faqs.map((faq) => (
-                <AccordionItem key={faq.question} value={faq.question}>
-                  <AccordionTrigger className="py-5 font-heading text-body font-semibold hover:no-underline">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-small text-muted-foreground">{faq.answer}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </Reveal>
-        </section>
+      <div className="mx-auto mb-10 w-[calc(100%-2rem)] max-w-content lg:-mb-2">
+        {/* Staggered as in the design: the middle card sits 123px lower, the email card 49px. */}
+        <StaggerList className="relative -mt-21.25 grid items-start gap-6 md:grid-cols-3">
+          <StaggerItem>
+            <ContactCard icon={Handshake} title={employers.title} body={employers.body}>
+              <ArrowLink href={employers.cta.href} tone="ink">
+                {employers.cta.label}
+              </ArrowLink>
+            </ContactCard>
+          </StaggerItem>
+          <StaggerItem className="md:mt-30.75">
+            <ContactCard icon={BriefcaseBusiness} title={clients.title} body={clients.body}>
+              <ArrowLink href={clients.cta.href} tone="ink">
+                {clients.cta.label}
+              </ArrowLink>
+            </ContactCard>
+          </StaggerItem>
+          <StaggerItem className="md:mt-12.25">
+            <ContactCard
+              icon={Mail}
+              title={email.title}
+              body={
+                <>
+                  {email.lead}{" "}
+                  <a
+                    href={email.href}
+                    className="font-semibold break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
+                  >
+                    {email.address}
+                  </a>
+                </>
+              }
+            >
+              <ArrowLink href={email.cta.href} icon={SendHorizontal}>
+                {email.cta.label}
+              </ArrowLink>
+            </ContactCard>
+          </StaggerItem>
+        </StaggerList>
+
+        <Reveal className="mt-15">
+          <LocationCard {...location} />
+        </Reveal>
       </div>
     </PageTransition>
   );
 }
 
-function ChannelBody({ label, value }: { label: string; value: string | null }) {
+type ContactCardProps = {
+  icon: LucideIcon;
+  title: string;
+  body: React.ReactNode;
+  children: React.ReactNode;
+};
+
+/** White card: 52px ink icon tile (lime icon), title, copy and a button at the bottom. */
+function ContactCard({ icon: Icon, title, body, children }: ContactCardProps) {
   return (
-    <>
-      <div className="flex items-center justify-between">
-        <p className="text-eyebrow uppercase">{label}</p>
-        <span className="grid size-9 place-items-center rounded-full bg-brand-ink text-brand-lime transition-[rotate,background-color,color] duration-900 ease-smooth group-hover:rotate-45 group-hover:bg-brand-lime group-hover:text-brand-ink motion-reduce:transition-none" aria-hidden="true">
-          <ArrowUpRight className="size-4" />
-        </span>
-      </div>
-      <p className="text-title break-all">{value ?? <Missing>{label === "Email" ? "public email" : "profile URL"}</Missing>}</p>
-    </>
+    <HoverCard className="flex flex-col items-start rounded-lg bg-card p-6 md:min-h-65">
+      <HoverTile className="grid size-13 place-items-center rounded-lg bg-brand-ink text-brand-lime">
+        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+      </HoverTile>
+      <h2 className="mt-6 text-title">{title}</h2>
+      <p className="mt-2 text-small text-muted-foreground">{body}</p>
+      <div className="mt-auto pt-6">{children}</div>
+    </HoverCard>
   );
 }

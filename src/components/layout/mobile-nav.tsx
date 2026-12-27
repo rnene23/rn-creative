@@ -27,7 +27,7 @@ export function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger
-        className="smooth-chip grid size-10 place-items-center rounded-full bg-muted text-foreground outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring md:hidden"
+        className="smooth-chip grid size-10 place-items-center rounded-full bg-muted text-foreground outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring group-data-[tone=ink]/header:bg-white/8 group-data-[tone=ink]/header:text-white group-data-[tone=ink]/header:hover:bg-white/15 group-data-[tone=ink]/header:focus-visible:ring-white md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" />

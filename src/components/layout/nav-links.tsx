@@ -36,7 +36,7 @@ export function NavLinks() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={smooth(motionTokens.duration.settle)}
-                  className="absolute inset-0 -z-10 rounded-full bg-brand-ink"
+                  className="absolute inset-0 -z-10 rounded-full bg-brand-ink transition-colors duration-1000 ease-smooth group-data-[tone=ink]/header:bg-white"
                 />
               ) : null}
             </AnimatePresence>
@@ -45,7 +45,8 @@ export function NavLinks() {
               aria-current={current ? "page" : undefined}
               className={cn(
                 "block rounded-full px-4 py-2 text-small font-medium outline-none transition-[color,background-color] duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring motion-reduce:transition-none",
-                current ? "text-white" : "text-foreground hover:bg-muted",
+                current ? "text-white group-data-[tone=ink]/header:text-brand-ink" : "text-foreground hover:bg-muted group-data-[tone=ink]/header:text-white group-data-[tone=ink]/header:hover:bg-white/10",
+                "group-data-[tone=ink]/header:focus-visible:ring-white",
               )}
             >
               {item.label}

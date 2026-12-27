@@ -8,18 +8,18 @@ import { NavLinks } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 /**
- * Floating header: 1120 x 64px, white at about 80% over the page, 16px radius.
+ * Floating header: 1120 x 64px pill, white at about 80% over the page, or raised ink over the dark hero band.
  * The theme toggle is a placeholder: it shows the design's icon, but dark mode is not built yet.
  * HeaderBar adds the entrance and the scrolled state.
  */
 export function SiteHeader() {
   return (
     <header className="sticky top-4 z-40 mx-auto mt-6 w-[calc(100%-2rem)] max-w-content md:mt-10">
-      <HeaderBar className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-full bg-white/80 pr-3 pl-6 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
+      <HeaderBar className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-full pr-3 pl-6 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}
-          className="justify-self-start rounded-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          className="justify-self-start rounded-sm text-foreground outline-none transition-colors duration-1000 ease-smooth group-data-[tone=ink]/header:text-white focus-visible:ring-3 focus-visible:ring-ring group-data-[tone=ink]/header:focus-visible:ring-white"
         >
           <Logo />
         </Link>
@@ -30,7 +30,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3 justify-self-end">
           <ThemeToggle />
-          <ArrowLink href={siteConfig.cta.href} className="hidden sm:inline-flex">
+          <ArrowLink href={siteConfig.cta.href} className="hidden group-data-[tone=ink]/header:focus-visible:ring-white group-data-[tone=ink]/header:focus-visible:ring-offset-ink-raised sm:inline-flex">
             {siteConfig.cta.label}
           </ArrowLink>
           <MobileNav />

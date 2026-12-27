@@ -1,8 +1,6 @@
 import {
   CodeXml,
-  Grid2x2Plus,
   Map as MapIcon,
-  MonitorSmartphone,
   Palette,
   Rocket,
   Search,
@@ -62,32 +60,45 @@ export const works = {
     "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
 };
 
+export type ServiceItem = {
+  /** Card colour: white, lime (ink text) or ink (white text). */
+  tone: "white" | "lime" | "ink";
+  title: string;
+  body: string;
+  tags: string[];
+  /** The small drawing in the open card (sections/services.tsx). */
+  art: "interface" | "brand" | "code";
+};
+
 export const services = {
   title: "Design services",
   intro:
     "From the first idea to the finished product, I help businesses design and build digital products that people enjoy using.",
+  // Three cards; the first starts open (home.jpg, 2026-12-27). Copy for 01 is from the design;
+  // TODO: confirm the copy and tags for 02 and 03, which the design shows closed.
   items: [
     {
-      title: "Product Design",
-      body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
-      icon: Grid2x2Plus,
+      tone: "white",
+      title: "UX/UI & Product Design",
+      body: "User-centred interfaces and product design for web and mobile, built on seven years of UX/UI practice.",
+      tags: ["UX/UI Design", "Product Design"],
+      art: "interface",
     },
     {
-      title: "UX/UI Design",
-      body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
-      icon: MonitorSmartphone,
+      tone: "lime",
+      title: "Graphic & Brand Design",
+      body: "Logos, brand identities and marketing visuals that give your business a look people remember, across print, web and social.",
+      tags: ["Brand Identity", "Graphic Design"],
+      art: "brand",
     },
     {
-      title: "Graphic Design",
-      body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
-      icon: Palette,
+      tone: "ink",
+      title: "Web & Frontend Development",
+      body: "I turn designs into fast, responsive websites with Next.js, React and Tailwind CSS, so what launches matches what was designed.",
+      tags: ["Next.js", "Front-end"],
+      art: "code",
     },
-    {
-      title: "Front-end",
-      body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
-      icon: CodeXml,
-    },
-  ] satisfies IconItem[],
+  ] satisfies ServiceItem[],
 };
 
 export const process = {

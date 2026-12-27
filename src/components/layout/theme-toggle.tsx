@@ -17,6 +17,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       title="Dark mode, coming soon"
       className={cn(
         "group smooth-chip grid size-10 shrink-0 cursor-default place-items-center rounded-full bg-muted text-foreground outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring",
+        // On the dark band (header-bar.tsx).
+        "group-data-[tone=ink]/header:bg-white/8 group-data-[tone=ink]/header:text-white group-data-[tone=ink]/header:hover:bg-white/15 group-data-[tone=ink]/header:focus-visible:ring-white",
         className,
       )}
     >

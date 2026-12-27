@@ -44,10 +44,22 @@
     --text-heading--letter-spacing: -0.02em; /* ~ */
     --text-heading--font-weight: 700; /* measured: stroke width matches bold */
 
+    /* Centred home section titles ("My works", "Design services", process), measured 60px in home.jpg (2026-12-27). */
+    --text-section: clamp(2.25rem, 1.63rem + 2.65vw, 3.75rem); /* 36px to 60px */
+    --text-section--line-height: 1.15; /* ~ */
+    --text-section--letter-spacing: -0.02em; /* ~ */
+    --text-section--font-weight: 700;
+
     --text-subheading: clamp(2rem, 1.59rem + 1.77vw, 3rem); /* 32px to 48px */
     --text-subheading--line-height: 1.25; /* 60px at 48px */
     --text-subheading--letter-spacing: -0.01em; /* ~ */
     --text-subheading--font-weight: 700; /* measured: stroke width matches bold */
+
+    /* Contact page: the location card title, 30px at every width (Contact.jpg, 20:30). */
+    --text-panel: 1.875rem;
+    --text-panel--line-height: 1.2; /* 36px */
+    --text-panel--letter-spacing: -0.01em; /* ~ */
+    --text-panel--font-weight: 600; /* ~ */
 
     --text-title: 1.5rem; /* 24px card titles */
     --text-title--line-height: 1.25;
@@ -75,6 +87,8 @@
     --color-brand-ink: var(--brand-ink);
     --color-subtle-foreground: var(--subtle-foreground);
     --color-grid-line: var(--grid-line);
+    --color-ink-band: var(--ink-band);
+    --color-ink-raised: var(--ink-raised);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -137,7 +151,9 @@
     --muted: #e8e8e8; /* ~ not in the design, neutral step below the page */
     --muted-foreground: #3b3b3b; /* body copy, 9.9:1 on page */
     --subtle-foreground: #636363; /* captions, 5.3:1 on page */
-    --grid-line: #e6e6e6; /* hero background grid */
+    --grid-line: #e6e6e6; /* background grid on the page colour */
+    --ink-band: #1f1f1f; /* dark hero band behind the header and headline */
+    --ink-raised: #262626; /* on ink: the hero grid lines, the header pill, the R on the contact panel */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
     --destructive: oklch(0.577 0.245 27.325);

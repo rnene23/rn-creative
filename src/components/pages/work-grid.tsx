@@ -14,7 +14,7 @@ const { duration, stagger } = motionTokens;
 const ALL = "All";
 
 /**
- * Project card for the work index (Work.jpg): picture, title and summary, 24px
+ * Project card for the work index (Work.jpg): picture, title and summary, 20px
  * padding. On hover the card lifts as a soft shadow blooms and the picture
  * zooms; it presses in on tap.
  */
@@ -23,17 +23,17 @@ function WorkCard({ project }: { project: Project }) {
     <motion.div whileHover="hover" className="h-full">
       <Link
         href={`/work/${project.slug}`}
-        className="smooth-card smooth-press group block h-full rounded-lg bg-card p-6 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="smooth-card smooth-press group block h-full rounded-lg bg-card p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
-        {/* 309 x 244 in the design. */}
-        <div className="relative aspect-[309/244] overflow-hidden rounded-md bg-muted">
+        {/* 318 x 251 in the design. */}
+        <div className="relative aspect-[318/251] overflow-hidden rounded-md bg-muted">
           <motion.div className="absolute inset-0" variants={{ hover: { scale: 1.05 } }} transition={smooth(duration.reveal)}>
             {project.image ? (
               <FadeImage
                 src={project.image.src}
                 alt={project.image.alt}
                 fill
-                sizes="(min-width: 1152px) 309px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                sizes="(min-width: 1152px) 318px, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
                 className="object-cover"
               />
             ) : null}
@@ -45,7 +45,7 @@ function WorkCard({ project }: { project: Project }) {
             </span>
           )}
         </div>
-        <h2 className="mt-6 text-title">{project.title}</h2>
+        <h2 className="mt-5 text-title">{project.title}</h2>
         <p className="mt-3.5 text-small text-muted-foreground">{project.summary ?? <Missing>a one-line summary</Missing>}</p>
       </Link>
     </motion.div>
@@ -102,7 +102,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
           </div>
         </div>
 
-        <motion.ul layout className="mt-12 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <motion.ul layout className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-11.5 lg:grid-cols-3" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={true}>
             {shown.map((project, index) => (
               <motion.li

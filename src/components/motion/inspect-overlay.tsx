@@ -6,11 +6,11 @@ import { gsap } from "@/components/motion/gsap";
 
 /**
  * Inspect mode (option K, chosen 2026-12-27). Hovering a part marked
- * data-inspect="Name" (the hero's headline, highlights, intro, buttons and
+ * data-inspect="Name" (the hero's headline, highlights, intro and
  * slider) selects it as in a design tool: a box with corner handles, its name
  * and style, its size, and the spacing to its nearest neighbours. Everything
- * is read live from the page. Buttons elsewhere on the site are not marked
- * (the site-wide version was reverted on 2026-12-27).
+ * is read live from the page. No buttons are marked: the hero buttons were
+ * removed on 2026-12-27, after the site-wide version was reverted.
  *
  * - Links and buttons are described by their shape ("48px pill"), other parts by their font.
  * - Spacing is measured to other marked parts inside the nearest
@@ -25,11 +25,19 @@ const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const SIDES = ["up", "down", "left", "right"] as const;
 
 type Box = { x: number; y: number; w: number; h: number };
+/** The drawn selection: the part's box plus its corner radius, so the outline hugs pills and rounded cards. */
+type Frame = Box & { r: number };
 type Side = (typeof SIDES)[number];
 
 function rectOf(el: Element): Box {
   const r = el.getBoundingClientRect();
   return { x: r.left, y: r.top, w: r.width, h: r.height };
+}
+
+/** The part's corner radius, capped at half its shorter side (a pill). */
+function radiusOf(el: Element, box: Box) {
+  const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  return Math.min(radius, box.h / 2, box.w / 2);
 }
 
 function family(value: string) {
@@ -110,7 +118,7 @@ export function InspectOverlay() {
     const halo = root.getPropertyValue("--card").trim();
 
     let target: HTMLElement | null = null;
-    let box: Box | null = null;
+    let box: Frame | null = null;
     let alpha = 0;
     let running = false;
 
@@ -133,11 +141,13 @@ export function InspectOverlay() {
       const live = target && target.isConnected ? target : null;
       const r = live ? rectOf(live) : null;
 
-      if (r && r.w > 0) {
-        if (!box || alpha < 0.05 || reduced.matches) box = { ...r };
+      if (live && r && r.w > 0) {
+        const goal: Frame = { ...r, r: radiusOf(live, r) };
+        if (!box || alpha < 0.05 || reduced.matches) box = goal;
         else {
           const k = 1 - Math.pow(0.00002, dt);
-          box = { x: box.x + (r.x - box.x) * k, y: box.y + (r.y - box.y) * k, w: box.w + (r.w - box.w) * k, h: box.h + (r.h - box.h) * k };
+          const ease = (from: number, to: number) => from + (to - from) * k;
+          box = { x: ease(box.x, goal.x), y: ease(box.y, goal.y), w: ease(box.w, goal.w), h: ease(box.h, goal.h), r: ease(box.r, goal.r) };
         }
         alpha = reduced.matches ? 1 : Math.min(1, alpha + dt * 8);
       } else {
@@ -152,15 +162,24 @@ export function InspectOverlay() {
 
       const b = box;
       ctx.globalAlpha = alpha;
-      // Ink box with a light halo, so it shows on light and ink backgrounds alike.
+      // Ink outline with a light halo, so it shows on light and ink backgrounds alike.
+      // It follows the part's own corner radius, so it fits pills and rounded cards.
+      const outline = () => {
+        ctx.beginPath();
+        ctx.roundRect(b.x, b.y, b.w, b.h, b.r);
+        ctx.stroke();
+      };
       ctx.lineWidth = 3;
       ctx.strokeStyle = halo;
-      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      outline();
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = ink;
-      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      outline();
       ctx.fillStyle = halo;
-      for (const [hx, hy] of [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]]) {
+      // Handles sit on the outline: at the corners, or on the curve (45°) where the corners are round.
+      const inset = b.r * (1 - Math.SQRT1_2);
+      const [left, top, right, bottom] = [b.x + inset, b.y + inset, b.x + b.w - inset, b.y + b.h - inset];
+      for (const [hx, hy] of [[left, top], [right, top], [left, bottom], [right, bottom]]) {
         ctx.fillRect(hx - 3.5, hy - 3.5, 7, 7);
         ctx.strokeRect(hx - 3.5, hy - 3.5, 7, 7);
       }
