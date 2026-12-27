@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 const seam =
   "bg-card md:bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)]";
 const halves = "grid md:grid-cols-2";
+/** Each section is its own card, 24px apart, as in the wireframe. */
+const card = "overflow-hidden rounded-xl";
 const designHalf = "bg-card px-6 py-12 md:px-12 md:py-14";
 const buildHalf = "bg-brand-ink px-6 py-12 text-white md:px-12 md:py-14";
 
@@ -113,7 +115,8 @@ function Chip({
  * About, option D "Two halves" (chosen 2026-12-27 from public/images/About.jpg):
  * the wireframe's centre line splits the whole page. The designer is on the
  * white half, the developer on the ink half; the portrait stands on the seam,
- * grey on one side and in colour on the other. Below md the halves stack.
+ * grey on one side and in colour on the other. From What I do on, each
+ * section is a card of its own. Below md the halves stack.
  */
 export default function AboutPage() {
   const portrait = contactCta.portrait;
@@ -122,8 +125,8 @@ export default function AboutPage() {
 
   return (
     <PageTransition>
-      <div className="mx-auto mt-8 w-[calc(100%-2rem)] max-w-content overflow-hidden rounded-xl">
-        <section aria-labelledby="about-title">
+      <div className="mx-auto mt-8 flex w-[calc(100%-2rem)] max-w-content flex-col gap-6">
+        <section aria-labelledby="about-title" className={card}>
           <PageIntro>
             <div
               className={cn(halves, "text-eyebrow uppercase max-md:hidden")}
@@ -209,8 +212,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="about-services" className={halves}>
-          <div className={cn(designHalf, "border-t border-border")}>
+        <section aria-labelledby="about-services" className={cn(card, halves)}>
+          <div className={designHalf}>
             <SeamHeading id="about-services" title={services.title} />
             <StaggerList className="mt-8 flex flex-col gap-7">
               {services.design.map((item) => (
@@ -218,7 +221,7 @@ export default function AboutPage() {
               ))}
             </StaggerList>
           </div>
-          <div className={cn(buildHalf, "border-t border-white/15")}>
+          <div className={buildHalf}>
             <SeamHeadingEnd>{services.title.build}</SeamHeadingEnd>
             <StaggerList className="flex flex-col gap-7 md:mt-8">
               {services.build.map((item) => (
@@ -242,8 +245,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="about-process" className={halves}>
-          <div className={cn(designHalf, "border-t border-border")}>
+        <section aria-labelledby="about-process" className={cn(card, halves)}>
+          <div className={designHalf}>
             <SeamHeading id="about-process" title={process.title} />
             <StaggerList
               as="ol"
@@ -264,9 +267,7 @@ export default function AboutPage() {
               ))}
             </StaggerList>
           </div>
-          <div
-            className={cn(buildHalf, "flex flex-col border-t border-white/15")}
-          >
+          <div className={cn(buildHalf, "flex flex-col")}>
             <SeamHeadingEnd>{process.title.build}</SeamHeadingEnd>
             <StaggerList as="ol" className="flex flex-col gap-6 md:mt-8">
               {process.build.map((item, index) => (
@@ -293,10 +294,7 @@ export default function AboutPage() {
 
         <section
           aria-labelledby="about-experience"
-          className={cn(
-            seam,
-            "border-t border-border pt-12 pb-14 md:pt-14 md:pb-16",
-          )}
+          className={cn(card, seam, "pt-12 pb-14 md:pt-14 md:pb-16")}
         >
           <div className={cn(halves, "mb-8 md:mb-10")}>
             <div className="px-6 md:px-0">
@@ -309,12 +307,12 @@ export default function AboutPage() {
           <AboutExperience />
         </section>
 
-        <section aria-labelledby="about-tools" className={seam}>
+        <section aria-labelledby="about-tools" className={cn(card, seam)}>
           <div className={halves}>
             <div
               className={cn(
                 designHalf,
-                "border-t border-border pb-8 md:flex md:flex-col md:items-end md:pb-8",
+                "pb-8 md:flex md:flex-col md:items-end md:pb-8",
               )}
             >
               <Reveal>
@@ -328,9 +326,7 @@ export default function AboutPage() {
                 ))}
               </StaggerList>
             </div>
-            <div
-              className={cn(buildHalf, "border-t border-white/15 pb-8 md:pb-8")}
-            >
+            <div className={cn(buildHalf, "pb-8 md:pb-8")}>
               <Reveal>
                 <h2 className="text-subheading">{tools.build.title}</h2>
               </Reveal>
