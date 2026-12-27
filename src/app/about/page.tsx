@@ -46,7 +46,7 @@ const layers = [
   },
 ];
 
-/** A grey icon tile beside a title and text, as in What I do and How I work. */
+/** An ink icon tile (lime icon) beside a title and text, as in What I do and How I work. */
 function IconRow({
   item,
   label,
@@ -61,9 +61,9 @@ function IconRow({
     <StaggerItem className={cn("flex gap-5", className)}>
       <span
         aria-hidden="true"
-        className="grid size-15 shrink-0 place-items-center rounded-lg bg-background"
+        className="grid size-15 shrink-0 place-items-center rounded-lg bg-brand-ink"
       >
-        <Icon className="size-6 text-brand-ink" />
+        <Icon className="size-6 text-brand-lime" />
       </span>
       <div>
         <h3 className="text-title">
@@ -118,7 +118,7 @@ function ToolChip({
  * grey on one side and in colour on the other; the header turns ink over it.
  * Then What I do (one panel: three services as rows, Front-end on ink beside
  * them), How I work as six cards with the icon beside the text, Experience as a timeline on an ink card, and the tools
- * in three stacked layers.
+ * in three layers, 20px apart.
  */
 export default function AboutPage() {
   const portrait = contactCta.portrait;
@@ -304,7 +304,7 @@ export default function AboutPage() {
             {tools.title}
           </h2>
         </Reveal>
-        <div className="mt-10 flex flex-col">
+        <div className="mt-10 flex flex-col gap-5">
           {tools.groups.map((group, index) => {
             const tone = layers[index % layers.length];
             return (
@@ -312,8 +312,7 @@ export default function AboutPage() {
                 key={group.title}
                 order={index}
                 className={cn(
-                  "relative rounded-xl px-6 pt-8 pb-10 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:items-center md:gap-6 md:px-8",
-                  index > 0 && "-mt-5 pt-12",
+                  "rounded-xl px-6 py-7 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:items-center md:gap-6 md:px-8 md:pt-7 md:pb-5",
                   tone.layer,
                 )}
               >
