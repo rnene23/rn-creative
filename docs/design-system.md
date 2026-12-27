@@ -74,9 +74,9 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 | --- | --- | --- |
 | `--container-content` | `max-w-content` | 1120px content width |
 | `--spacing-header` | `h-header` | 60px header height |
-| `--radius` | `rounded-lg` | 12px for cards and the header |
+| `--radius` | `rounded-lg` | 14px for cards and the header |
 
-The radius steps are set by hand from the redesign (2026-12-27 23:36): `rounded-sm` 6px (the active work filter), `rounded-md` 8px (buttons, nav highlight, icon tiles, the theme toggle), `rounded-lg` 12px (cards, header), `rounded-xl` 16px (panels), `rounded-2xl` 20px (the home contact panel).
+The radius steps are set by hand from the redesign (2026-12-27 23:36): `rounded-sm` 6px (the active work filter), `rounded-md` 10px (buttons, nav highlight, the theme toggle), `rounded-tile` 12px (icon tiles), `rounded-lg` 14px (cards, header); md and lg were raised 2px on 2026-12-28, `rounded-xl` 16px (panels), `rounded-2xl` 20px (the home contact panel).
 
 ### Component specs
 
@@ -92,7 +92,7 @@ The radius steps are set by hand from the redesign (2026-12-27 23:36): `rounded-
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
-- The home hero sits on a dark band, `--ink-band` (`#151515`), from the top of the page to 152px into the slider frame (redesign, 2026-12-27 23:36); Work and Contact open on a 640px band. The bands' grid is the `ink-grid` utility: `--ink-line` (`#1E1E1E`) lines 175px apart, centred, and `--grid-rows` rows that divide the band evenly (6 on home, 4 on Work and Contact). The About hero's ink half has 160px columns from the seam. `--ink-raised` (`#232323`) is the header over the bands; `--ink-mark` (`#2C2C2C`) is the quiet R on the home contact panel. `--grid-line` (`#E6E6E6`) is the grid colour on the page background. The header's tone is reversed (2026-12-28, the user's request): over any element marked `data-header-ink` (the dark bands) it is white at 95%, and over the light page it turns dark (`data-tone="ink"`, `layout/header-bar.tsx`).
+- The home hero sits on a dark band, `--ink-band` (`#151515`), from the top of the page to 152px into the slider frame (redesign, 2026-12-27 23:36); Work and Contact open on a 640px band. The bands' grid is the `ink-grid` utility: `--ink-line` (`#1E1E1E`) lines 175px apart, centred, and `--grid-rows` rows that divide the band evenly (6 on home, 4 on Work and Contact). The About hero's ink half has 160px columns from the seam. `--ink-raised` (`#232323`) is the header over the bands; `--ink-mark` (`#2C2C2C`) is the quiet R on the home contact panel. `--grid-line` (`#E6E6E6`) is the grid colour on the page background. The header's tone is reversed (2026-12-28, the user's request): over any element marked `data-header-ink` (the dark bands) it is white at 95%, and over the light page it turns dark (`data-tone="ink"`, `layout/header-bar.tsx`). Its "Start a project" button follows suit: ink with a lime circle on the light header, lime with an ink circle on the dark one (`ArrowLink tone="header"`).
 
 ## Icons
 

@@ -16,7 +16,7 @@ export function isCurrent(pathname: string, href: string) {
  * Header links. Ink glide (chosen 2026-12-27 from the nav options preview):
  * one highlight marks the current page and glides to the next link on the
  * smooth curve. Redesign (2026-12-27 23:36): Home is a link too, and the
- * highlight is a quiet 8px-cornered box (white at 8% on the dark header, grey
+ * highlight is a quiet 10px-cornered box (white at 8% on the dark header, grey
  * on the light one) behind regular-weight labels. Other links show the same
  * box, fainter, on hover.
  * Reduced motion: MotionProvider turns the glide off; the pill only fades.

@@ -54,7 +54,7 @@ function StepCard({ item, label }: { item: IconItem; label: string }) {
     <StaggerItem className="smooth-card flex gap-6 rounded-lg bg-card p-5 lg:min-h-41.25">
       <span
         aria-hidden="true"
-        className="grid size-12 shrink-0 place-items-center rounded-md bg-brand-ink"
+        className="grid size-12 shrink-0 place-items-center rounded-tile bg-brand-ink"
       >
         <Icon className="size-6 text-brand-lime" strokeWidth={1.75} />
       </span>
@@ -240,7 +240,7 @@ export default function AboutPage() {
                 order={index}
                 className={cn("flex gap-6 rounded-xl p-6", tone.layer)}
               >
-                <span aria-hidden="true" className={cn("grid size-12 shrink-0 place-items-center rounded-md", tone.tile)}>
+                <span aria-hidden="true" className={cn("grid size-12 shrink-0 place-items-center rounded-tile", tone.tile)}>
                   <Icon className="size-6" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0">

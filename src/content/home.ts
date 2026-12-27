@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import type { ProjectCardItem } from "@/components/sections/project-card";
 
 export type IconItem = { title: string; body: string; icon: LucideIcon };
 
@@ -57,10 +58,30 @@ export const hero = {
   },
 };
 
+/** A home page cover from public/images/Home/Cover (1074 x 801, supplied 2026-12-28), kept under the file names given. */
+const homeCover = (file: string, title: string, category: string, alt: string) => ({
+  slug: file.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  title,
+  category,
+  image: { src: `/images/Home/Cover/${file}.jpg`, alt },
+});
+
 export const works = {
   title: "My works",
   intro:
     "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
+  // The marquee's own covers: the home page only, so the work page keeps its
+  // project covers (content/projects.ts). Ordered so similar covers do not sit side by side.
+  covers: [
+    homeCover("Scanner", "Digital Identity Verification App", "Handheld app", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"),
+    homeCover("Web-based Systems", "Web-based Systems", "Web app", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"),
+    homeCover("Graphics", "Graphics", "Graphic design", "Marketing graphics: a recipe poster, an ID verification flyer, an app user guide and an entry kiosk"),
+    homeCover("Mobile", "Mobile Apps", "Mobile app", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"),
+    homeCover("Design System", "Design System", "Design system", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"),
+    homeCover("Logo", "Logos", "Brand identity", "Logo designs on coloured panels: RR Designs, RN Designs, Verified Technologies and Coders Interactive"),
+    homeCover("Website", "Website", "Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"),
+    homeCover("IA", "Information Architecture", "Information architecture", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections"),
+  ] satisfies ProjectCardItem[],
 };
 
 export const services = {

@@ -53,7 +53,7 @@ function WorkCard({ project }: { project: Project }) {
 }
 
 /**
- * Filterable project grid. The filters sit in one white box (12px corners);
+ * Filterable project grid. The filters sit in one white box (14px corners);
  * the active one is an ink box that slides between them. Cards rearrange with layout
  * animation as the filter changes. A project can match several services.
  */

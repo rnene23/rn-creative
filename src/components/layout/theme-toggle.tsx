@@ -2,7 +2,7 @@ import { SunIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Theme toggle from the design: a 40px grey button with 8px corners with a sun icon.
+ * Theme toggle from the design: a 40px grey button with 10px corners with a sun icon.
  * Placeholder only: dark mode is not built yet, so the button does nothing.
  * It is marked aria-disabled (still focusable, so screen readers announce it)
  * and its label says it is coming soon. On hover it lifts like the other

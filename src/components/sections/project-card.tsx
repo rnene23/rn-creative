@@ -11,7 +11,10 @@ import { motionTokens, smooth } from "@/components/motion/tokens";
  * zooms in slightly inside the card and a soft shadow blooms; the card itself
  * stays put, because the marquee row clips anything that moves outside it.
  */
-export function ProjectCard({ project }: { project: Project }) {
+/** What a card needs: the home marquee has its own covers (content/home.ts), so this is narrower than Project. */
+export type ProjectCardItem = Pick<Project, "slug" | "title" | "category" | "image">;
+
+export function ProjectCard({ project }: { project: ProjectCardItem }) {
   return (
     <motion.article
       whileHover="hover"

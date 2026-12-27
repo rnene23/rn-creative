@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { RollLabel } from "@/components/ui/roll-label";
 
 /**
- * Button link without an arrow, 8px corners (redesign, 2026-12-27 23:36). White ("Explore my work") or lime
+ * Button link without an arrow, 10px corners (redesign, 2026-12-27 23:36). White ("Explore my work") or lime
  * ("Case study details"). Sizes: sm 40px, md 44px, lg 48px.
  * Hover (CSS, globals.css): lifts with a soft shadow and the label rolls;
  * the lime pill also gets the light sheen.

@@ -5,9 +5,12 @@ import { cn } from "@/lib/utils";
 import { RollLabel } from "@/components/ui/roll-label";
 
 /**
- * Button link with an arrow circle: 8px corners (redesign, 2026-12-27 23:36).
+ * Button link with an arrow circle: 10px corners (redesign, 2026-12-27 23:36).
  * - lime (default): lime pill, ink circle ("Start a project").
  * - ink: ink button, lime circle ("Request my resume" on the contact page).
+ * - header: follows the header's tone (2026-12-28): ink with a lime circle on
+ *   the light header, lime with an ink circle on the dark one. The sheen only
+ *   shows on lime.
  * Sizes from the design: sm 40px (header), md 44px (CTA panel), lg 48px (hero).
  * Hover (CSS, globals.css): lifts with a soft shadow, the label rolls, and the
  * arrow circle turns white as the arrow nudges forward. The lime pill also gets a light sheen.
@@ -19,6 +22,8 @@ const arrowLinkVariants = cva(
       tone: {
         lime: "smooth-sheen bg-primary text-primary-foreground",
         ink: "bg-brand-ink text-white",
+        header:
+          "smooth-sheen bg-brand-ink text-white before:opacity-0 group-data-[tone=ink]/header:bg-primary group-data-[tone=ink]/header:text-primary-foreground group-data-[tone=ink]/header:before:opacity-100",
       },
       size: {
         sm: "h-10 gap-2.5 pr-2 pl-4.5 text-small",
@@ -36,6 +41,8 @@ const circleSize = { sm: "size-6.5", md: "size-6.5", lg: "size-6.5" } as const;
 const circleTone = {
   lime: "bg-brand-ink text-brand-lime group-hover/arrow:bg-white group-hover/arrow:text-brand-ink",
   ink: "bg-brand-lime text-brand-ink group-hover/arrow:bg-white",
+  header:
+    "bg-brand-lime text-brand-ink group-hover/arrow:bg-white group-data-[tone=ink]/header:bg-brand-ink group-data-[tone=ink]/header:text-brand-lime group-data-[tone=ink]/header:group-hover/arrow:bg-white group-data-[tone=ink]/header:group-hover/arrow:text-brand-ink",
 } as const;
 
 const arrowMove =

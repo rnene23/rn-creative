@@ -4,15 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { motion } from "motion/react";
 import { motionTokens } from "@/components/motion/tokens";
-import type { Project } from "@/content/projects";
-import { ProjectCard } from "@/components/sections/project-card";
+import { ProjectCard, type ProjectCardItem } from "@/components/sections/project-card";
 
 const SPEED = 30; // pixels per second
 /** How long the row takes to ease to a stop or back to speed: 0.25s at 2x (motionTokens.speed). */
 const EASE_TIME = 0.25 * motionTokens.speed;
 
 type RowProps = {
-  projects: Project[];
+  projects: ProjectCardItem[];
   direction: 1 | -1;
   playing: boolean;
   label: string;
@@ -121,7 +120,7 @@ function MarqueeRow({ projects, direction, playing, label }: RowProps) {
   );
 }
 
-export function WorksMarquee({ projects }: { projects: Project[] }) {
+export function WorksMarquee({ projects }: { projects: ProjectCardItem[] }) {
   const [playing, setPlaying] = useState(true);
 
   return (

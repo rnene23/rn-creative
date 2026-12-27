@@ -8,7 +8,7 @@ import { NavLinks } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 /**
- * Floating header: 1120 x 60px with 12px corners (redesign, 2026-12-27 23:36), white at about 80% over the page, or raised ink over the dark bands.
+ * Floating header: 1120 x 60px with 14px corners (redesign, 2026-12-27 23:36), white at about 80% over the page, or raised ink over the dark bands.
  * The theme toggle is a placeholder: it shows the design's icon, but dark mode is not built yet.
  * HeaderBar adds the entrance and the scrolled state.
  */
@@ -30,7 +30,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3 justify-self-end">
           <ThemeToggle />
-          <ArrowLink href={siteConfig.cta.href} className="hidden group-data-[tone=ink]/header:focus-visible:ring-white group-data-[tone=ink]/header:focus-visible:ring-offset-ink-raised sm:inline-flex">
+          <ArrowLink href={siteConfig.cta.href} tone="header" className="hidden group-data-[tone=ink]/header:focus-visible:ring-white group-data-[tone=ink]/header:focus-visible:ring-offset-ink-raised sm:inline-flex">
             {siteConfig.cta.label}
           </ArrowLink>
           <MobileNav />

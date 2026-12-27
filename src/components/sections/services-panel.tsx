@@ -33,7 +33,7 @@ export function ServicesPanel({ items, className }: { items: IconItem[]; classNa
             <span
               aria-hidden="true"
               className={cn(
-                "grid size-12 place-items-center rounded-md",
+                "grid size-12 place-items-center rounded-tile",
                 ink ? "bg-card text-brand-ink" : "bg-brand-ink text-brand-lime",
               )}
             >

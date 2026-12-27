@@ -163,7 +163,7 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
           {process.items.map((step, index) => (
             <StaggerItem key={step.title}>
               <div className="flex items-center gap-4 rounded-lg bg-card p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-brand-ink font-heading text-small font-bold text-brand-lime">
+                <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-brand-ink font-heading text-small font-bold text-brand-lime">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="font-heading text-title">{step.title}</span>

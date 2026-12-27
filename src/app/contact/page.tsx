@@ -112,7 +112,7 @@ type ContactCardProps = {
 function ContactCard({ icon: Icon, title, body, children }: ContactCardProps) {
   return (
     <HoverCard className="flex h-full flex-col items-start rounded-lg bg-card p-5 md:min-h-62">
-      <HoverTile className="grid size-12 place-items-center rounded-md bg-brand-ink text-brand-lime">
+      <HoverTile className="grid size-12 place-items-center rounded-tile bg-brand-ink text-brand-lime">
         <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
       </HoverTile>
       <h2 className="mt-6 text-title">{title}</h2>

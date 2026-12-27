@@ -209,7 +209,7 @@ export function LocationCard({ title, timeZone, details, fly }: LocationCardProp
   return (
     <section aria-labelledby="location-title" className="grid gap-4 rounded-xl bg-card p-4 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
       <div className="flex flex-col items-start p-3 md:pr-6">
-        <div className="grid size-12 place-items-center rounded-md bg-brand-ink text-brand-lime">
+        <div className="grid size-12 place-items-center rounded-tile bg-brand-ink text-brand-lime">
           <MapPin className="size-6" strokeWidth={1.75} aria-hidden="true" />
         </div>
         <h2 id="location-title" className="mt-7 font-heading text-panel text-balance">
