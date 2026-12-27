@@ -45,32 +45,32 @@ const layers = [
   },
 ];
 
-/** A white card with an ink icon tile, as in What I do and How I work. */
-function IconCard({
+/** A grey icon tile beside a title and text, as in What I do and How I work. */
+function IconRow({
   item,
-  tile,
   label,
+  className,
 }: {
   item: IconItem;
-  tile: string;
   label?: string;
+  className?: string;
 }) {
   const Icon = item.icon;
   return (
-    <StaggerItem className="smooth-card rounded-xl bg-card p-6">
+    <StaggerItem className={cn("flex gap-5", className)}>
       <span
         aria-hidden="true"
-        className={cn("grid place-items-center rounded-md bg-brand-ink", tile)}
+        className="grid size-15 shrink-0 place-items-center rounded-lg bg-background"
       >
-        <Icon className="size-6 text-brand-lime" />
+        <Icon className="size-6 text-brand-ink" />
       </span>
-      <h3 className="mt-6 text-title">
-        {label ? <span className="sr-only">{label}</span> : null}
-        {item.title}
-      </h3>
-      <p className="mt-2 text-small leading-normal text-muted-foreground">
-        {item.body}
-      </p>
+      <div>
+        <h3 className="text-title">
+          {label ? <span className="sr-only">{label}</span> : null}
+          {item.title}
+        </h3>
+        <p className="mt-2 text-small text-muted-foreground">{item.body}</p>
+      </div>
     </StaggerItem>
   );
 }
@@ -113,10 +113,10 @@ function ToolChip({
 
 /**
  * About, from the wireframe public/images/About.jpg (updated 2026-12-27,
- * 18:32). The hero is split white and ink down the middle, with the portrait
+ * 19:13). The hero is split white and ink down the middle, with the portrait
  * grey on one side and in colour on the other; the header turns ink over it.
- * Then What I do (three cards, Front-end in a wide card of its own), How I
- * work as six cards, Experience as a timeline on an ink card, and the tools
+ * Then What I do (one panel: three services as rows, Front-end on ink beside
+ * them), How I work as six cards with the icon beside the text, Experience as a timeline on an ink card, and the tools
  * in three stacked layers.
  */
 export default function AboutPage() {
@@ -221,29 +221,35 @@ export default function AboutPage() {
             {services.title}
           </h2>
         </Reveal>
-        <StaggerList className="mt-10 grid gap-5 md:grid-cols-3">
-          {services.design.map((item) => (
-            <IconCard key={item.title} item={item} tile="size-13" />
-          ))}
-        </StaggerList>
-        <Reveal className="mt-5 rounded-xl bg-card p-5">
-          <div className="grid gap-6 rounded-lg bg-brand-ink p-6 text-white md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-            <div>
-              <span
-                aria-hidden="true"
-                className="grid size-14 place-items-center rounded-md bg-card"
-              >
-                <FrontEndIcon className="size-6 text-brand-ink" />
-              </span>
-              <h3 className="mt-6 text-title">{services.build.title}</h3>
-              <p className="mt-2 max-w-xl text-small leading-normal text-white/75">
-                {services.build.body}
-              </p>
-            </div>
+        {/* One white panel: the three design services as rows, Front-end on ink beside them. */}
+        <Reveal className="mt-10 grid grid-cols-1 gap-6 rounded-xl bg-card p-4 sm:p-6 lg:grid-cols-2">
+          <StaggerList className="flex flex-col divide-y divide-border">
+            {services.design.map((item) => (
+              <IconRow
+                key={item.title}
+                item={item}
+                className="py-8 first:pt-6 last:pb-6"
+              />
+            ))}
+          </StaggerList>
+          <div className="smooth-card min-w-0 rounded-lg bg-brand-ink p-5 text-white">
+            <span
+              aria-hidden="true"
+              className="grid size-14 place-items-center rounded-lg bg-card"
+            >
+              <FrontEndIcon className="size-6 text-brand-ink" />
+            </span>
+            <h3 className="mt-6 text-title">{services.build.title}</h3>
+            <p className="mt-3 text-small text-white/80">
+              {services.build.body}
+            </p>
             <CodeLines
-              className="overflow-x-auto rounded-md bg-white/5 p-5 font-mono text-body leading-relaxed text-white/80"
+              className="mt-7 overflow-x-auto rounded-lg bg-white/5 p-6 font-mono text-body leading-loose text-white/80"
               lines={[
-                { text: "// the same card, from the left half", tone: "comment" },
+                {
+                  text: "// the same card, from the left half",
+                  tone: "comment",
+                },
                 { text: "<ServiceCard", tone: "tag" },
                 { text: '  icon="grid"' },
                 { text: '  title="Product Design"' },
@@ -266,11 +272,11 @@ export default function AboutPage() {
           className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {process.items.map((item, index) => (
-            <IconCard
+            <IconRow
               key={item.title}
               item={item}
-              tile="size-15"
               label={`Step ${index + 1}: `}
+              className="smooth-card rounded-xl bg-card p-6"
             />
           ))}
         </StaggerList>
@@ -287,7 +293,10 @@ export default function AboutPage() {
         <AboutExperience />
       </section>
 
-      <section aria-labelledby="about-tools" className={cn(column, section)}>
+      <section
+        aria-labelledby="about-tools"
+        className={cn(column, section, "mb-12 md:mb-24")}
+      >
         <Reveal>
           <h2 id="about-tools" className="text-center text-heading">
             {tools.title}
