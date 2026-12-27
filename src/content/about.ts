@@ -42,8 +42,8 @@ const serviceItems = [
 
 /**
  * About page copy, laid out from the wireframe public/images/About.jpg
- * (updated 2026-12-27): a hero split white and ink, What I do, How I work as a
- * zigzag, an Experience timeline and the tools in three stacked layers.
+ * (updated 2026-12-27, 18:32): a hero split white and ink, What I do, How I work as a
+ * grid of six cards, an Experience timeline and the tools in three stacked layers.
  * Facts not supplied yet are null and show as [Add …].
  */
 
@@ -65,7 +65,8 @@ export type Job = {
 
 export const about = {
   title: {
-    design: "Designer first,",
+    // The h1 reads "Designer first, building what I design."
+    design: "Designer first",
     highlight: "building",
     build: "what I design.",
   },

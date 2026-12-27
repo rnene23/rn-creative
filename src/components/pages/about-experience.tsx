@@ -1,6 +1,7 @@
 import { about, type Job } from "@/content/about";
 import { Missing } from "@/components/ui/missing";
 import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
+import { GrowBar } from "@/components/motion/about-motion";
 import { cn } from "@/lib/utils";
 
 const { experience } = about;
@@ -44,7 +45,7 @@ function Legend() {
 /**
  * Experience as a timeline on ink, as in the wireframe: one row per company,
  * latest first, with a bar across the years it covers (lime for full-time,
- * outlined for contracts). Below lg, where a one-year bar is too narrow for its dates, it becomes a list.
+ * outlined for contracts) that wipes open from its start year. Below lg, where a one-year bar is too narrow for its dates, it becomes a list.
  */
 export function AboutExperience() {
   const milestones = new Set(experience.jobs.map((job) => job.start));
@@ -54,7 +55,7 @@ export function AboutExperience() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Reveal>
-          <h2 id="about-experience" className="text-heading">
+          <h2 id="about-experience" className="text-subheading">
             {experience.title}
           </h2>
         </Reveal>
@@ -63,7 +64,7 @@ export function AboutExperience() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-10 max-lg:hidden">
+      <Reveal className="mt-8 max-lg:hidden">
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">
             Companies I have worked with, by year
@@ -72,7 +73,7 @@ export function AboutExperience() {
             <tr className="border-b border-white/10 text-small">
               <th
                 scope="col"
-                className="w-56 pb-4 font-normal text-white/50 xl:w-64"
+                className="w-60 pb-4 font-normal text-white/50"
               >
                 Company
               </th>
@@ -103,20 +104,21 @@ export function AboutExperience() {
             </tr>
           </thead>
           <tbody>
-            {latestFirst.map((job) => (
+            {latestFirst.map((job, index) => (
               <tr key={job.company} className="border-b border-white/5">
-                <th scope="row" className="py-4 pr-4 font-normal">
-                  <p className="text-body font-semibold">{job.company}</p>
-                  <p className="mt-1">
+                <th scope="row" className="py-2 pr-4 font-normal">
+                  <p className="text-small font-semibold">{job.company}</p>
+                  <p className="mt-0.5 leading-none">
                     {job.role ?? (
-                      <Missing className="border-white/30 text-white/60">
+                      <Missing className="border-0 px-0 py-0 text-white/50">
                         role
                       </Missing>
                     )}
                   </p>
                 </th>
-                <td className="relative py-4">
-                  <span
+                <td className="relative py-2">
+                  <GrowBar
+                    order={index}
                     className={cn(
                       "absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-sm px-3 text-small font-semibold whitespace-nowrap",
                       kindBar[job.kind],
@@ -127,7 +129,7 @@ export function AboutExperience() {
                       {experience.labels[job.kind]},{" "}
                     </span>
                     {yearSpan(job)}
-                  </span>
+                  </GrowBar>
                 </td>
               </tr>
             ))}
