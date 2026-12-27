@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
+import { GhostType } from "@/components/motion/ghost-type";
 
 type SectionHeadingProps = {
   id: string;
@@ -10,7 +11,7 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** Section title (text-section, 96px) with an optional intro paragraph. Rises in on scroll. */
+/** Section title (text-section, 96px) with an optional intro paragraph. Rises in on scroll, then types in (ghost fill). */
 export function SectionHeading({ id, title, intro, align = "left", className }: SectionHeadingProps) {
   return (
     <Reveal
@@ -22,7 +23,7 @@ export function SectionHeading({ id, title, intro, align = "left", className }: 
       )}
     >
       <h2 id={id} className="text-section">
-        {title}
+        <GhostType text={title} />
       </h2>
       {intro ? (
         <p

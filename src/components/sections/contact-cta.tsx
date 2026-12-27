@@ -4,6 +4,7 @@ import { ArrowLink } from "@/components/ui/arrow-link";
 import { PillLink } from "@/components/ui/pill-link";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { ContactScene } from "@/components/motion/scroll-scenes";
+import { GhostType } from "@/components/motion/ghost-type";
 
 // Focus ring that shows on the ink panel.
 const darkFocus = "focus-visible:ring-white focus-visible:ring-offset-brand-ink";
@@ -53,8 +54,14 @@ export function ContactCta() {
         <div className="rounded-2xl bg-brand-ink px-6 pt-2 pb-12 sm:px-8 lg:min-h-[426px]">
           <div className="relative max-w-[30rem]">
             <h2 id="contact-title" data-scene-item className="relative text-section leading-[1.25]">
-              <span className="absolute bottom-full left-0 mb-8 whitespace-nowrap text-foreground">{contactCta.title.lead}</span>{" "}
-              <span className="text-brand-lime">{contactCta.title.rest}</span>
+              {/* Types in as one line across both parts: ink on the page, then lime on the panel. */}
+              <GhostType
+                delay={0.6}
+                text={[
+                  { text: contactCta.title.lead, className: "absolute bottom-full left-0 mb-8 whitespace-nowrap text-foreground" },
+                  { text: contactCta.title.rest, className: "text-brand-lime" },
+                ]}
+              />
             </h2>
             <p data-scene-item className="mt-2.5 max-w-[27rem] text-small text-white/90">{contactCta.body}</p>
             <div data-scene-item className="mt-9 flex flex-wrap gap-4">

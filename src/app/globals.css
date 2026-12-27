@@ -243,6 +243,44 @@
 }
 
 /*
+ * Ghost fill (section titles, src/components/motion/ghost-type.tsx). Each
+ * letter starts as a faint tint of the title's own colour (currentColor on
+ * `color` is the inherited colour), so it works on ink, white and lime titles.
+ * A filled letter takes the full colour; the caret sits on the right edge of
+ * the last typed letter and blinks once typing stops. Only when scripts run
+ * and motion is welcome; otherwise the title shows filled.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-ghost-letter] {
+    position: relative;
+    color: color-mix(in oklab, currentColor 16%, transparent);
+    transition: color 0.35s var(--ease-smooth);
+  }
+  [data-ghost-letter][data-on] {
+    color: inherit;
+  }
+  [data-ghost-letter][data-caret]::after {
+    content: "";
+    position: absolute;
+    top: 0.14em;
+    bottom: 0.12em;
+    right: -0.07em;
+    width: 0.07em;
+    background: currentColor;
+    animation: ghost-caret 1s steps(1) infinite;
+  }
+  [data-ghost-type][data-typing] [data-caret]::after {
+    animation: none;
+  }
+}
+
+@keyframes ghost-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/*
  * Hero and page intros (GSAP, src/components/motion/hero-motion.tsx and
  * page-intro.tsx). Parts marked data-hero-reveal or data-intro-reveal start hidden, so they do not flash before the intro plays.
  * Only when scripts run and motion is welcome; GSAP then shows them. If the

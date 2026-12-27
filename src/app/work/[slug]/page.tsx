@@ -13,6 +13,7 @@ import { HoverCard, Reveal, StaggerItem, StaggerList } from "@/components/motion
 import { ReadingProgress } from "@/components/motion/reading-progress";
 import { Missing } from "@/components/ui/missing";
 import { PageTransition } from "@/components/motion/page-transition";
+import { GhostType } from "@/components/motion/ghost-type";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -42,7 +43,7 @@ function CaseSection({ id, title, children }: { id: string; title: string; child
     <section aria-labelledby={id} className="mx-auto mt-24 grid w-[calc(100%-2rem)] max-w-content gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
       <Reveal className="md:sticky md:top-28 md:self-start">
         <h2 id={id} className="text-subheading">
-          {title}
+          <GhostType text={title} />
         </h2>
       </Reveal>
       <Reveal delay={0.1}>{children}</Reveal>

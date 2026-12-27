@@ -3,6 +3,7 @@ import { Missing } from "@/components/ui/missing";
 import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { GrowBar } from "@/components/motion/about-motion";
 import { cn } from "@/lib/utils";
+import { GhostType } from "@/components/motion/ghost-type";
 
 const { experience } = about;
 const years = Array.from(
@@ -57,7 +58,7 @@ export function AboutExperience() {
         <Reveal>
           {/* Redesign (2026-12-27 23:36): a 96px italic title in faint grey (white at 18%, #3e3e3e as measured), chosen by the user on 2026-12-28 although it reads faintly. */}
           <h2 id="about-experience" className="text-section text-white/18 italic">
-            {experience.title}
+            <GhostType text={experience.title} />
           </h2>
         </Reveal>
         <Reveal delay={0.1}>

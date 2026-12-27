@@ -4,6 +4,7 @@ import { caseStudy } from "@/content/home";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { CaseStudyScene } from "@/components/motion/scroll-scenes";
 import { Drift } from "@/components/motion/drift";
+import { GhostType } from "@/components/motion/ghost-type";
 
 /** Featured case study on a white panel (redesign, 2026-12-27 23:36): media left, copy and a lime arrow button right. */
 export function CaseStudy() {
@@ -45,7 +46,7 @@ export function CaseStudy() {
             {caseStudy.eyebrow}
           </p>
           <h2 id="case-study-title" data-scene-item className="mt-6 max-w-[26rem] text-subheading">
-            {caseStudy.title}
+            <GhostType text={caseStudy.title} delay={0.6} />
           </h2>
           <p data-scene-item className="mt-6 max-w-[28rem] text-small leading-5 text-muted-foreground">
             {caseStudy.body}

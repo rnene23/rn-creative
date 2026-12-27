@@ -14,6 +14,7 @@ import {
 import { AboutExperience } from "@/components/pages/about-experience";
 import { ServicesPanel } from "@/components/sections/services-panel";
 import { cn } from "@/lib/utils";
+import { GhostType } from "@/components/motion/ghost-type";
 
 export const metadata: Metadata = {
   title: "About",
@@ -195,7 +196,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-services" className={cn(column, section)}>
         <Reveal>
           <h2 id="about-services" className="text-section">
-            {services.title}
+            <GhostType text={services.title} />
           </h2>
         </Reveal>
         {/* The same four-column panel as the home page's Design services (redesign, 2026-12-27 23:36). */}
@@ -205,7 +206,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-process" className={cn(column, "mt-24 md:mt-30")}>
         <Reveal>
           <h2 id="about-process" className="text-right text-section">
-            {process.title}
+            <GhostType text={process.title} />
           </h2>
         </Reveal>
         <StaggerList as="ol" className="mt-2 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -226,7 +227,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-tools" className={cn(column, section, "mb-12 md:mb-0")}>
         <Reveal>
           <h2 id="about-tools" className="text-center text-section">
-            {tools.title}
+            <GhostType text={tools.title} />
           </h2>
         </Reveal>
         <div className="mt-6 flex flex-col gap-5">
