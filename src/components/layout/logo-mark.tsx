@@ -27,7 +27,7 @@ type LogoMarkProps = {
    * Every layer uses the same box, so stacked layers line up.
    */
   layer?: keyof typeof LAYERS;
-  /** lime: the brand colours. ink: one raised-ink shape (--ink-raised), for a quiet R on the ink panel. */
+  /** lime: the brand colours. ink: one quiet grey shape (--ink-mark), for the R on the ink panel. */
   tone?: "lime" | "ink";
 };
 
@@ -56,7 +56,7 @@ export function LogoMark({ className, shaded = false, layer = "all", tone = "lim
         </defs>
       ) : null}
       {shapes.map((shape) => (
-        <path key={shape.d} d={shape.d} fill={tone === "ink" ? "var(--ink-raised)" : shape.fill} />
+        <path key={shape.d} d={shape.d} fill={tone === "ink" ? "var(--ink-mark)" : shape.fill} />
       ))}
       {shaded ? (
         <rect x="61" y="61" width="307" height="306" fill={`url(#${shadeId})`} clipPath={`url(#${clipId})`} />

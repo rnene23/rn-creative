@@ -1,6 +1,8 @@
 import {
   CodeXml,
+  Grid2x2Plus,
   Map as MapIcon,
+  MonitorSmartphone,
   Palette,
   Rocket,
   Search,
@@ -22,7 +24,8 @@ export const hero = {
   intro:
     "I'm Randy Nene, a multidisciplinary designer crafting meaningful digital experiences and expanding my expertise into front-end development to turn my designs into functional digital products.",
   primaryCta: siteConfig.cta,
-  secondaryCta: { label: "Explore my work", href: "/work" },
+  // Redesign (2026-12-27 23:36): the white hero button asks for the resume. TODO: the resume PDF or mailto, as for contactCta.resume.
+  secondaryCta: { label: "Request my resume", href: "/contact" },
   compare: {
     label: "Compare the low and high fidelity designs of the Recova dashboard",
     // Both images are 2880x1674 with the same layout, so the divider lines up.
@@ -60,49 +63,37 @@ export const works = {
     "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
 };
 
-export type ServiceItem = {
-  /** Card colour: white, lime (ink text) or ink (white text). */
-  tone: "white" | "lime" | "ink";
-  title: string;
-  body: string;
-  tags: string[];
-  /** The small drawing in the open card (sections/services.tsx). */
-  art: "interface" | "brand" | "code";
-};
-
 export const services = {
   title: "Design services",
   intro:
     "From the first idea to the finished product, I help businesses design and build digital products that people enjoy using.",
-  // Three cards; the first starts open (home.jpg, 2026-12-27). Copy for 01 is from the design;
-  // TODO: confirm the copy and tags for 02 and 03, which the design shows closed.
+  // The four services in one panel (redesign, 2026-12-27 23:36), shared with the About page's What I do.
   items: [
     {
-      tone: "white",
-      title: "UX/UI & Product Design",
-      body: "User-centred interfaces and product design for web and mobile, built on seven years of UX/UI practice.",
-      tags: ["UX/UI Design", "Product Design"],
-      art: "interface",
+      title: "Product Design",
+      body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
+      icon: Grid2x2Plus,
     },
     {
-      tone: "lime",
-      title: "Graphic & Brand Design",
-      body: "Logos, brand identities and marketing visuals that give your business a look people remember, across print, web and social.",
-      tags: ["Brand Identity", "Graphic Design"],
-      art: "brand",
+      title: "UX/UI Design",
+      body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
+      icon: MonitorSmartphone,
     },
     {
-      tone: "ink",
-      title: "Web & Frontend Development",
-      body: "I turn designs into fast, responsive websites with Next.js, React and Tailwind CSS, so what launches matches what was designed.",
-      tags: ["Next.js", "Front-end"],
-      art: "code",
+      title: "Graphic Design",
+      body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
+      icon: Palette,
     },
-  ] satisfies ServiceItem[],
+    {
+      title: "Front-end",
+      body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
+      icon: CodeXml,
+    },
+  ] satisfies IconItem[],
 };
 
 export const process = {
-  title: "From idea to live website.",
+  title: "From idea to live website",
   intro:
     "A clear, collaborative process that takes your project from the first conversation to a live, working website.",
   items: [
@@ -150,7 +141,8 @@ export const caseStudy = {
 };
 
 export const contactCta = {
-  title: "Have a project in mind?",
+  // Redesign (2026-12-27 23:36): the first words sit above the panel in ink, the rest inside it in lime.
+  title: { lead: "Have a", rest: "project in mind?" },
   body: "I'm open to freelance projects, collaborations and full-time roles. Tell me what you need and I'll reply by email.",
   // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
   resume: { label: "Request my resume", href: "/contact" },

@@ -10,18 +10,18 @@ const darkFocus = "focus-visible:ring-white focus-visible:ring-offset-brand-ink"
 
 export function ContactCta() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mt-28 scroll-mt-28 lg:pt-34">
+    <section id="contact" aria-labelledby="contact-title" className="mt-28 scroll-mt-28 pt-24 lg:pt-39">
       <ContactScene className="relative mx-auto w-[calc(100%-2rem)] max-w-content">
-        {/* Decoration (home.jpg, 2026-12-27): a quiet raised-ink R sits in the
-            panel from its top edge, the portrait stands in front of it with the
-            head rising about 73px above the panel, and both are clipped at the
-            panel's bottom. Offsets are measured from the design; the portrait
-            keeps its place inside the R's box. */}
+        {/* Decoration (redesign, 2026-12-27 23:36): a quiet grey R (445px wide)
+            sits in the panel from its top edge, the portrait stands in front of it
+            with the head rising about 74px above the panel, and both are clipped
+            at the panel's bottom. Offsets are measured from the design; the
+            portrait keeps its place inside the R's box. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden [clip-path:inset(-14rem_0_0_0_round_0_0_1rem_1rem)] lg:block"
+          className="pointer-events-none absolute inset-0 hidden [clip-path:inset(-14rem_0_0_0_round_0_0_1.25rem_1.25rem)] lg:block"
         >
-          <div className="absolute top-0 left-[53.4%] aspect-[307/306] w-[38%] max-w-[426px]">
+          <div className="absolute top-0 left-[52.7%] aspect-[307/306] w-[39.7%] max-w-[445px]">
             {contactCta.portrait ? (
               <>
                 <div data-scene-back className="absolute inset-0">
@@ -34,7 +34,7 @@ export function ContactCta() {
                     height={contactCta.portrait.height}
                     alt=""
                     sizes="(min-width: 1152px) 545px, 49vw"
-                    className="absolute top-[-17.3%] left-[-17.5%] h-auto w-[128.4%] max-w-none"
+                    className="absolute top-[-17.3%] left-[-21.5%] h-auto w-[128.4%] max-w-none"
                   />
                 </div>
               </>
@@ -49,17 +49,19 @@ export function ContactCta() {
           </div>
         </div>
 
-        <div className="flex min-h-[410px] items-center rounded-lg bg-brand-ink px-6 py-14 sm:px-10 md:px-15">
-          <div className="relative max-w-[25rem]">
-            <h2 id="contact-title" data-scene-item className="text-heading text-white">
-              {contactCta.title}
+                {/* The title starts above the panel: "Have a" in ink on the page, "project in mind?" in lime on the panel. */}
+        <div className="rounded-2xl bg-brand-ink px-6 pt-2 pb-12 sm:px-8 lg:min-h-[426px]">
+          <div className="relative max-w-[30rem]">
+            <h2 id="contact-title" data-scene-item className="relative text-section leading-[1.25]">
+              <span className="absolute bottom-full left-0 mb-8 whitespace-nowrap text-foreground">{contactCta.title.lead}</span>{" "}
+              <span className="text-brand-lime">{contactCta.title.rest}</span>
             </h2>
-            <p data-scene-item className="mt-5 text-small text-white/80">{contactCta.body}</p>
-            <div data-scene-item className="mt-7 flex flex-wrap gap-4">
-              <PillLink href={contactCta.resume.href} size="md" className={darkFocus}>
+            <p data-scene-item className="mt-2.5 max-w-[27rem] text-small text-white/90">{contactCta.body}</p>
+            <div data-scene-item className="mt-9 flex flex-wrap gap-4">
+              <PillLink href={contactCta.resume.href} size="lg" className={darkFocus}>
                 {contactCta.resume.label}
               </PillLink>
-              <ArrowLink href={contactCta.primary.href} size="md" arrow="inline" className={darkFocus}>
+              <ArrowLink href={contactCta.primary.href} size="lg" className={darkFocus}>
                 {contactCta.primary.label}
               </ArrowLink>
             </div>

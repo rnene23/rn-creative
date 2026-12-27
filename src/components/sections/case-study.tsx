@@ -1,18 +1,15 @@
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import { caseStudy } from "@/content/home";
-import { PillLink } from "@/components/ui/pill-link";
+import { ArrowLink } from "@/components/ui/arrow-link";
 import { CaseStudyScene } from "@/components/motion/scroll-scenes";
 import { Drift } from "@/components/motion/drift";
 
-// Focus ring that shows on the ink panel.
-const inkFocus = "focus-visible:ring-white focus-visible:ring-offset-brand-ink";
-
-/** Featured case study on an ink panel (home.jpg, 2026-12-27): media left, white copy and a lime button right. */
+/** Featured case study on a white panel (redesign, 2026-12-27 23:36): media left, copy and a lime arrow button right. */
 export function CaseStudy() {
   return (
-    <section id="case-study" aria-labelledby="case-study-title" className="mt-30 scroll-mt-28">
-      <CaseStudyScene className="mx-auto grid w-[calc(100%-2rem)] max-w-content items-center gap-8 rounded-lg bg-brand-ink p-4 text-white sm:p-6 md:grid-cols-[537fr_495fr] md:gap-10">
+    <section id="case-study" aria-labelledby="case-study-title" className="mt-10 scroll-mt-28">
+      <CaseStudyScene className="mx-auto grid w-[calc(100%-2rem)] max-w-content items-center gap-8 rounded-xl bg-card p-4 sm:p-6 md:grid-cols-[537fr_495fr] md:gap-9">
         {/* Cursor drift (subtle): the phone media drifts with the mouse; its label floats in front. */}
         <Drift>
           <div
@@ -50,13 +47,13 @@ export function CaseStudy() {
           <h2 id="case-study-title" data-scene-item className="mt-6 max-w-[26rem] text-subheading">
             {caseStudy.title}
           </h2>
-          <p data-scene-item className="mt-6 max-w-[28rem] text-small leading-5 text-white/85">
+          <p data-scene-item className="mt-6 max-w-[28rem] text-small leading-5 text-muted-foreground">
             {caseStudy.body}
           </p>
           <div data-scene-item className="mt-7">
-            <PillLink href={caseStudy.cta.href} tone="lime" size="md" className={inkFocus}>
+            <ArrowLink href={caseStudy.cta.href} size="lg">
               {caseStudy.cta.label}
-            </PillLink>
+            </ArrowLink>
           </div>
         </div>
       </CaseStudyScene>

@@ -30,7 +30,7 @@ export const motionTokens = {
     /** Content rising in as it scrolls into view; picture zooms. */
     reveal: at(0.8),
     /** Page and hero intros. */
-    intro: at(1),
+    intro: at(0.9),
   },
   /** Delay between items of a list. */
   stagger: at(0.08),

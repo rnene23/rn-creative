@@ -12,7 +12,7 @@ The light theme is the only theme for now.
 | --- | --- | --- | --- |
 | `--brand-lime` | `bg-brand-lime` | `#CBF402` | Highlights, main CTA, icon strokes on dark |
 | `--brand-ink` | `bg-brand-ink`, `text-brand-ink` | `#151515` | Dark section, icon tiles, text on lime |
-| `--background` | `bg-background` | `#F1F1F1` | Page |
+| `--background` | `bg-background` | `#F3F3F3` | Page (redesign, 2026-12-27 23:36) |
 | `--foreground` | `text-foreground` | `#151515` | Headings and primary text |
 | `--card` | `bg-card` | `#FFFFFF` | Cards and panels |
 | `--primary` | `bg-primary` | lime | Main CTA ("Start a project") |
@@ -56,10 +56,10 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 
 | Class | Size | Line height | Letter spacing | Weight | Example in the design |
 | --- | --- | --- | --- | --- | --- |
-| `text-display` | 44px to 80px | 1.25 | -0.02em ~ | 700 | Hero "Designing digital experiences" |
+| `text-display` | 44px to 96px | 1.15 | -0.02em ~ | 700 | Hero "Designing digital experiences" |
 | `text-hero` | 40px to 68px | 1.2 | -0.02em | 700 | About hero ("Designer first", "building what I design.") |
 | `text-heading` | 36px to 56px | 1.15 ~ | -0.02em ~ | 700 | Page and panel titles ("Have a project in mind?") |
-| `text-section` | 36px to 60px | 1.15 ~ | -0.02em ~ | 700 | Centred home section titles ("My works", "Design services", process) |
+| `text-section` | 40px to 96px | 1.2 ~ | -0.02em ~ | 700 | Big section titles ("My works", "Design services", process, "Have a project in mind?", the About titles); `SectionHeading` aligns them left, right or centre |
 | `text-subheading` | 32px to 48px | 1.25 | -0.01em ~ | 700 | Case study title |
 | `text-panel` | 30px | 1.2 | -0.01em ~ | 600 ~ | Contact page location card title ("Based in Metro Manila, Philippines") |
 | `text-title` | 24px | 1.25 | | 600 | Card titles ("Product Design") |
@@ -73,26 +73,26 @@ Each class sets the size, line height and, where listed, the letter spacing and 
 | Token | Tailwind class | Value |
 | --- | --- | --- |
 | `--container-content` | `max-w-content` | 1120px content width |
-| `--spacing-header` | `h-header` | 64px header height |
-| `--radius` | `rounded-lg` | 16px for cards, panels and icon tiles |
+| `--spacing-header` | `h-header` | 60px header height |
+| `--radius` | `rounded-lg` | 12px for cards and the header |
 
-shadcn derives the other radius steps from `--radius`: `rounded-sm` about 10px, `rounded-md` about 13px, `rounded-xl` about 22px.
+The radius steps are set by hand from the redesign (2026-12-27 23:36): `rounded-sm` 6px (the active work filter), `rounded-md` 8px (buttons, nav highlight, icon tiles, the theme toggle), `rounded-lg` 12px (cards, header), `rounded-xl` 16px (panels), `rounded-2xl` 20px (the home contact panel).
 
 ### Component specs
 
 | Component | File | Spec |
 | --- | --- | --- |
-| `ArrowLink` | `src/components/ui/arrow-link.tsx` | Lime pill with an ink arrow circle. `sm` 40px (header), `md` 44px (CTA panel), `lg` 48px (hero) |
-| `PillLink` | `src/components/ui/pill-link.tsx` | Pill without an arrow, `tone` white or lime, same sizes |
+| `ArrowLink` | `src/components/ui/arrow-link.tsx` | Lime button (8px corners) with an ink arrow circle. `sm` 40px (header), `md` 44px (CTA panel), `lg` 48px (hero) |
+| `PillLink` | `src/components/ui/pill-link.tsx` | Button without an arrow (8px corners), `tone` white or lime, same sizes |
 | `Logo` | `src/components/layout/logo.tsx` | Lime icon, wordmark in the current text colour, 24px tall |
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | The lime R alone (decoration in the CTA panel) |
-| `IconCard` | `src/components/sections/icon-card.tsx` | White card, 24px padding, 60px ink tile with a lime icon |
+| `IconCard` | `src/components/sections/icon-card.tsx` | White card, 20px padding, 48px ink tile with a lime icon (the process cards) |
 | `ProjectCard` | `src/components/sections/project-card.tsx` | 349 x 276px thumbnail card |
-| Header | `src/components/layout/site-header.tsx` | 1120 x 64px pill (`rounded-full`), white at 80% with blur, sticky 16px from the top |
+| Header | `src/components/layout/site-header.tsx` | 1120 x 60px with 12px corners, white at 80% with blur, sticky 16px from the top; Home is a nav link too |
 
 - Cards and grid items sit 24px apart (`gap-6`).
 - Home sections are separated by `mt-28` (112px).
-- The home hero sits on a dark band, `--ink-band` (`#1F1F1F`), from the top of the page to 200px into the slider frame (home.jpg, 2026-12-27). Its grid uses `--ink-raised` (`#262626`), 194px cells. `--ink-raised` is also the header pill over the band and the quiet R on the contact panel. `--grid-line` (`#E6E6E6`) is the grid colour on the page background. Any element marked `data-header-ink` turns the header dark while the header is over it (`layout/header-bar.tsx`).
+- The home hero sits on a dark band, `--ink-band` (`#151515`), from the top of the page to 152px into the slider frame (redesign, 2026-12-27 23:36); Work and Contact open on a 640px band. The bands' grid is the `ink-grid` utility: `--ink-line` (`#1E1E1E`) lines 175px apart, centred, and `--grid-rows` rows that divide the band evenly (6 on home, 4 on Work and Contact). The About hero's ink half has 160px columns from the seam. `--ink-raised` (`#232323`) is the header over the bands; `--ink-mark` (`#2C2C2C`) is the quiet R on the home contact panel. `--grid-line` (`#E6E6E6`) is the grid colour on the page background. The header's tone is reversed (2026-12-28, the user's request): over any element marked `data-header-ink` (the dark bands) it is white at 95%, and over the light page it turns dark (`data-tone="ink"`, `layout/header-bar.tsx`).
 
 ## Icons
 
@@ -112,7 +112,7 @@ Animation uses two libraries, each with its own job. One element is animated by 
 The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, calm settling. Everything plays at **2× the reference timings** (`SPEED = 2` in `tokens.ts`; change it there to retune the whole site).
 
 - **One curve:** `cubic-bezier(.2,.7,.2,1)`. CSS: `ease-smooth` (`--ease-smooth`). Motion: `motionTokens.ease` or `smooth(duration, delay)`. GSAP: the `"smooth"` CustomEase (`motionTokens.gsapEase`), registered in `motion/gsap.ts`.
-- **Durations** (`motionTokens.duration`): press 0.2s, button 0.6s, card 0.8s, settle 1s, reveal 1.6s, intro 2s. Stagger 0.16s, rise 28px, card lift 4px.
+- **Durations** (`motionTokens.duration`): press 0.2s, button 0.6s, card 0.8s, settle 1s, reveal 1.6s, intro 1.8s. Stagger 0.16s, rise 28px, card lift 4px.
 - **Shadows** are soft layered ink, never lime: `shadow-soft-lg` (cards, scrolled header), `shadow-btn-hover`, `shadow-chip`, `shadow-halo` (slider handle).
 - **CSS utilities** in `globals.css`:
   - `smooth-btn`: lifts 2px and the shadow blooms (0.6s). `smooth-sheen`: a light sweep across lime buttons (1.8s).
@@ -122,7 +122,7 @@ The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, c
   - `roll-label` (`ui/roll-label.tsx`): button labels roll up to a copy of themselves (0.84s).
   - Images marked `data-fade` (`ui/fade-image.tsx`) fade in from a soft blur once loaded.
   - Focus outlines ease in over 0.5s (base layer, so component transitions win).
-- **Page transitions:** each page is wrapped in `<PageTransition>` (`motion/page-transition.tsx`), React `<ViewTransition>` as the Next 16 guide describes. The old page fades and sinks (0.4s), the new one rises in (1.2s after 0.4s). Off with reduced motion.
+- **Page transitions:** each page is wrapped in `<PageTransition>` (`motion/page-transition.tsx`), React `<ViewTransition>` as the Next 16 guide describes. The old page fades and sinks (0.4s), the new one rises in (1.2s after 0.4s). The header has its own `site-header` layer, kept still and on top, so it never hides during a page change. Off with reduced motion.
 - **Cursor drift (subtle):** `<Drift>` (`motion/drift.tsx`) moves children marked `data-depth` by depth × 6px toward the cursor, eased over 1.8s with the CSS `translate` property, so it adds to GSAP and Motion transforms. Used on the hero slider (frame 1, screens -0.5) and the home case study media (1). Mouse only; off on touch and with reduced motion.
 - **Fast things stay fast:** the hero highlight parallax follows the cursor at 0.6s and the marquee eases to a stop in about 0.5s, so pointer tracking never feels laggy.
 
@@ -175,3 +175,12 @@ Rules:
 ## Dark mode
 
 Not approved yet. The `.dark` block in `globals.css` holds shadcn's neutral defaults and nothing turns it on.
+
+## Redesign (2026-12-27 23:36)
+
+All four pages were matched to the updated designs in `public/images/` (Home, Work, About, Contact) at 1920px wide, within a few pixels. Animations were kept, except where a design removed the element that carried one:
+
+- Home "Design services" is now the four-column `ServicesPanel` (`sections/services-panel.tsx`, shared with About "What I do"), so the old three-card accordion and its animation are gone. The columns rise in one after another.
+- About "What I do" no longer has the Front-end code card, so the typing code (`CodeLines`) no longer shows.
+- The tool chips no longer carry logos.
+- The Pause button under the moving project rows is kept although the design has none: moving content needs a way to stop it.

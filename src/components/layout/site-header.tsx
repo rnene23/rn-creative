@@ -8,14 +8,14 @@ import { NavLinks } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 /**
- * Floating header: 1120 x 64px pill, white at about 80% over the page, or raised ink over the dark hero band.
+ * Floating header: 1120 x 60px with 12px corners (redesign, 2026-12-27 23:36), white at about 80% over the page, or raised ink over the dark bands.
  * The theme toggle is a placeholder: it shows the design's icon, but dark mode is not built yet.
  * HeaderBar adds the entrance and the scrolled state.
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-4 z-40 mx-auto mt-6 w-[calc(100%-2rem)] max-w-content md:mt-10">
-      <HeaderBar className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-full pr-3 pl-6 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
+    <header className="sticky top-4 z-40 [view-transition-name:site-header] mx-auto mt-6 w-[calc(100%-2rem)] max-w-content md:mt-8">
+      <HeaderBar className="grid h-header grid-cols-[1fr_auto] items-center gap-4 rounded-lg pr-2.5 pl-4 shadow-xs backdrop-blur-md md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}

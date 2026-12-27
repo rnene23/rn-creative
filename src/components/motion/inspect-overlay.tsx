@@ -6,11 +6,11 @@ import { gsap } from "@/components/motion/gsap";
 
 /**
  * Inspect mode (option K, chosen 2026-12-27). Hovering a part marked
- * data-inspect="Name" (the hero's headline, highlights, intro and
- * slider) selects it as in a design tool: a box with corner handles, its name
+ * data-inspect="Name" (the hero's headline, highlights and intro)
+ * selects it as in a design tool: a box with corner handles, its name
  * and style, its size, and the spacing to its nearest neighbours. Everything
- * is read live from the page. No buttons are marked: the hero buttons were
- * removed on 2026-12-27, after the site-wide version was reverted.
+ * is read live from the page. The hero buttons and the demo slider are not
+ * marked (both removed on 2026-12-27, after the site-wide version was reverted).
  *
  * - Links and buttons are described by their shape ("48px pill"), other parts by their font.
  * - Spacing is measured to other marked parts inside the nearest

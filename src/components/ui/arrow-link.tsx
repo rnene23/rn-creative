@@ -5,15 +5,15 @@ import { cn } from "@/lib/utils";
 import { RollLabel } from "@/components/ui/roll-label";
 
 /**
- * Pill link with an arrow circle.
+ * Button link with an arrow circle: 8px corners (redesign, 2026-12-27 23:36).
  * - lime (default): lime pill, ink circle ("Start a project").
- * - ink: ink pill, lime circle ("Request my resume" on the contact page).
+ * - ink: ink button, lime circle ("Request my resume" on the contact page).
  * Sizes from the design: sm 40px (header), md 44px (CTA panel), lg 48px (hero).
  * Hover (CSS, globals.css): lifts with a soft shadow, the label rolls, and the
  * arrow circle turns white as the arrow nudges forward. The lime pill also gets a light sheen.
  */
 const arrowLinkVariants = cva(
-  "group/arrow smooth-btn inline-flex shrink-0 items-center rounded-full font-semibold whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/arrow smooth-btn inline-flex shrink-0 items-center rounded-md font-semibold whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       tone: {
@@ -21,16 +21,16 @@ const arrowLinkVariants = cva(
         ink: "bg-brand-ink text-white",
       },
       size: {
-        sm: "h-10 gap-2 pr-1.5 pl-5 text-small",
-        md: "h-11 gap-2.5 pr-2 pl-5 text-small",
-        lg: "h-12 gap-3 pr-2 pl-6 text-small",
+        sm: "h-10 gap-2.5 pr-2 pl-4.5 text-small",
+        md: "h-11 gap-2.5 pr-2.5 pl-5 text-small",
+        lg: "h-12 gap-2.5 pr-3 pl-5 text-small",
       },
     },
     defaultVariants: { tone: "lime", size: "sm" },
   },
 );
 
-const circleSize = { sm: "size-7", md: "size-7", lg: "size-8" } as const;
+const circleSize = { sm: "size-6.5", md: "size-6.5", lg: "size-6.5" } as const;
 
 // On the ink pill, lime is a colour on ink: a lime circle with an ink arrow.
 const circleTone = {

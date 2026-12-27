@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, motion, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
-import { MapPin, Maximize, Minus, Plus } from "lucide-react";
+import { MapPin, Maximize, Minus, Plus, ZoomIn } from "lucide-react";
 import { philippines } from "@/content/philippines-map";
 import { motionTokens } from "@/components/motion/tokens";
 
@@ -207,10 +207,10 @@ export function LocationCard({ title, timeZone, details, fly }: LocationCardProp
   const rows = [{ label: "Local time", value: time || "–" }, ...details];
 
   return (
-    <section aria-labelledby="location-title" className="grid gap-4 rounded-lg bg-card p-4 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
+    <section aria-labelledby="location-title" className="grid gap-4 rounded-xl bg-card p-4 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
       <div className="flex flex-col items-start p-3 md:pr-6">
-        <div className="grid size-15 place-items-center rounded-lg bg-brand-ink text-brand-lime">
-          <MapPin className="size-7" strokeWidth={1.75} aria-hidden="true" />
+        <div className="grid size-12 place-items-center rounded-md bg-brand-ink text-brand-lime">
+          <MapPin className="size-6" strokeWidth={1.75} aria-hidden="true" />
         </div>
         <h2 id="location-title" className="mt-7 font-heading text-panel text-balance">
           {title}
@@ -219,22 +219,22 @@ export function LocationCard({ title, timeZone, details, fly }: LocationCardProp
           {rows.map((row) => (
             <div key={row.label} className="contents">
               <dt className="text-muted-foreground">{row.label}</dt>
-              <dd className="font-medium">{row.value}</dd>
+              <dd>{row.value}</dd>
             </div>
           ))}
         </dl>
         <button
           type="button"
           onClick={() => flyTo(MANILA, motionTokens.duration.reveal)}
-          className="smooth-btn mt-8 inline-flex h-10 items-center gap-2 rounded-full bg-brand-ink px-5 text-small font-semibold text-white outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card md:mt-auto"
+          className="smooth-btn mt-8 inline-flex h-10 items-center gap-2.5 rounded-md border border-border bg-card pr-4 pl-4 text-small font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card md:mt-auto"
         >
-          <MapPin className="size-4" aria-hidden="true" />
+          <ZoomIn className="size-5" aria-hidden="true" />
           {fly}
         </button>
       </div>
 
       {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. */}
-      <div className="relative h-80 overflow-hidden rounded-md bg-brand-ink md:h-93.5">
+      <div className="relative h-80 overflow-hidden rounded-lg bg-brand-ink md:h-93.5">
         <div
           ref={panel}
           role="group"

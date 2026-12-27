@@ -5,10 +5,10 @@ import { SectionHeading } from "@/components/sections/section-heading";
 
 export function Works() {
   return (
-    <section id="works" aria-labelledby="works-title" className="mt-25 scroll-mt-28">
+    <section id="works" aria-labelledby="works-title" className="mt-26 scroll-mt-28">
       <SectionHeading id="works-title" title={works.title} intro={works.intro} />
       {/* Clips the rows while they slide in, so the page never scrolls sideways. */}
-      <div className="mt-14 overflow-x-clip">
+      <div className="mt-12 overflow-x-clip">
         <WorksMarquee projects={projects} />
       </div>
     </section>

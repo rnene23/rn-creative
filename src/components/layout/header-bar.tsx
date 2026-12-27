@@ -11,18 +11,19 @@ import { motionTokens } from "@/components/motion/tokens";
  * more opaque, settles a touch smaller and a soft shadow blooms (1s, smooth
  * curve), so it reads over the content below.
  *
- * Over a dark band (any element marked data-header-ink, such as the home
- * hero) it takes the ink tone: data-tone="ink" on this bar, which the
- * children read as group-data-[tone=ink]/header. The home page starts dark,
- * so the first paint matches before anything is measured.
+ * Reversed tones (2026-12-28, the user's request): over a dark band (any
+ * element marked data-header-ink, such as the home hero) the bar is light,
+ * and over the light page it takes the ink tone: data-tone="ink" on this bar,
+ * which the children read as group-data-[tone=ink]/header. Pages that open on
+ * a dark band start light, so the first paint matches before anything is measured.
  */
 export function HeaderBar({ children, className }: { children: React.ReactNode; className?: string }) {
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
-  // Pages that open on a dark band (home hero, work and contact headers) start dark, so the first paint matches.
-  const [onInk, setOnInk] = useState(pathname === "/" || pathname === "/work" || pathname === "/contact");
+  // Pages that open on a dark band (home hero, the Work, Contact and About headers) start with the light bar, so the first paint matches.
+  const [onInk, setOnInk] = useState(pathname === "/" || pathname === "/work" || pathname === "/contact" || pathname === "/about");
 
   // Dark while the bar's middle line is inside a band.
   const measure = useCallback(() => {
@@ -61,9 +62,9 @@ export function HeaderBar({ children, className }: { children: React.ReactNode; 
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: motionTokens.duration.intro, ease: motionTokens.ease }}
       data-scrolled={scrolled || undefined}
-      data-tone={onInk ? "ink" : undefined}
+      data-tone={onInk ? undefined : "ink"}
       className={cn(
-        "group/header bg-white/80 transition-[background-color,box-shadow,scale] duration-1000 ease-smooth data-scrolled:scale-[0.985] data-scrolled:shadow-soft-lg data-scrolled:not-data-[tone=ink]:bg-white/92 data-[tone=ink]:bg-ink-raised/92 motion-reduce:data-scrolled:scale-100",
+        "group/header bg-white/95 transition-[background-color,box-shadow,scale] duration-1000 ease-smooth data-scrolled:scale-[0.985] data-scrolled:shadow-soft-lg data-scrolled:not-data-[tone=ink]:bg-white/97 data-[tone=ink]:bg-ink-raised/92 motion-reduce:data-scrolled:scale-100",
         className,
       )}
     >

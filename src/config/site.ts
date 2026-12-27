@@ -8,6 +8,7 @@ export const siteConfig = {
   // Fixed, not computed, so pages can be prerendered with Cache Components.
   copyrightYear: 2026,
   nav: [
+    { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },

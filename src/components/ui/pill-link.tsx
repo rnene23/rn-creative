@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils";
 import { RollLabel } from "@/components/ui/roll-label";
 
 /**
- * Pill link without an arrow. White ("Explore my work") or lime
+ * Button link without an arrow, 8px corners (redesign, 2026-12-27 23:36). White ("Explore my work") or lime
  * ("Case study details"). Sizes: sm 40px, md 44px, lg 48px.
  * Hover (CSS, globals.css): lifts with a soft shadow and the label rolls;
  * the lime pill also gets the light sheen.
  */
 const pillLinkVariants = cva(
-  "smooth-btn inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "smooth-btn inline-flex shrink-0 items-center justify-center rounded-md font-semibold whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       tone: {
@@ -20,7 +20,7 @@ const pillLinkVariants = cva(
       size: {
         sm: "h-10 px-5 text-small",
         md: "h-11 px-6 text-small",
-        lg: "h-12 px-8 text-small",
+        lg: "h-12 px-5 text-small",
       },
     },
     defaultVariants: { tone: "white", size: "sm" },

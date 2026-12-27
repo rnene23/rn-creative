@@ -23,13 +23,14 @@ const linkStyles =
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto mt-18 w-[calc(100%-2rem)] max-w-content pb-7">
+    <footer className="mx-auto mt-25 w-[calc(100%-2rem)] max-w-content pb-5">
       <Reveal>
-        <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        {/* Redesign (2026-12-27 23:36): the links sit in the middle, in ink, and the social icons are 24px. */}
+        <div className="flex flex-col items-start gap-6 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
           <Link
             href="/"
             aria-label={`${siteConfig.name} home`}
-            className={`${linkStyles} text-foreground`}
+            className={`${linkStyles} justify-self-start text-foreground`}
           >
             <Logo />
           </Link>
@@ -40,7 +41,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`${linkStyles} smooth-underline text-small text-muted-foreground hover:text-foreground`}
+                    className={`${linkStyles} smooth-underline text-small text-foreground`}
                   >
                     {item.label}
                   </Link>
@@ -49,10 +50,10 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <ul aria-label="Social profiles" className="flex items-center gap-8">
+          <ul aria-label="Social profiles" className="flex items-center gap-7 md:justify-self-end">
             {social.map((link) => {
               const Icon = socialIcons[link.platform];
-              const icon = <Icon className="size-5" stroke={1.75} aria-hidden="true" />;
+              const icon = <Icon className="size-6" stroke={1.75} aria-hidden="true" />;
               return (
                 <li key={link.platform}>
                   {link.href ? (
@@ -61,7 +62,7 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${link.label} (opens in a new tab)`}
-                      className={`${linkStyles} smooth-chip block rounded-full p-1 text-foreground`}
+                      className={`${linkStyles} smooth-chip block rounded-full text-foreground`}
                     >
                       {icon}
                     </a>
@@ -71,7 +72,7 @@ export function SiteFooter() {
                       role="img"
                       aria-label={`${link.label}, coming soon`}
                       title={`${link.label}, coming soon`}
-                      className="block cursor-default rounded-full p-1 text-subtle-foreground"
+                      className="block cursor-default rounded-full text-foreground"
                     >
                       {icon}
                     </span>
@@ -82,7 +83,7 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div className="mt-9 flex flex-col gap-2 border-t border-border pt-6 text-caption text-subtle-foreground sm:flex-row sm:justify-between">
+        <div className="mt-5 flex flex-col gap-2 border-t border-border pt-4 text-caption text-subtle-foreground sm:flex-row sm:justify-between">
           <p>
             © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>

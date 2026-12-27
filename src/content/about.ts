@@ -1,44 +1,5 @@
-import { CodeXml, Grid2x2Plus, MonitorSmartphone, Palette } from "lucide-react";
-import {
-  IconBrandAdobeIllustrator,
-  IconBrandAdobePhotoshop,
-  IconBrandAdobeXd,
-  IconBrandClaude,
-  IconBrandCss3,
-  IconBrandFigma,
-  IconBrandGithub,
-  IconBrandHtml5,
-  IconBrandJira,
-  IconBrandOpenai,
-  IconBrandTailwind,
-  type Icon,
-} from "@tabler/icons-react";
-import { process, type IconItem } from "@/content/home";
-
-// The four services as icon cards. The home page now shows three numbered
-// cards instead (content/home.ts), so the About page keeps its own list.
-const serviceItems = [
-  {
-    title: "Product Design",
-    body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
-    icon: Grid2x2Plus,
-  },
-  {
-    title: "UX/UI Design",
-    body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Graphic Design",
-    body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
-    icon: Palette,
-  },
-  {
-    title: "Front-end",
-    body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
-    icon: CodeXml,
-  },
-] satisfies IconItem[];
+import { CodeXml, PenTool, Shapes, type LucideIcon } from "lucide-react";
+import { process, services } from "@/content/home";
 
 /**
  * About page copy, laid out from the wireframe public/images/About.jpg
@@ -47,10 +8,8 @@ const serviceItems = [
  * Facts not supplied yet are null and show as [Add …].
  */
 
-/** A tool and its brand logo (Tabler). Where Tabler has no logo, the chip shows initials instead. */
-export type Tool =
-  | { name: string; logo: Icon; initials?: never }
-  | { name: string; logo: null; initials: string };
+/** A tool, shown by name on a pill (the redesign drops the logos). */
+export type Tool = { name: string };
 
 export type Job = {
   company: string;
@@ -78,16 +37,15 @@ export const about = {
   },
   services: {
     title: "What I do",
-    // Product, UX/UI and Graphic Design in a row; Front-end in its own wide card below.
-    design: serviceItems.slice(0, 3),
-    build: serviceItems[3],
+    // The same four services as the home page, in the same panel.
+    items: services.items,
   },
   process: {
     title: "How I work",
     items: process.items,
   },
   experience: {
-    title: "Experience",
+    title: "Experiences",
     labels: { "full-time": "Full-time", contract: "Contract" },
     // The timeline runs from the first year to this one. Update it each year.
     from: 2018,
@@ -132,37 +90,26 @@ export const about = {
   },
   tools: {
     title: "Tech stacked",
+    // Grouped and ordered as in the redesign (2026-12-27 23:36). TODO: confirm the one-line descriptions; the design shows placeholder text.
     groups: [
       {
         title: "Design",
-        items: [
-          { name: "Figma", logo: IconBrandFigma },
-          { name: "Adobe XD", logo: IconBrandAdobeXd },
-          { name: "Adobe Photoshop", logo: IconBrandAdobePhotoshop },
-          { name: "Adobe Illustrator", logo: IconBrandAdobeIllustrator },
-          { name: "Canva", logo: null, initials: "Ca" },
-        ],
+        icon: PenTool,
+        body: "What I use to plan, design and prototype interfaces, brands and marketing visuals.",
+        items: [{ name: "Canva" }, { name: "Figma" }, { name: "Adobe Photoshop" }, { name: "Adobe Illustrator" }, { name: "Adobe XD" }, { name: "Balsamiq" }],
       },
       {
         title: "Build",
-        items: [
-          { name: "HTML", logo: IconBrandHtml5 },
-          { name: "CSS", logo: IconBrandCss3 },
-          { name: "Tailwind CSS", logo: IconBrandTailwind },
-          { name: "GitHub", logo: IconBrandGithub },
-          { name: "Claude Code", logo: IconBrandClaude },
-          { name: "Codex", logo: IconBrandOpenai },
-        ],
+        icon: CodeXml,
+        body: "What I use to turn designs into fast, responsive websites and keep the code in order.",
+        items: [{ name: "HTML" }, { name: "CSS" }, { name: "Tailwind CSS" }, { name: "GitHub" }, { name: "Claude Code" }, { name: "Codex" }],
       },
       {
         title: "Other",
-        items: [
-          { name: "OutSystems", logo: null, initials: "Os" },
-          { name: "Balsamiq", logo: null, initials: "Bq" },
-          { name: "Impeccable AI", logo: null, initials: "Im" },
-          { name: "Jira", logo: IconBrandJira },
-        ],
+        icon: Shapes,
+        body: "Low-code, AI and project tools that help me work faster with a team.",
+        items: [{ name: "OutSystems" }, { name: "Impeccable AI" }, { name: "Jira" }],
       },
-    ] satisfies { title: string; items: Tool[] }[],
+    ] satisfies { title: string; icon: LucideIcon; body: string; items: Tool[] }[],
   },
 };

@@ -55,7 +55,8 @@ export function AboutExperience() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Reveal>
-          <h2 id="about-experience" className="text-subheading">
+          {/* Redesign (2026-12-27 23:36): a 96px italic title in faint grey (white at 18%, #3e3e3e as measured), chosen by the user on 2026-12-28 although it reads faintly. */}
+          <h2 id="about-experience" className="text-section text-white/18 italic">
             {experience.title}
           </h2>
         </Reveal>
@@ -105,8 +106,8 @@ export function AboutExperience() {
           </thead>
           <tbody>
             {latestFirst.map((job, index) => (
-              <tr key={job.company} className="border-b border-white/5">
-                <th scope="row" className="py-2 pr-4 font-normal">
+              <tr key={job.company}>
+                <th scope="row" className="py-1.5 pr-4 font-normal">
                   <p className="text-small font-semibold">{job.company}</p>
                   <p className="mt-0.5 leading-none">
                     {job.role ?? (
@@ -116,11 +117,11 @@ export function AboutExperience() {
                     )}
                   </p>
                 </th>
-                <td className="relative py-2">
+                <td className="relative py-1.5">
                   <GrowBar
                     order={index}
                     className={cn(
-                      "absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-sm px-3 text-small font-semibold whitespace-nowrap",
+                      "absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-md px-3 text-small font-semibold whitespace-nowrap",
                       kindBar[job.kind],
                     )}
                     style={barBox(job)}

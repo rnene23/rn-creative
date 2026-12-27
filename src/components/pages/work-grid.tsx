@@ -45,16 +45,16 @@ function WorkCard({ project }: { project: Project }) {
             </span>
           )}
         </div>
-        <h2 className="mt-5 text-title">{project.title}</h2>
-        <p className="mt-3.5 text-small text-muted-foreground">{project.summary ?? <Missing>a one-line summary</Missing>}</p>
+        <h2 className="mt-6 text-title">{project.title}</h2>
+        <p className="mt-3 text-small text-muted-foreground">{project.summary ?? <Missing>a one-line summary</Missing>}</p>
       </Link>
     </motion.div>
   );
 }
 
 /**
- * Filterable project grid. The filters sit in one white pill; the active one
- * is an ink pill that slides between them. Cards rearrange with layout
+ * Filterable project grid. The filters sit in one white box (12px corners);
+ * the active one is an ink box that slides between them. Cards rearrange with layout
  * animation as the filter changes. A project can match several services.
  */
 export function WorkGrid({ projects, services }: { projects: Project[]; services: readonly ProjectService[] }) {
@@ -74,7 +74,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
       <LayoutGroup>
         {/* Scrolls sideways on narrow screens rather than wrapping out of the pill. */}
         <div className="flex justify-center">
-          <div role="group" aria-label="Filter projects" className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-card px-4 py-2">
+          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-lg bg-card p-2">
             {filters.map((name) => {
               const active = name === filter;
               const count = projects.filter((project) => matches(project, name)).length;
@@ -85,13 +85,12 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
                   aria-pressed={active}
                   onClick={() => setFilter(name)}
                   className={cn(
-                    "relative h-8 shrink-0 rounded-full px-3 text-small font-medium whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
+                    "relative h-8 shrink-0 rounded-sm px-5 text-small whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
                     active ? "text-white" : "text-foreground hover:bg-muted",
                   )}
                 >
                   {active ? (
-                    // The ink pill reaches 8px past its chip, so it has the design's 20px padding while the other chips stay tight.
-                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-y-0 -inset-x-2 rounded-full bg-brand-ink" />
+                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-0 rounded-sm bg-brand-ink" />
                   ) : null}
                   <span className="relative">
                     {name} ({count})
@@ -102,7 +101,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
           </div>
         </div>
 
-        <motion.ul layout className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-11.5 lg:grid-cols-3" aria-live="polite">
+        <motion.ul layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={true}>
             {shown.map((project, index) => (
               <motion.li
