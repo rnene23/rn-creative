@@ -102,7 +102,7 @@ Home page: built (hero, works, services, case study, process, contact CTA, secti
 
 Open items (search the code for `TODO`):
 
-- Images: 5 project thumbnails (`src/content/projects.ts`) and the case study phone mockup (`src/content/home.ts`)
+- Images: the case study phone mockup (`src/content/home.ts`). The 6 project covers are in (`public/images/Work/Project cover`, 2026-12-28), but the projects built from them still need confirmed titles, services and case study details (`src/content/projects.ts`)
 - Confirm the drafted copy for services, process, the case study and the two section intros
 - The hero slider compares a low fidelity wireframe (drawn by Claude over the light screen's layout, `recova-customers-wireframe.svg`) with the high fidelity light screen; replace the wireframe with a real export if there is one. The design shows 3 stages (discovery, wireframe, final)
 - Link targets: "Request my resume" (goes to /contact until a resume exists)

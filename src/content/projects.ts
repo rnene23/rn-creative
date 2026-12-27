@@ -9,7 +9,7 @@ export type Project = {
   category: string;
   /** What was done on it, for the work page filter. A project can have several. */
   services: ProjectService[];
-  /** Thumbnail, 349 x 276 in the design. Null until the image is supplied. */
+  /** Cover picture (1074 x 801), cropped to each card. Null until the image is supplied. */
   image: { src: string; alt: string } | null;
   /**
    * Case study details. null means "not supplied yet": the pages show a
@@ -36,34 +36,70 @@ const unknown = {
   result: null,
 } as const;
 
-// TODO: titles and categories are read from the design thumbnails; confirm them,
-// confirm the services (the work page design counts Graphic Design as 2, but only
-// Nortex is graphic work here),
-// add the images (public/images/work/) and fill in the case study details.
+/** A cover from public/images/Work/Project cover (1074 x 801, supplied 2026-12-28), kept under the file names given. */
+const cover = (file: string, alt: string) => ({ src: `/images/Work/Project cover/${file}.jpg`, alt });
+
+// TODO: the projects follow the six covers supplied on 2026-12-28. Confirm the
+// titles, categories and services (a guess from each cover), and fill in the
+// case study details.
 export const projects: Project[] = [
   {
     ...unknown,
     slug: "identity-verification",
     title: "Digital Identity Verification App",
+    category: "Handheld app",
+    services: ["UX/UI Design"],
+    platform: "Handheld scanners",
+    image: cover("Scanner", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"),
+    // TODO: confirm this summary (drafted from the home page case study).
+    summary:
+      "An app that lets people verify their identity on a handheld scanner, with a simple flow for scanning a pass and taking a photo, and clear guidance at every step.",
+  },
+  {
+    ...unknown,
+    slug: "mobile-apps",
+    title: "Mobile Apps",
     category: "Mobile app",
     services: ["UX/UI Design"],
     platform: "iOS and Android",
-    // TODO: confirm this summary (drafted from the home page case study).
-    summary:
-      "A mobile app that lets people verify their identity from their phone, with a simple flow for scanning an ID and taking a selfie, and clear guidance at every step.",
+    image: cover("Mobile", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"),
   },
-  { ...unknown, slug: "finance-app", title: "Finance tracking app", category: "Mobile app", services: ["UX/UI Design"], platform: null },
-  { ...unknown, slug: "analytics-dashboard", title: "Analytics dashboard", category: "Web app", services: ["UX/UI Design"], platform: null },
   {
     ...unknown,
-    slug: "banking-website",
-    title: "Banking for growing teams",
+    slug: "web-based-systems",
+    title: "Web-based Systems",
+    category: "Web app",
+    services: ["UX/UI Design"],
+    platform: "Web",
+    image: cover("Web-based Systems", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"),
+  },
+  {
+    ...unknown,
+    slug: "website",
+    title: "Website",
     category: "Website",
     services: ["UX/UI Design", "Front-end Development"],
-    platform: null,
+    platform: "Web",
+    image: cover("Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"),
   },
-  { ...unknown, slug: "nortex", title: "Nortex brand identity", category: "Branding", services: ["Graphic Design"], platform: null },
-  { ...unknown, slug: "health-app", title: "Health tracking app", category: "Mobile app", services: ["UX/UI Design"], platform: null },
+  {
+    ...unknown,
+    slug: "design-system",
+    title: "Design System",
+    category: "Design system",
+    services: ["UX/UI Design", "Graphic Design"],
+    platform: null,
+    image: cover("Design System", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"),
+  },
+  {
+    ...unknown,
+    slug: "information-architecture",
+    title: "Information Architecture",
+    category: "Information architecture",
+    services: ["UX/UI Design"],
+    platform: null,
+    image: cover("IA", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections"),
+  },
 ];
 
 export function getProject(slug: string) {
