@@ -135,7 +135,6 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 -z-10 bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] max-lg:hidden"
         >
           <HeroGrid className="absolute inset-y-0 right-0 left-1/2" />
-          <SeamLine className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-brand-lime" />
         </div>
         <div
           aria-hidden="true"
@@ -145,7 +144,7 @@ export default function AboutPage() {
         <PageIntro
           className={cn(
             column,
-            "relative lg:grid lg:min-h-[33.5rem] lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]",
+            "relative lg:grid lg:min-h-[clamp(33.5rem,45vw,52rem)] lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]",
           )}
         >
           <h1 id="about-title" className="sr-only">
@@ -163,13 +162,13 @@ export default function AboutPage() {
           <p
             data-intro-item
             data-intro-reveal
-            className="relative z-10 mt-6 max-w-sm text-body leading-normal text-muted-foreground lg:col-start-1 lg:row-start-3 lg:mt-0 lg:mb-14 lg:max-w-64 lg:self-end"
+            className="relative z-10 mt-6 max-w-sm text-body leading-normal text-muted-foreground lg:col-start-1 lg:row-start-3 lg:mt-0 lg:mb-22 lg:max-w-64 lg:self-end"
           >
             {bio.design}
           </p>
 
           {portrait ? (
-            <div className="max-lg:-mx-4 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[36rem] lg:-translate-x-1/2">
+            <div className="max-lg:-mx-4 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[clamp(30rem,40vw,46rem)] lg:-translate-x-1/2">
               <SplitPortrait className="relative mx-auto aspect-[1319/1193] w-[90%] max-w-[34rem] lg:w-full lg:max-w-none">
                 <Image
                   data-split="build"
@@ -178,7 +177,7 @@ export default function AboutPage() {
                   height={portrait.height}
                   alt="Randy Nene, arms crossed, in a black sweater"
                   priority
-                  sizes="(min-width: 1024px) 576px, (min-width: 640px) 544px, 90vw"
+                  sizes="(min-width: 1024px) min(40vw, 736px), (min-width: 640px) 544px, 90vw"
                   className="absolute inset-0 size-full [clip-path:inset(0_0_0_50%)]"
                 />
                 <Image
@@ -189,7 +188,7 @@ export default function AboutPage() {
                   alt=""
                   aria-hidden="true"
                   priority
-                  sizes="(min-width: 1024px) 576px, (min-width: 640px) 544px, 90vw"
+                  sizes="(min-width: 1024px) min(40vw, 736px), (min-width: 640px) 544px, 90vw"
                   className="absolute inset-0 size-full contrast-105 grayscale [clip-path:inset(0_50%_0_0)]"
                 />
               </SplitPortrait>
@@ -200,7 +199,7 @@ export default function AboutPage() {
             aria-hidden="true"
             data-intro-item
             data-intro-reveal
-            className="relative z-10 pl-[0.3em] font-heading text-hero leading-normal text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-3"
+            className="relative z-10 pl-[0.3em] font-heading text-hero leading-normal text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-12"
           >
             <em className="-ml-[0.3em] bg-brand-lime px-[0.3em] py-[0.1em] text-brand-ink">
               {title.highlight}
@@ -215,6 +214,13 @@ export default function AboutPage() {
             {bio.build}
           </p>
         </PageIntro>
+        {/* The seam line sits over the portrait, as in the wireframe. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 max-lg:hidden"
+        >
+          <SeamLine className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-brand-lime" />
+        </div>
       </section>
 
       <section aria-labelledby="about-services" className={cn(column, section)}>
