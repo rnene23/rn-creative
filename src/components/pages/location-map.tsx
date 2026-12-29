@@ -55,8 +55,10 @@ function useLocalTime(timeZone: string) {
 
 type LocationCardProps = {
   title: string;
+  description: string;
   timeZone: string;
-  details: { label: string; value: string }[];
+  /** A null value shows the live local time in timeZone. */
+  details: { label: string; value: string | null }[];
   fly: string;
 };
 
@@ -71,7 +73,7 @@ type LocationCardProps = {
  * - Keyboard, on the focused map: arrows pan, + and - zoom, 0 resets.
  * Moves on the smooth curve with Motion; under reduced motion it jumps.
  */
-export function LocationCard({ title, timeZone, details, fly }: LocationCardProps) {
+export function LocationCard({ title, description, timeZone, details, fly }: LocationCardProps) {
   const time = useLocalTime(timeZone);
   const reduce = useReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
@@ -204,18 +206,18 @@ export function LocationCard({ title, timeZone, details, fly }: LocationCardProp
   const b = box(view, size);
   const viewBox = `${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.w.toFixed(1)} ${b.h.toFixed(1)}`;
   const pin = { left: `${((manila.x - b.x) / b.w) * 100}%`, top: `${((manila.y - b.y) / b.h) * 100}%` };
-  const rows = [{ label: "Local time", value: time || "–" }, ...details];
+  const rows = details.map((row) => ({ label: row.label, value: row.value ?? (time || "–") }));
 
   return (
     <section aria-labelledby="location-title" className="grid gap-4 rounded-xl bg-card p-4 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
       <div className="flex flex-col items-start p-3 md:pr-6">
-        <div className="grid size-12 place-items-center rounded-tile bg-brand-ink text-brand-lime">
-          <MapPin className="size-6" strokeWidth={1.75} aria-hidden="true" />
-        </div>
+        {/* A 44px ink line icon with no tile (page redesign, 2026-12-28 16:09). */}
+        <MapPin className="size-11 text-brand-ink" strokeWidth={1.2} aria-hidden="true" />
         <h2 id="location-title" className="mt-7 font-heading text-panel text-balance">
           {title}
         </h2>
-        <dl className="mt-5 grid grid-cols-[6rem_minmax(0,1fr)] gap-y-1.5 text-small leading-5">
+        <p className="mt-3 text-small text-muted-foreground">{description}</p>
+        <dl className="mt-5 grid md:mb-6 grid-cols-[6rem_minmax(0,1fr)] gap-y-1.5 text-small leading-5">
           {rows.map((row) => (
             <div key={row.label} className="contents">
               <dt className="text-muted-foreground">{row.label}</dt>

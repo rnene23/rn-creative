@@ -1,24 +1,37 @@
 "use client";
 
 import { FadeImage } from "@/components/ui/fade-image";
-import { ImageIcon } from "lucide-react";
+import { ArrowRight, ImageIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { Project } from "@/content/projects";
 import { motionTokens, smooth } from "@/components/motion/tokens";
+import { cn } from "@/lib/utils";
 
 /**
- * Project thumbnail card, 349 x 276 at 1920px wide. On hover the picture
+ * Project thumbnail card, 552 x 437 at 1920px wide (Home.jpg, 2026-12-28 03:14; 349 x 276 before). On hover the picture
  * zooms in slightly inside the card and a soft shadow blooms; the card itself
- * stays put, because the marquee row clips anything that moves outside it.
+ * stays put, because the works ticker clips anything that moves outside it.
+ * With caption, a white label with the title, category and an arrow rises on
+ * hover or when the link around the card (group/link) has keyboard focus; on
+ * touch screens, which cannot hover, it always shows.
  */
-/** What a card needs: the home marquee has its own covers (content/home.ts), so this is narrower than Project. */
+/** What a card needs: the home works ticker has its own covers (content/home.ts), so this is narrower than Project. */
 export type ProjectCardItem = Pick<Project, "slug" | "title" | "category" | "image">;
 
-export function ProjectCard({ project }: { project: ProjectCardItem }) {
+type ProjectCardProps = {
+  project: ProjectCardItem;
+  className?: string;
+  /** The image sizes hint, to match a width set with className (the works ticker uses 420px cards). */
+  sizes?: string;
+  /** Show the hover label (title, category, arrow): for cards that are links. */
+  caption?: boolean;
+};
+
+export function ProjectCard({ project, className, sizes = "(min-width: 690px) 552px, 80vw", caption = false }: ProjectCardProps) {
   return (
     <motion.article
       whileHover="hover"
-      className="relative aspect-[349/276] w-[min(349px,72vw)] overflow-hidden rounded-lg bg-muted transition-shadow duration-800 ease-smooth hover:shadow-soft-lg"
+      className={cn("group/card relative aspect-[349/276] w-[min(552px,80vw)] overflow-hidden rounded-lg bg-muted transition-shadow duration-800 ease-smooth hover:shadow-soft-lg", className)}
     >
       <motion.div
         className="absolute inset-0"
@@ -30,12 +43,24 @@ export function ProjectCard({ project }: { project: ProjectCardItem }) {
             src={project.image.src}
             alt={project.image.alt}
             fill
-            sizes="349px"
+            sizes={sizes}
             draggable={false}
             className="object-cover"
           />
         ) : null}
       </motion.div>
+      {caption && project.image ? (
+        <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between gap-3 rounded-md bg-white px-4 py-3 text-brand-ink opacity-0 transition-[opacity,translate] duration-600 ease-smooth group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-visible/link:translate-y-0 group-focus-visible/link:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 motion-reduce:transition-none">
+          <div className="min-w-0">
+            <h3 className="truncate text-small font-semibold">{project.title}</h3>
+            <p className="truncate text-caption text-muted-foreground">{project.category}</p>
+          </div>
+          {/* Lime as a colour on ink. */}
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime">
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </span>
+        </div>
+      ) : null}
       {project.image ? null : (
         <div className="relative flex h-full flex-col justify-between p-5 text-left">
           <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-card px-2.5 py-1 text-caption text-subtle-foreground">

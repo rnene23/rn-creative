@@ -5,8 +5,9 @@ import { WorkGrid } from "@/components/pages/work-grid";
 import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: "Selected UX/UI, web and branding projects by Randy Nene.",
+  // Copy guide v2.0, section 8. The layout adds " · RN Creative".
+  title: "Design portfolio",
+  description: "Browse selected digital products, web interfaces, design systems and graphic design work by Randy Nene.",
 };
 
 /**
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
  * dark band with a 175 x 160px grid (4 rows, ink-grid) runs from the top of
  * the page, behind the header, down to 640px, holding the centred 96px title
  * and intro. Below it on the page
- * colour: the filter pill and a three-column grid, then straight to the footer.
+ * colour: a three-column grid, then the footer. The filter pill sits inside the band, 34px above its bottom edge (2026-12-28 16:37), and
+ * the second line ("the design.", copy guide v2.0) is in outline (page redesign, 2026-12-28 16:09).
  * The header turns dark while it is over the band (data-header-ink,
  * layout/header-bar.tsx).
  */
@@ -23,29 +25,35 @@ export default function WorkPage() {
     <PageTransition>
       <div className="relative isolate">
         {/* The band starts at the top of the page (the header's margin plus its 60px), so it also fills the space behind the header. */}
-        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-21 bottom-0 -z-10 overflow-hidden bg-ink-band md:-top-23">
+        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
           <div className="ink-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
-        <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-20 text-center md:pt-29.5 md:pb-34.5">
+        <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-30 text-center md:pt-27.75 md:pb-43">
           <h1 id="work-title" data-intro-title data-intro-reveal className="text-display text-white">
+            {/* "The work behind the design." (copy guide v2.0) in the Work.jpg treatment: a lime block on one word, the second line in outline. */}
             <span className="md:block">
-              Design that{" "}
+              The{" "}
               {/* The design's block is 1.2em tall (114px at 96px), a little taller than the 1.15 line. Ink text: lime is only ever a background. */}
-              <em className="relative isolate ml-[0.15em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
+              <em className="relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
                 <span aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
-                solves
-              </em>
+                work
+              </em>{" "}
+              behind
             </span>{" "}
-            <span className="md:block">real problems</span>
+            {/* Outline, as the home hero's "that work." (page redesign, 2026-12-28 16:09). */}
+            <span className="text-outline md:block">the design.</span>
           </h1>
           <p data-intro-item data-intro-reveal className="mx-auto mt-6 max-w-[42rem] text-body text-white/85">
-            A selection of my UX/UI, web and branding work. Filter by type, or open a project for the full case study.
+            Explore my work across digital products, websites and graphic design, including how I approach design problems.
           </p>
         </PageIntro>
       </div>
 
-      <section aria-labelledby="work-title" className="mt-12 md:mt-25">
+      {/* The filter bar (48px) sits inside the band, 34px above its bottom edge (Work.jpg, 2026-12-28 16:37), so the
+          section starts 82px up; the light page grid runs behind the cards from the band's edge. */}
+      <section aria-labelledby="work-title" className="relative isolate -mt-20.5">
+        <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-20.5 -bottom-25 -z-10" />
         <WorkGrid projects={projects} services={projectServices} />
       </section>
     </PageTransition>

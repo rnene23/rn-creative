@@ -9,7 +9,7 @@ import { LocationCard } from "@/components/pages/location-map";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a project with Randy Nene: freelance, collaborations and full-time roles.",
+  description: "Contact Randy Nene about freelance projects, creative collaborations and full-time design opportunities.",
 };
 
 /**
@@ -27,7 +27,7 @@ export default function ContactPage() {
     <PageTransition>
       <div className="relative isolate">
         {/* The band starts at the top of the page (the header's margin plus its 60px), so it also fills the space behind the header. */}
-        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-21 bottom-0 -z-10 overflow-hidden bg-ink-band md:-top-23">
+        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
           <div className="ink-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
@@ -38,7 +38,8 @@ export default function ContactPage() {
               {/* A 1.2em block on a 1.15 line, as on the Work page. Ink text: lime is only ever a background. */}
               <em className="relative isolate ml-[0.15em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
                 <span aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
-                build something
+                {/* Ink outline on the lime block (page redesign, 2026-12-28 16:09). */}
+                <span className="text-outline">build something</span>
               </em>
             </span>{" "}
             <span className="md:block">that works</span>
@@ -54,6 +55,9 @@ export default function ContactPage() {
         </PageIntro>
       </div>
 
+      {/* The light page grid behind the cards (page redesign, 2026-12-28 16:09). */}
+      <div className="relative isolate">
+      <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-0 -bottom-25 -z-10" />
       <div className="mx-auto mb-10 w-[calc(100%-2rem)] max-w-content lg:mb-0">
         <StaggerList className="relative -mt-16.75 grid items-stretch gap-6 md:grid-cols-3">
           <StaggerItem>
@@ -76,10 +80,10 @@ export default function ContactPage() {
               title={email.title}
               body={
                 <>
-                  {email.lead}{" "}
+                  {email.body}
                   <a
                     href={email.href}
-                    className="font-semibold break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
+                    className="mt-2 block w-fit font-semibold break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     {email.address}
                   </a>
@@ -97,6 +101,7 @@ export default function ContactPage() {
           <LocationCard {...location} />
         </Reveal>
       </div>
+      </div>
     </PageTransition>
   );
 }
@@ -108,12 +113,12 @@ type ContactCardProps = {
   children: React.ReactNode;
 };
 
-/** White card: 48px ink icon tile (lime icon), title, copy and a button at the bottom; 20px padding. */
+/** White card: a 44px ink line icon with no tile (page redesign, 2026-12-28 16:09), title, copy and a button at the bottom; 20px padding. */
 function ContactCard({ icon: Icon, title, body, children }: ContactCardProps) {
   return (
     <HoverCard className="flex h-full flex-col items-start rounded-lg bg-card p-5 md:min-h-62">
-      <HoverTile className="grid size-12 place-items-center rounded-tile bg-brand-ink text-brand-lime">
-        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+      <HoverTile className="size-11 origin-center text-brand-ink">
+        <Icon className="size-11" strokeWidth={1.2} aria-hidden="true" />
       </HoverTile>
       <h2 className="mt-6 text-title">{title}</h2>
       <p className="mt-2 text-small text-muted-foreground">{body}</p>

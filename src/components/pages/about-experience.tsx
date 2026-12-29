@@ -1,5 +1,4 @@
 import { about, type Job } from "@/content/about";
-import { Missing } from "@/components/ui/missing";
 import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { GrowBar } from "@/components/motion/about-motion";
 import { cn } from "@/lib/utils";
@@ -11,157 +10,139 @@ const years = Array.from(
   (_, i) => experience.from + i,
 );
 
-const yearSpan = (job: Job) =>
-  `${job.start}${job.end === job.start ? "" : ` – ${job.end ?? "now"}`}`;
 const endOf = (job: Job) => job.end ?? experience.to;
+const isCurrent = (job: Job) => job.end === null;
+// Ongoing jobs end at the timeline's last year, e.g. "2021 – 2026" (user, 2026-12-28).
+const yearSpan = (job: Job) =>
+  `${job.start}${endOf(job) === job.start ? "" : ` – ${endOf(job)}`}`;
 
-/** Where a job's bar starts and how wide it is, as a share of the year axis. */
-function barBox(job: Job) {
-  const left = ((job.start - experience.from) / years.length) * 100;
-  const width = ((endOf(job) - job.start + 1) / years.length) * 100;
-  return { left: `${left}%`, width: `calc(${width}% - 0.5rem)` };
-}
-
-const kindBar: Record<Job["kind"], string> = {
-  "full-time": "bg-brand-lime text-brand-ink",
-  contract: "border-[1.5px] border-brand-lime text-white",
+/** One equal column per year, shared by the year labels, the year lines and the lanes. */
+const yearGrid = {
+  gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))`,
 };
 
-function Legend() {
+/**
+ * Each job, numbered in date order (as in content), placed in the first lane
+ * that is free for all its years, so jobs that overlap sit in separate lanes.
+ * Jobs that start the same year go longest first, so the longer one takes the
+ * higher lane.
+ */
+const placed = (() => {
+  const numbered = experience.jobs.map((job, index) => ({ job, number: index + 1 }));
+  const laneEnds: number[] = [];
+  const byStart = [...numbered].sort(
+    (a, b) => a.job.start - b.job.start || endOf(b.job) - endOf(a.job),
+  );
+  return byStart.map((entry) => {
+    let lane = laneEnds.findIndex((end) => end < entry.job.start);
+    if (lane === -1) lane = laneEnds.length;
+    laneEnds[lane] = endOf(entry.job);
+    return { ...entry, lane };
+  });
+})();
+
+function Badge({ number, current }: { number: number; current: boolean }) {
   return (
-    <ul className="flex gap-5 text-small text-white/75">
-      {(["full-time", "contract"] as const).map((kind) => (
-        <li key={kind} className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className={cn("h-2.5 w-5.5 rounded-sm", kindBar[kind])}
-          />
-          {experience.labels[kind]}
-        </li>
-      ))}
-    </ul>
+    <span
+      className={cn(
+        "flex size-5 shrink-0 items-center justify-center rounded-full text-caption font-semibold",
+        current ? "bg-brand-ink text-brand-lime" : "bg-brand-lime text-brand-ink",
+      )}
+    >
+      {number}
+    </span>
   );
 }
 
 /**
- * Experience as a timeline on ink, as in the wireframe: one row per company,
- * latest first, with a bar across the years it covers (lime for full-time,
- * outlined for contracts) that wipes open from its start year. Below lg, where a one-year bar is too narrow for its dates, it becomes a list.
+ * Work experience, option D "Overlap lanes" (chosen 2026-12-28): a year axis
+ * with a line per year and a lane for each set of jobs that run at the same
+ * time. Current jobs are lime, past ones are lime outlines, and each bar wipes
+ * open from its start year. The numbered cards below hold the details and are
+ * what screen readers get; the chart only repeats them, so it is hidden from
+ * them. Below md the chart is too narrow for its years, so only the cards show.
  */
 export function AboutExperience() {
-  const milestones = new Set(experience.jobs.map((job) => job.start));
-  const latestFirst = [...experience.jobs].reverse();
-
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Reveal>
-          {/* Redesign (2026-12-27 23:36): a 96px italic title in faint grey (white at 18%, #3e3e3e as measured), chosen by the user on 2026-12-28 although it reads faintly. */}
-          <h2 id="about-experience" className="text-section text-white/18 italic">
-            <GhostType text={experience.title} />
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <Legend />
-        </Reveal>
-      </div>
-
-      <Reveal className="mt-8 max-lg:hidden">
-        <table className="w-full table-fixed border-collapse text-left">
-          <caption className="sr-only">
-            Companies I have worked with, by year
-          </caption>
-          <thead>
-            <tr className="border-b border-white/10 text-small">
-              <th
-                scope="col"
-                className="w-60 pb-4 font-normal text-white/50"
-              >
-                Company
-              </th>
-              <th scope="col" className="pb-4 font-normal">
-                <span className="sr-only">Years</span>
-                <span
-                  aria-hidden="true"
-                  className="grid"
-                  style={{
-                    gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))`,
-                  }}
-                >
-                  {years.map((year) => (
-                    <span
-                      key={year}
-                      className={cn(
-                        "font-semibold",
-                        milestones.has(year) || year === experience.to
-                          ? "text-white"
-                          : "text-white/40",
-                      )}
-                    >
-                      {year}
-                    </span>
-                  ))}
-                </span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {latestFirst.map((job, index) => (
-              <tr key={job.company}>
-                <th scope="row" className="py-1.5 pr-4 font-normal">
-                  <p className="text-small font-semibold">{job.company}</p>
-                  <p className="mt-0.5 leading-none">
-                    {job.role ?? (
-                      <Missing className="border-0 px-0 py-0 text-white/50">
-                        role
-                      </Missing>
-                    )}
-                  </p>
-                </th>
-                <td className="relative py-1.5">
-                  <GrowBar
-                    order={index}
-                    className={cn(
-                      "absolute top-1/2 flex h-9 -translate-y-1/2 items-center rounded-md px-3 text-small font-semibold whitespace-nowrap",
-                      kindBar[job.kind],
-                    )}
-                    style={barBox(job)}
-                  >
-                    <span className="sr-only">
-                      {experience.labels[job.kind]},{" "}
-                    </span>
-                    {yearSpan(job)}
-                  </GrowBar>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <Reveal>
+        {/* Redesign (2026-12-27 23:36): a 96px italic title in faint grey (white at 18%, #3e3e3e as measured), chosen by the user on 2026-12-28 although it reads faintly. */}
+        <h2 id="about-experience" className="text-section text-white/18 italic">
+          <GhostType text={experience.title} />
+        </h2>
+        <p className="mt-4 max-w-[36rem] text-body text-white/70">{experience.intro}</p>
       </Reveal>
 
-      <StaggerList as="ol" className="mt-8 flex flex-col gap-6 lg:hidden">
-        {latestFirst.map((job) => (
+      <Reveal className="relative mt-10 max-md:hidden">
+        <div aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 grid" style={yearGrid}>
+            {years.map((year) => (
+              <span key={year} className="border-l border-white/10 last:border-r" />
+            ))}
+          </div>
+
+          <div
+            className="relative grid pb-3 text-center text-small font-semibold text-white/40"
+            style={yearGrid}
+          >
+            {years.map((year) => (
+              <span key={year} className={cn(year === experience.to && "text-white")}>
+                {year}
+              </span>
+            ))}
+          </div>
+
+          <div
+            className="relative grid auto-rows-[2.5rem] gap-y-3 pt-2 pb-3"
+            style={yearGrid}
+          >
+            {placed.map(({ job, number, lane }, order) => {
+              const span = endOf(job) - job.start + 1;
+              return (
+                <GrowBar
+                  key={job.company}
+                  order={order}
+                  className={cn(
+                    "mx-1 flex min-w-0 items-center gap-2 rounded-md px-2.5 text-small font-semibold",
+                    span === 1 && "justify-center",
+                    isCurrent(job)
+                      ? "bg-brand-lime text-brand-ink"
+                      : "border-[1.5px] border-brand-lime text-white",
+                  )}
+                  style={{
+                    gridRow: lane + 1,
+                    gridColumn: `${job.start - experience.from + 1} / span ${span}`,
+                  }}
+                >
+                  <Badge number={number} current={isCurrent(job)} />
+                  {span > 1 ? <span className="truncate">{job.company}</span> : null}
+                </GrowBar>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
+
+      <StaggerList
+        as="ol"
+        className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 md:mt-10"
+      >
+        {experience.jobs.map((job, index) => (
           <StaggerItem
             key={job.company}
-            className={cn(
-              "border-l-2 pl-4",
-              job.kind === "full-time"
-                ? "border-brand-lime"
-                : "border-white/30",
-            )}
+            className="flex flex-col gap-1.5 rounded-tile bg-ink-raised p-4"
           >
-            <p className="text-caption font-semibold text-white/60 uppercase">
-              {experience.labels[job.kind]}
-            </p>
-            <p className="mt-1 text-body font-semibold">{job.company}</p>
-            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-small text-white/70">
-              {yearSpan(job)} ·{" "}
-              {job.role ?? (
-                <Missing className="border-white/30 text-white/60">
-                  role
-                </Missing>
+            <p
+              className={cn(
+                "text-caption font-semibold",
+                isCurrent(job) ? "text-brand-lime" : "text-white/55",
               )}
+            >
+              {index + 1} · {yearSpan(job)}
+              {isCurrent(job) ? " · Current" : null}
             </p>
+            <p className="text-body font-semibold">{job.company}</p>
+            <p className="text-small text-white/60">{job.role}</p>
           </StaggerItem>
         ))}
       </StaggerList>

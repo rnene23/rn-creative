@@ -12,52 +12,54 @@ import {
   StackLayer,
 } from "@/components/motion/about-motion";
 import { AboutExperience } from "@/components/pages/about-experience";
-import { ServicesPanel } from "@/components/sections/services-panel";
+import { IconCard } from "@/components/sections/icon-card";
 import { cn } from "@/lib/utils";
 import { GhostType } from "@/components/motion/ghost-type";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "I'm Randy Nene, a UX/UI and product designer who builds what I design.",
+    "I'm Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience, building what I design.",
 };
 
 const column = "mx-auto w-[calc(100%-2rem)] max-w-content";
 const section = "mt-24 md:mt-26";
 
-/** The three tool cards, top to bottom (redesign, 2026-12-27 23:36): ink, then white, then white. */
+/** The tool cards, top to bottom (redesign, 2026-12-27 23:36): ink, then white; a fourth (copy guide, 2026-12-28) is white too. */
 const layers = [
+  // Page redesign (2026-12-28 16:09): lime chip labels on the ink card (lime as a colour on ink), white icons on the ink tiles.
   {
     layer: "bg-brand-ink text-white",
     tile: "bg-card text-brand-ink",
     body: "text-white/85",
-    chip: "bg-white/10",
+    chip: "bg-white/10 text-brand-lime",
   },
   {
     layer: "bg-card",
-    tile: "bg-brand-ink text-brand-lime",
+    tile: "bg-brand-ink text-white",
     body: "text-muted-foreground",
     chip: "bg-muted",
   },
   {
     layer: "bg-card",
-    tile: "bg-brand-ink text-brand-lime",
+    tile: "bg-brand-ink text-white",
+    body: "text-muted-foreground",
+    chip: "bg-muted",
+  },
+  {
+    layer: "bg-card",
+    tile: "bg-brand-ink text-white",
     body: "text-muted-foreground",
     chip: "bg-muted",
   },
 ];
 
-/** How I work card: a 48px ink icon tile (lime icon) beside the title and text, 20px padding. */
+/** How I work card: a 40px ink line icon with no tile (page redesign, 2026-12-28 16:09) beside the title and text; 20px padding. */
 function StepCard({ item, label }: { item: IconItem; label: string }) {
   const Icon = item.icon;
   return (
-    <StaggerItem className="smooth-card flex gap-6 rounded-lg bg-card p-5 lg:min-h-41.25">
-      <span
-        aria-hidden="true"
-        className="grid size-12 shrink-0 place-items-center rounded-tile bg-brand-ink"
-      >
-        <Icon className="size-6 text-brand-lime" strokeWidth={1.75} />
-      </span>
+    <StaggerItem className="smooth-card flex gap-5 rounded-lg bg-card p-5 lg:min-h-41.25">
+      <Icon aria-hidden="true" className="size-10 shrink-0 text-brand-ink" strokeWidth={1.2} />
       <div>
         <h3 className="text-title">
           <span className="sr-only">{label}</span>
@@ -87,8 +89,8 @@ function ToolChip({ tool, tone }: { tool: Tool; tone: (typeof layers)[number] })
  * About, from the wireframe public/images/About.jpg (updated 2026-12-27,
  * 19:13). The hero is split white and ink down the middle, with the portrait
  * grey on one side and in colour on the other; the header turns ink over it.
- * Then What I do (one panel: three services as rows, Front-end on ink beside
- * them), How I work as six cards with the icon beside the text, Experience as a timeline on an ink card, and the tools
+ * Then What I do (four cards, as on the home page, Front-end on ink), How I work as six cards with the icon beside
+ * the text, Experience as a timeline on an ink card, and the tools
  * in three layers, 20px apart.
  */
 export default function AboutPage() {
@@ -102,13 +104,13 @@ export default function AboutPage() {
         <div
           aria-hidden="true"
           data-header-ink
-          className="pointer-events-none absolute inset-x-0 -top-21 bottom-0 -z-10 bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] max-lg:hidden md:-top-23"
+          className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 bg-[linear-gradient(90deg,var(--color-card)_50%,var(--color-brand-ink)_50%)] max-lg:hidden"
         >
           <HeroGrid className="absolute inset-y-0 right-0 left-1/2" />
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-21 bottom-0 -z-10 bg-card lg:hidden md:-top-23"
+          className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 bg-card lg:hidden"
         />
 
         <PageIntro
@@ -125,14 +127,14 @@ export default function AboutPage() {
             aria-hidden="true"
             data-intro-item
             data-intro-reveal
-            className="relative z-10 max-w-[5em] pt-10 font-heading text-section leading-[1.25] lg:col-start-1 lg:row-start-1 lg:pt-17"
+            className="relative z-10 max-w-[5em] pt-10 font-heading text-section leading-[1.25] text-outline lg:col-start-1 lg:row-start-1 lg:pt-17"
           >
             {title.design}
           </p>
           <p
             data-intro-item
             data-intro-reveal
-            className="relative z-10 mt-6 max-w-sm text-body leading-normal text-muted-foreground lg:col-start-1 lg:row-start-3 lg:mt-0 lg:mb-17 lg:max-w-64 lg:self-end"
+            className="relative z-10 mt-6 max-w-sm text-body leading-normal text-muted-foreground italic lg:col-start-1 lg:row-start-3 lg:mt-0 lg:mb-17 lg:max-w-64 lg:self-end"
           >
             {bio.design}
           </p>
@@ -179,7 +181,7 @@ export default function AboutPage() {
           <p
             data-intro-item
             data-intro-reveal
-            className="relative z-10 text-body leading-normal text-white/80 max-lg:-mx-4 max-lg:bg-brand-ink max-lg:px-4 max-lg:pt-6 max-lg:pb-14 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
+            className="relative z-10 text-body leading-normal text-white/80 italic max-lg:-mx-4 max-lg:bg-brand-ink max-lg:px-4 max-lg:pt-6 max-lg:pb-14 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
           >
             {bio.build}
           </p>
@@ -199,17 +201,27 @@ export default function AboutPage() {
             <GhostType text={services.title} />
           </h2>
         </Reveal>
-        {/* The same four-column panel as the home page's Design services (redesign, 2026-12-27 23:36). */}
-        <ServicesPanel items={services.items} className="mt-6.5" />
+        <Reveal>
+          <p className="mt-5 max-w-[36rem] text-body text-muted-foreground">{services.intro}</p>
+        </Reveal>
+        {/* The home page's four cards with About's own text (copy guide, 2026-12-28). */}
+        <StaggerList className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {services.items.map((item, index) => (
+            <StaggerItem key={item.title}>
+              <IconCard item={item} tone={index === services.items.length - 1 ? "ink" : "white"} className="lg:min-h-65" />
+            </StaggerItem>
+          ))}
+        </StaggerList>
       </section>
 
       <section aria-labelledby="about-process" className={cn(column, "mt-24 md:mt-30")}>
         <Reveal>
-          <h2 id="about-process" className="text-right text-section">
+          <h2 id="about-process" className="text-right text-section text-outline [--outline-width:1.5px]">
             <GhostType text={process.title} />
           </h2>
+          <p className="mt-5 ml-auto max-w-[36rem] text-right text-body text-muted-foreground">{process.intro}</p>
         </Reveal>
-        <StaggerList as="ol" className="mt-2 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerList as="ol" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {process.items.map((item, index) => (
             <StepCard key={item.title} item={item} label={`Step ${index + 1}: `} />
           ))}
@@ -219,18 +231,27 @@ export default function AboutPage() {
       <section
         aria-labelledby="about-experience"
         data-header-ink
-        className={cn(column, section, "rounded-xl bg-brand-ink px-6 pt-3 pb-6 text-white")}
+        className={cn(column, section, "rounded-xl bg-brand-ink p-6 text-white")}
       >
         <AboutExperience />
       </section>
 
+      {/* The light page grid, the full width of the page, behind the tools (page redesign, 2026-12-28 16:09). */}
+      <div className="relative isolate">
+      <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-0 -bottom-25 -z-10" />
       <section aria-labelledby="about-tools" className={cn(column, section, "mb-12 md:mb-0")}>
         <Reveal>
           <h2 id="about-tools" className="text-center text-section">
-            <GhostType text={tools.title} />
+            <GhostType
+              text={[
+                { text: tools.title.solid },
+                { text: tools.title.outline, className: "text-outline italic [--outline-width:1.5px]" },
+              ]}
+            />
           </h2>
+          <p className="mx-auto mt-5 max-w-[44rem] text-center text-body text-muted-foreground">{tools.intro}</p>
         </Reveal>
-        <div className="mt-6 flex flex-col gap-5">
+        <div className="mt-12 flex flex-col gap-5">
           {tools.groups.map((group, index) => {
             const tone = layers[index % layers.length];
             const Icon = group.icon;
@@ -257,6 +278,7 @@ export default function AboutPage() {
           })}
         </div>
       </section>
+      </div>
     </PageTransition>
   );
 }

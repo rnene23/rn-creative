@@ -186,10 +186,13 @@ export function CompareSlider({
                 noteRefs.current[i] = el;
               }}
               data-shown={shown}
-              className="pointer-events-none absolute hidden h-7 origin-left scale-90 items-center gap-2 rounded-full bg-brand-ink pr-3 pl-2.5 text-caption font-medium whitespace-nowrap text-white opacity-0 shadow-chip transition-[opacity,scale] duration-800 ease-smooth data-[shown=true]:scale-100 data-[shown=true]:opacity-100 md:flex"
+              className="pointer-events-none absolute hidden h-7 origin-left scale-90 items-center gap-2 rounded-full bg-white pr-3 pl-2 text-caption font-medium whitespace-nowrap text-brand-ink opacity-0 shadow-chip transition-[opacity,scale] duration-800 ease-smooth data-[shown=true]:scale-100 data-[shown=true]:opacity-100 md:flex"
               style={{ left: `${note.x}%`, top: `${note.y}%` }}
             >
-              <span className="size-2 rounded-full bg-brand-lime" />
+              {/* Light tags on the dark wireframe (2026-12-28): lime only as a colour on ink, so the dot is lime inside an ink ring. */}
+              <span className="grid size-3 place-items-center rounded-full bg-brand-ink">
+                <span className="size-1.5 rounded-full bg-brand-lime" />
+              </span>
               {note.label}
             </span>
           );

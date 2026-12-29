@@ -25,18 +25,40 @@ function Highlight({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * "that work." in outline (Home.jpg, 2026-12-28 03:14), as if it were still being
+ * drawn in a design tool: each t has an anchor point where its crossbar meets
+ * the stem (decorative). The pen-tool cursor on the "k" was removed on request (2026-12-28).
+ */
+function OutlineTail({ text }: { text: string }) {
+  return (
+    <span className="relative inline-block text-outline">
+      {Array.from(text).map((char, index) =>
+        char === "t" ? (
+          <span key={index} className="relative">
+            {char}
+            <span aria-hidden="true" className="absolute top-[0.443em] left-[0.113em] h-[0.106em] w-[0.111em] border border-white" />
+          </span>
+        ) : (
+          char
+        ),
+      )}
+    </span>
+  );
+}
+
 /** Headline, intro and buttons, in white on the dark band. The headline, highlights and intro show in Inspect mode (motion/inspect-overlay.tsx); the buttons do not (removed 2026-12-27). */
 function HeroText() {
   const { title } = hero;
 
   return (
-    <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-38">
+    <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-40">
       <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-white">
         <span className="md:block">
           {title.lead} <Highlight>{title.highlightOne}</Highlight>
         </span>{" "}
         <span className="md:block">
-          <Highlight>{title.highlightTwo}</Highlight> {title.tail}
+          <Highlight>{title.highlightTwo}</Highlight> <OutlineTail text={title.tail} />
         </span>
       </h1>
 
@@ -44,8 +66,8 @@ function HeroText() {
         {hero.intro}
       </p>
 
-      <div data-hero-item data-hero-reveal className="relative mt-12 flex flex-wrap items-center justify-center gap-4">
-        <PillLink href={hero.secondaryCta.href} size="lg" className={inkFocus}>
+      <div data-hero-item data-hero-reveal className="relative mt-12 flex flex-wrap items-center justify-center gap-4 md:mt-17">
+        <PillLink href={hero.secondaryCta.href} tone="outline" size="lg" className={inkFocus}>
           {hero.secondaryCta.label}
         </PillLink>
         <ArrowLink href={hero.primaryCta.href} size="lg" className={inkFocus}>
@@ -75,7 +97,7 @@ export function Hero() {
         <HeroParallax>
           <div className="relative pb-[calc(2.5rem+var(--hero-overlap))] md:pb-[calc(7.75rem+var(--hero-overlap))]">
             {/* The band starts at the top of the page (the header's 24 or 32px margin plus its 60px), so it also fills the space behind the header. */}
-            <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-21 bottom-0 -z-10 overflow-hidden bg-ink-band md:-top-23">
+            <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
               {/* Decorative grid: 175px columns, 6 rows. The wrapper reaches 24px past the band and drifts with
                   the cursor (HeroParallax); the grid itself drifts as the hero scrolls away (HeroMotion). */}
               <div data-hero-grid-drift className="absolute -inset-x-6 -top-6 -bottom-6">
@@ -105,7 +127,6 @@ export function Hero() {
                   </div>
                 </div>
               </Drift>
-              <figcaption className="mt-9 text-caption text-subtle-foreground">{hero.compare.caption}</figcaption>
             </figure>
           </div>
         </HeroParallax>

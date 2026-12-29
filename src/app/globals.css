@@ -14,7 +14,7 @@
 @theme {
     /* Layout */
     --container-content: 70rem; /* 1120px content width: max-w-content */
-    --spacing-header: 3.75rem; /* 60px header height: h-header (redesign, 2026-12-27 23:36) */
+    --spacing-header: 4rem; /* 64px header height: h-header (full-width header, home redesign 2026-12-28 03:14) */
 
     /*
      * Smooth interaction (approved 2026-12-26, after tritally.com.au): one
@@ -55,6 +55,12 @@
     --text-subheading--line-height: 1.25; /* 60px at 48px */
     --text-subheading--letter-spacing: -0.01em; /* ~ */
     --text-subheading--font-weight: 700; /* measured: stroke width matches bold */
+
+    /* The home case study title, 36px to 64px (Home.jpg, 2026-12-28 03:14: 45px cap height, 80px line pitch). */
+    --text-feature: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+    --text-feature--line-height: 1.25;
+    --text-feature--letter-spacing: -0.01em; /* ~ */
+    --text-feature--font-weight: 600; /* ~ lighter than the section titles */
 
     /* Contact page: the location card title, 30px at every width (Contact.jpg, 20:30). */
     --text-panel: 1.875rem;
@@ -588,6 +594,29 @@
  * the lines sit half a row in from the top and bottom. --grid-bleed is how
  * far the element reaches past the band on each side (the home grid drifts).
  */
+/*
+ * Outline text (home redesign, 2026-12-28 03:14): a thin stroke in the text colour and no fill, as in "that work." and "Creative services".
+ * Semibold with a 1px hairline, as measured in the design (an 11px t stem at 96px). The stroke follows
+ * currentColor, so the ghost fill typing (ghost-type.tsx) tints and then draws the outline.
+ */
+@utility text-outline {
+  font-weight: 600;
+  -webkit-text-fill-color: transparent;
+  /* 1px by default; the home section titles set --outline-width to 1.5px (asked for 2026-12-28). */
+  -webkit-text-stroke: var(--outline-width, 1px) currentColor;
+}
+
+/* The light page grid (Home.jpg, 2026-12-28 04:21: behind the case study): 175px columns centred on the
+   page like ink-grid, 165px rows, in --grid-line; fades out at the top and bottom. */
+@utility page-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 175px 165px;
+  background-position: center;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
 @utility ink-grid {
   background-image:
     linear-gradient(to right, var(--ink-line) 1px, transparent 1px),

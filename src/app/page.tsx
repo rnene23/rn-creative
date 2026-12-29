@@ -15,8 +15,13 @@ export default function Home() {
       <Works />
       <Services />
       <CaseStudy />
-      <Process />
-      <ContactCta />
+      {/* The light page grid behind the lower process cards and the contact card (2026-12-28 16:09). It is the first
+          layer of this wrapper, so it always sits under the cards, never over them. */}
+      <div className="relative isolate">
+        <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-1/3 -bottom-25 -z-10" />
+        <Process />
+        <ContactCta />
+      </div>
       <SectionDots sections={homeSections} />
     </PageTransition>
   );

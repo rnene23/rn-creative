@@ -16,6 +16,10 @@ export type SiteConfig = {
   name: string;
   description: string;
   tagline: string;
+  /** The footer's line under the tagline. */
+  summary: string;
+  /** Where Randy works, with the time zone: the footer's bottom row. */
+  location: string;
   copyrightYear: number;
   nav: NavItem[];
   cta: NavItem;

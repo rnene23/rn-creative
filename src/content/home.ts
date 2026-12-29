@@ -23,10 +23,10 @@ export const hero = {
     tail: "that work.",
   },
   intro:
-    "I'm Randy Nene, a multidisciplinary designer crafting meaningful digital experiences and expanding my expertise into front-end development to turn my designs into functional digital products.",
+    "I'm Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience. I design digital products, websites and visual communications, while expanding my skills in front-end development.",
   primaryCta: siteConfig.cta,
   // Redesign (2026-12-27 23:36): the white hero button asks for the resume. TODO: the resume PDF or mailto, as for contactCta.resume.
-  secondaryCta: { label: "Request my resume", href: "/contact" },
+  secondaryCta: { label: "Request my résumé", href: "/contact" },
   compare: {
     label: "Compare the low and high fidelity designs of the Recova dashboard",
     // Both images are 2880x1674 with the same layout, so the divider lines up.
@@ -54,135 +54,182 @@ export const hero = {
       { label: "Collection schedule", x: 79.6, y: 12 },
       { label: "Activity feed", x: 79.6, y: 52 },
     ],
-    caption: "Drag the divider to compare the low and high fidelity designs.",
   },
 };
 
-/** A home page cover from public/images/Home/Cover (1074 x 801, supplied 2026-12-28), kept under the file names given. */
-const homeCover = (file: string, title: string, category: string, alt: string) => ({
+/** A home works cover, with the page it opens (2026-12-28: the cards are links). */
+export type HomeCover = ProjectCardItem & { href: string };
+
+/**
+ * A home page cover from public/images/Home/Cover (1074 x 801, supplied 2026-12-28), kept under the file names given.
+ * project: the case study it opens (content/projects.ts); covers with no case study yet open the Work page.
+ */
+const homeCover = (file: string, title: string, category: string, alt: string, project?: string): HomeCover => ({
   slug: file.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
   title,
   category,
   image: { src: `/images/Home/Cover/${file}.jpg`, alt },
+  href: project ? `/work/${project}` : "/work",
 });
 
 export const works = {
-  title: "My works",
-  intro:
-    "A selection of my UX/UI, web and branding work. Drag the cards, or let them play, to browse each project.",
-  // The marquee's own covers: the home page only, so the work page keeps its
+  // Copy guide (2026-12-28): "Selected work", with a link to the Work page.
+  title: "Selected work",
+  intro: "Explore a selection of my work across digital products, websites and graphic design.",
+  cta: { label: "View all projects", href: "/work" },
+  // The ticker's own covers: the home page only, so the work page keeps its
   // project covers (content/projects.ts). Ordered so similar covers do not sit side by side.
   covers: [
-    homeCover("Scanner", "Digital Identity Verification App", "Handheld app", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"),
-    homeCover("Web-based Systems", "Web-based Systems", "Web app", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"),
+    homeCover("Scanner", "Digital Identity Verification App", "Handheld app", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass", "identity-verification"),
+    homeCover("Web-based Systems", "Web-based Systems", "Web app", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list", "web-based-systems"),
     homeCover("Graphics", "Graphics", "Graphic design", "Marketing graphics: a recipe poster, an ID verification flyer, an app user guide and an entry kiosk"),
-    homeCover("Mobile", "Mobile Apps", "Mobile app", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"),
-    homeCover("Design System", "Design System", "Design system", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"),
+    homeCover("Mobile", "Mobile Apps", "Mobile app", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports", "mobile-apps"),
+    homeCover("Design System", "Design System", "Design system", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography", "design-system"),
     homeCover("Logo", "Logos", "Brand identity", "Logo designs on coloured panels: RR Designs, RN Designs, Verified Technologies and Coders Interactive"),
-    homeCover("Website", "Website", "Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"),
-    homeCover("IA", "Information Architecture", "Information architecture", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections"),
-  ] satisfies ProjectCardItem[],
+    homeCover("Website", "Website", "Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets", "website"),
+    homeCover("IA", "Information Architecture", "Information architecture", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections", "information-architecture"),
+    // Graphics and Logos have no case study yet, so they open the Work page. TODO: link them when they do.
+  ],
 };
 
 export const services = {
   title: "Design services",
+  // The home section title (Home.jpg, 2026-12-28 16:09): centred and solid, over four separate cards.
+  homeTitle: "What I do",
   intro:
-    "From the first idea to the finished product, I help businesses design and build digital products that people enjoy using.",
+    "I work across different design disciplines, helping businesses and product teams develop and improve their digital experiences.",
   // The four services in one panel (redesign, 2026-12-27 23:36), shared with the About page's What I do.
   items: [
     {
       title: "Product Design",
-      body: "I shape products end to end, from the first idea and user flows to a tested design that serves both your business goals and the people who use it.",
+      body: "Designing digital products around user needs, business goals and product requirements.",
       icon: Grid2x2Plus,
     },
     {
       title: "UX/UI Design",
-      body: "Clear, accessible interfaces for web and mobile, built on research, simple flows and a consistent design system that keeps every screen easy to use.",
+      body: "Creating intuitive, visually considered interfaces for websites, mobile apps and web applications.",
       icon: MonitorSmartphone,
     },
     {
       title: "Graphic Design",
-      body: "Logos, brand identities and marketing visuals that give your business a look people remember, and keep it consistent across print, web and social.",
+      body: "Creating brand assets, marketing materials and visual content for digital and print.",
       icon: Palette,
     },
     {
-      title: "Front-end",
-      body: "I turn my designs into fast, responsive websites with modern tools such as Next.js, React and Tailwind CSS, so what launches matches what was designed.",
+      title: "Front-end Development",
+      body: "Turning designs into responsive websites while expanding my development expertise.",
       icon: CodeXml,
     },
   ] satisfies IconItem[],
 };
 
 export const process = {
-  title: "From idea to live website",
+  title: "From concept to delivery",
+  // Home redesign (2026-12-28 03:14): the first words in outline, the rest italic on a lime block.
+  titleParts: { outline: "From concept to", highlight: "delivery" },
   intro:
-    "A clear, collaborative process that takes your project from the first conversation to a live, working website.",
+    "My approach adapts to each project's needs, from understanding the problem to preparing the final design for development or building a website.",
   items: [
     {
       title: "Discover",
-      body: "We talk through your goals, audience and constraints, so the project starts with a clear brief and a shared idea of success.",
+      body: "Understand the problem, project requirements and business objectives.",
       icon: Search,
     },
     {
       title: "Research",
-      body: "I study your users, your competitors and any existing product to find the problems worth solving and the chances to stand out.",
+      body: "Explore user needs, market references and existing product experiences.",
       icon: Telescope,
     },
     {
       title: "Plan",
-      body: "I map out the structure, user flows and content, and we agree on scope and timeline before any visual design begins.",
+      body: "Define requirements, organise content and map out key user flows.",
       icon: MapIcon,
     },
     {
       title: "Design",
-      body: "Wireframes become polished, interactive prototypes, refined with your feedback until every screen looks and works right.",
+      body: "Create wireframes, prototypes and detailed interfaces, refining them through feedback.",
       icon: Palette,
     },
     {
       title: "Develop",
-      body: "I build the design as a responsive, accessible website, checking each page against the design and testing on real devices.",
+      body: "Collaborate with developers or build responsive websites, depending on the project.",
       icon: CodeXml,
     },
     {
       title: "Deliver",
-      body: "After final checks the site goes live, and you get the files, documentation and support you need to keep it running well.",
+      body: "Finalise the work, review the details and prepare everything for handover or launch.",
       icon: Rocket,
     },
   ] satisfies IconItem[],
 };
 
 export const caseStudy = {
-  eyebrow: "Case study",
+  eyebrow: "Featured case study",
+  intro: "A closer look at the problem, my design process and the decisions behind the final experience.",
   title: "Digital Identity Verification App",
-  // TODO: confirm this summary matches the real project.
-  body: "A mobile app that lets people verify their identity from their phone. I designed a simple flow for scanning an ID and taking a selfie, with clear guidance at every step.",
-  cta: { label: "Case study details", href: "/work/identity-verification" },
-  // TODO: phone mockup image (537 x 387 in the design).
-  image: null as { src: string; alt: string } | null,
+  category: "Product Design · UX/UI Design",
+  // TODO (copy guide): confirm this is the SQR project and use its actual imagery.
+  body: "A digital identity verification experience designed to help users verify their identity and access regulated services.",
+  cta: { label: "Read case study", href: "/work/identity-verification" },
+  // The project's home cover until the phone mockup is supplied (TODO: 544 x 429 in Home.jpg, 2026-12-28 03:14).
+  image: {
+    src: "/images/Home/Cover/Scanner.jpg",
+    alt: "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass",
+  } as { src: string; alt: string } | null,
 };
 
+/**
+ * "Have a project in mind?" (Home.jpg and the form reference, 2026-12-28 16:09): the title, copy and buttons on a
+ * white card, beside a four-step brief on ink. The step hints are placeholder text in the design, so they are written
+ * here. TODO: confirm them. The brief opens the visitor's email app (no email service is approved).
+ */
 export const contactCta = {
-  // Redesign (2026-12-27 23:36): the first words sit above the panel in ink, the rest inside it in lime.
-  title: { lead: "Have a", rest: "project in mind?" },
-  body: "I'm open to freelance projects, collaborations and full-time roles. Tell me what you need and I'll reply by email.",
-  // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
-  resume: { label: "Request my resume", href: "/contact" },
-  // TODO: mailto: link once the public email address is confirmed.
+  // Two lines from lg up, as in the design.
+  title: { lead: "Let's work", rest: "together." },
+  body: "Whether you need design support for a project or are looking for a designer to join your team, I'd love to hear from you.",
+  // TODO: point to the résumé PDF (e.g. /resume.pdf) or an email link.
+  resume: { label: "Request my résumé", href: "/contact" },
   primary: { label: siteConfig.cta.label, href: siteConfig.cta.href },
-  // Cut-out portrait (transparent PNG) that stands inside the lime R. Decorative.
+  // Cut-out portrait (transparent PNG), used by the About hero. Decorative.
   portrait: { src: "/images/randy-portrait.png", width: 1319, height: 1193 } as {
     src: string;
     width: number;
     height: number;
   } | null,
+  brief: {
+    services: {
+      title: "What do you need help with?",
+      hint: "Select the services you're interested in.",
+      options: services.items.map((item) => item.title),
+    },
+    timeline: {
+      title: "When would you like to start?",
+      hint: "A rough idea is fine.",
+      options: ["As soon as possible", "1 to 3 weeks", "1 to 3 months", "Just exploring"],
+    },
+    message: {
+      title: "Message",
+      hint: "Tell me a little about the project. This step is optional.",
+      placeholder: "Enter your message...",
+    },
+    review: {
+      title: "Ready to send?",
+      hint: "Your email app opens with this brief and message, addressed to",
+      labels: { services: "Services", timeline: "Timeline", message: "Message" },
+      noMessage: "No message",
+    },
+    send: "Send an email",
+    next: "Continue",
+    back: "Back",
+  },
 };
 
 /** Sections listed by the side dots, in page order. */
 export const homeSections = [
   { id: "intro", label: "Intro" },
-  { id: "works", label: "My works" },
-  { id: "services", label: "Design services" },
-  { id: "case-study", label: "Case study" },
+  { id: "works", label: "Selected work" },
+  { id: "services", label: "What I do" },
+  { id: "case-study", label: "Featured case study" },
   { id: "process", label: "Process" },
   { id: "contact", label: "Contact" },
 ];

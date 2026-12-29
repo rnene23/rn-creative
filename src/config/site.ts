@@ -3,8 +3,12 @@ import type { SiteConfig } from "@/types/site";
 export const siteConfig = {
   name: "RN Creative",
   description:
-    "Portfolio of Randy Nene, a multidisciplinary designer crafting meaningful digital experiences and expanding into front-end development.",
+    "Portfolio of Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience, designing digital products, websites and visual communications.",
   tagline: "Design. Build. Deliver.",
+  // The dark footer (page redesign, 2026-12-28 16:09; copy guide, 2026-12-28).
+  summary:
+    "The personal design practice of Randy Nene, specialising in digital products, UX/UI design and visual communications.",
+  location: "Metro Manila, Philippines · UTC+8",
   // Fixed, not computed, so pages can be prerendered with Cache Components.
   copyrightYear: 2026,
   nav: [

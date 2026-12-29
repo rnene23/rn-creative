@@ -2,20 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ImageIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import type { Project, ProjectService } from "@/content/projects";
 import { cn } from "@/lib/utils";
 import { motionTokens, smooth } from "@/components/motion/tokens";
 import { FadeImage } from "@/components/ui/fade-image";
-import { Missing } from "@/components/ui/missing";
+import { RollLabel } from "@/components/ui/roll-label";
 
 const { duration, stagger } = motionTokens;
-const ALL = "All";
+const ALL = "All work";
 
 /**
- * Project card for the work index (Work.jpg): picture, title and summary, 20px
- * padding. On hover the card lifts as a soft shadow blooms and the picture
+ * Project card for the work index (Work.jpg): picture, discipline tags, title, type, one-line description and a
+ * button labelled for what it opens (View project, Explore collection, View work; copy guide v2.0) (copy guide, 2026-12-28; ink button with a lime circle, Work.jpg 18:05), 20px padding. On hover the card lifts as a soft shadow blooms and the picture
  * zooms; it presses in on tap.
  */
 function WorkCard({ project }: { project: Project }) {
@@ -23,30 +23,37 @@ function WorkCard({ project }: { project: Project }) {
     <motion.div whileHover="hover" className="h-full">
       <Link
         href={`/work/${project.slug}`}
-        className="smooth-card smooth-press group block h-full rounded-lg bg-card p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="smooth-card smooth-press group flex h-full flex-col rounded-lg bg-card p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         {/* 318 x 251 in the design. */}
         <div className="relative aspect-[318/251] overflow-hidden rounded-md bg-muted">
           <motion.div className="absolute inset-0" variants={{ hover: { scale: 1.05 } }} transition={smooth(duration.reveal)}>
-            {project.image ? (
-              <FadeImage
-                src={project.image.src}
-                alt={project.image.alt}
-                fill
-                sizes="(min-width: 1152px) 318px, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
-                className="object-cover"
-              />
-            ) : null}
+            <FadeImage
+              src={project.image.src}
+              alt={project.image.alt}
+              fill
+              sizes="(min-width: 1152px) 318px, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
+              className="object-cover"
+            />
           </motion.div>
-          {project.image ? null : (
-            <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-caption text-subtle-foreground">
-              <ImageIcon className="size-3.5" aria-hidden="true" />
-              Image needed
-            </span>
-          )}
         </div>
-        <h2 className="mt-6 text-title">{project.title}</h2>
-        <p className="mt-3 text-small text-muted-foreground">{project.summary ?? <Missing>a one-line summary</Missing>}</p>
+        <p className="mt-6 text-caption tracking-wide text-subtle-foreground uppercase">{project.services.join(" · ")}</p>
+        <h2 className="mt-2 text-title">{project.title}</h2>
+        <p className="mt-1 text-small text-subtle-foreground">{project.category}</p>
+        <p className="mt-3 text-small text-muted-foreground">{project.summary}</p>
+        {/* The ink "View project" button with a lime arrow circle (Work.jpg, 2026-12-28 18:05), drawn as a span to match
+            ArrowLink's ink tone, since the whole card is already the link. The circle turns white and the arrow nudges on card hover. */}
+        <span className="mt-auto pt-5">
+          <span className="smooth-btn inline-flex h-12 items-center gap-2.5 rounded-md bg-brand-ink pr-3 pl-5 text-small font-semibold text-white">
+            <RollLabel>{project.cta}</RollLabel>
+            <span
+              aria-hidden="true"
+              className="grid size-6.5 place-items-center rounded-full bg-brand-lime text-brand-ink transition-colors duration-600 ease-smooth group-hover:bg-white group-focus-visible:bg-white"
+            >
+              <ArrowRight className="size-4 transition-transform duration-600 ease-smooth group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none" />
+            </span>
+          </span>
+        </span>
       </Link>
     </motion.div>
   );
@@ -67,7 +74,8 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
   }, []);
   const matches = (project: Project, name: string) => name === ALL || project.services.includes(name as ProjectService);
   const shown = projects.filter((project) => matches(project, filter));
-  const filters = [ALL, ...services];
+  // A filter with no work is hidden; counts come from the entries themselves (copy guide v2.0).
+  const filters = [ALL, ...services.filter((name) => projects.some((project) => matches(project, name)))];
 
   return (
     <div className="mx-auto w-[calc(100%-2rem)] max-w-content">
@@ -101,7 +109,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
           </div>
         </div>
 
-        <motion.ul layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <motion.ul layout className="mt-12 grid md:mt-32.5 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={true}>
             {shown.map((project, index) => (
               <motion.li
@@ -117,6 +125,18 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
             ))}
           </AnimatePresence>
         </motion.ul>
+        {shown.length ? null : (
+          <div className="mt-12 text-center md:mt-32.5">
+            <p className="text-body text-muted-foreground">No work in this category yet.</p>
+            <button
+              type="button"
+              onClick={() => setFilter(ALL)}
+              className="smooth-btn mt-6 inline-flex h-12 items-center rounded-md bg-brand-ink px-5 text-small font-semibold text-white outline-none focus-visible:ring-3 focus-visible:ring-ring"
+            >
+              <RollLabel>View all work</RollLabel>
+            </button>
+          </div>
+        )}
       </LayoutGroup>
     </div>
   );
