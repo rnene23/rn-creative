@@ -24,7 +24,7 @@ export function Process() {
       <StaggerList as="ol" className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {process.items.map((item) => (
           <StaggerItem key={item.title}>
-            <IconCard item={item} className="lg:min-h-55" />
+            <IconCard item={item} />
           </StaggerItem>
         ))}
       </StaggerList>

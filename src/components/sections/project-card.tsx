@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * Project thumbnail card, 552 x 437 at 1920px wide (Home.jpg, 2026-12-28 03:14; 349 x 276 before). On hover the picture
  * zooms in slightly inside the card and a soft shadow blooms; the card itself
  * stays put.
- * With caption, a white label with the title, category and an arrow rises on
+ * With caption, an ink wash fades over the picture and a white label with the title, category and an arrow rises on
  * hover or when the link around the card (group/link) has keyboard focus; on
  * touch screens, which cannot hover, it always shows.
  */
@@ -49,6 +49,13 @@ export function ProjectCard({ project, className, sizes = "(min-width: 690px) 55
           />
         ) : null}
       </motion.div>
+      {caption && project.image ? (
+        // An ink wash that fades in with the label, darkest at the bottom, so the white label stands out on any cover.
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-brand-ink/70 via-brand-ink/30 to-brand-ink/10 opacity-0 transition-opacity duration-600 ease-smooth group-hover/card:opacity-100 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
+        />
+      ) : null}
       {caption && project.image ? (
         <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between gap-3 rounded-md bg-white px-4 py-3 text-brand-ink opacity-0 transition-[opacity,translate] duration-600 ease-smooth group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-visible/link:translate-y-0 group-focus-visible/link:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 motion-reduce:transition-none">
           <div className="min-w-0">

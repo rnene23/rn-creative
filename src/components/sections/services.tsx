@@ -17,7 +17,7 @@ export function Services() {
       <StaggerList className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.items.map((item, index) => (
           <StaggerItem key={item.title}>
-            <IconCard item={item} tone={index === last ? "ink" : "white"} className="lg:min-h-65" />
+            <IconCard item={item} tone={index === last ? "ink" : "white"} />
           </StaggerItem>
         ))}
       </StaggerList>

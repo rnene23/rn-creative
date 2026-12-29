@@ -4,7 +4,7 @@ import { about, type Tool } from "@/content/about";
 import { contactCta, type IconItem } from "@/content/home";
 import { PageIntro } from "@/components/motion/page-intro";
 import { SplitPortrait } from "@/components/motion/split-portrait";
-import { Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
+import { HoverCard, HoverTile, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { PageTransition } from "@/components/motion/page-transition";
 import {
   HeroGrid,
@@ -54,33 +54,38 @@ const layers = [
   },
 ];
 
-/** How I work card: a 40px ink line icon with no tile (page redesign, 2026-12-28 16:09) beside the title and text; 20px padding. */
+/**
+ * How I work card: a 40px ink line icon with no tile (page redesign, 2026-12-28 16:09) beside the title and text; 20px
+ * padding. The list item only rises in on scroll; the card inside it lifts on hover as the icon tilts (HoverCard), as
+ * the What I do cards do. On one element, the rise's inline transform would cancel the hover lift (fixed 2026-12-29).
+ */
 function StepCard({ item, label }: { item: IconItem; label: string }) {
   const Icon = item.icon;
   return (
-    <StaggerItem className="smooth-card flex gap-5 rounded-lg bg-card p-5 lg:min-h-41.25">
-      <Icon aria-hidden="true" className="size-10 shrink-0 text-brand-ink" strokeWidth={1.2} />
-      <div>
-        <h3 className="text-title">
-          <span className="sr-only">{label}</span>
-          {item.title}
-        </h3>
-        <p className="mt-3 text-small text-muted-foreground">{item.body}</p>
-      </div>
+    <StaggerItem>
+      <HoverCard className="flex h-full gap-5 rounded-lg bg-card p-5 lg:min-h-41.25">
+        <HoverTile className="size-10 shrink-0 origin-center text-brand-ink">
+          <Icon aria-hidden="true" className="size-10" strokeWidth={1.2} />
+        </HoverTile>
+        <div>
+          <h3 className="text-title">
+            <span className="sr-only">{label}</span>
+            {item.title}
+          </h3>
+          <p className="mt-3 text-small text-muted-foreground">{item.body}</p>
+        </div>
+      </HoverCard>
     </StaggerItem>
   );
 }
 
-/** A tool name on a grey pill, 40px tall. */
+/** A tool name on a grey pill, 40px tall. The pill is inside the list item, so the item's rise does not cancel its hover lift. */
 function ToolChip({ tool, tone }: { tool: Tool; tone: (typeof layers)[number] }) {
   return (
-    <StaggerItem
-      className={cn(
-        "smooth-chip inline-flex h-10 items-center rounded-full px-4 text-small font-semibold",
-        tone.chip,
-      )}
-    >
-      {tool.name}
+    <StaggerItem className="inline-flex">
+      <span className={cn("smooth-chip inline-flex h-10 items-center rounded-full px-4 text-small font-semibold", tone.chip)}>
+        {tool.name}
+      </span>
     </StaggerItem>
   );
 }
@@ -208,7 +213,7 @@ export default function AboutPage() {
         <StaggerList className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.items.map((item, index) => (
             <StaggerItem key={item.title}>
-              <IconCard item={item} tone={index === services.items.length - 1 ? "ink" : "white"} className="lg:min-h-65" />
+              <IconCard item={item} tone={index === services.items.length - 1 ? "ink" : "white"} />
             </StaggerItem>
           ))}
         </StaggerList>

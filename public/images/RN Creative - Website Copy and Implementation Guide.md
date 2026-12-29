@@ -408,7 +408,7 @@ Add only after confirming the award title and whether Randy was an individual re
 | Group                | Description                                                                                        | Tools                                                     |
 | -------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | Design               | Interface design, prototyping, design systems and visual communications.                           | Figma, Adobe XD, Photoshop, Illustrator, Balsamiq, Canva  |
-| Development          | Tools and technologies I use while building responsive websites and expanding my front-end skills. | HTML, CSS, Next.js, TypeScript, Tailwind CSS, Git, GitHub |
+| Development          | Tools and technologies I use while building responsive websites and expanding my front-end skills. | HTML, CSS, Tailwind CSS, Git, GitHub |
 | AI-assisted workflow | Supporting research, design exploration, prototyping and development.                              | ChatGPT, Claude, Claude Code, Codex, Impeccable AI        |
 | Other platforms      | Additional tools for project collaboration and development.                                        | Jira, OutSystems, WordPress                               |
 

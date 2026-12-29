@@ -126,7 +126,7 @@ export const about = {
         title: "Development",
         icon: CodeXml,
         body: "Tools and technologies I use while building responsive websites and expanding my front-end skills.",
-        items: [{ name: "HTML" }, { name: "CSS" }, { name: "Next.js" }, { name: "TypeScript" }, { name: "Tailwind CSS" }, { name: "Git" }, { name: "GitHub" }],
+        items: [{ name: "HTML" }, { name: "CSS" }, { name: "Tailwind CSS" }, { name: "Git" }, { name: "GitHub" }],
       },
       {
         title: "AI-assisted workflow",
