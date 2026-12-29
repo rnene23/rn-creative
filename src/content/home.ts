@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { projectHref, showWorkDetails } from "@/content/projects";
 import type { ProjectCardItem } from "@/components/sections/project-card";
 
 export type IconItem = { title: string; body: string; icon: LucideIcon };
@@ -26,7 +27,7 @@ export const hero = {
     "I'm Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience. I design digital products, websites and visual communications, while expanding my skills in front-end development.",
   primaryCta: siteConfig.cta,
   // Redesign (2026-12-27 23:36): the white hero button asks for the resume. TODO: the resume PDF or mailto, as for contactCta.resume.
-  secondaryCta: { label: "Request my résumé", href: "/contact" },
+  secondaryCta: { label: "Request my resume", href: "/contact" },
   compare: {
     label: "Compare the low and high fidelity designs of the Recova dashboard",
     // Both images are 2880x1674 with the same layout, so the divider lines up.
@@ -62,14 +63,23 @@ export type HomeCover = ProjectCardItem & { href: string };
 
 /**
  * A home page cover from public/images/Home/Cover (1074 x 801, supplied 2026-12-28), kept under the file names given.
+ * category: the label line under the title, the project's service (2026-12-29: UX/UI Design, Front-end Development or Graphic Design), as in content/projects.ts.
  * project: the case study it opens (content/projects.ts); covers with no case study yet open the Work page.
+ * dir: another cover folder, for a project with no home cover (Web development uses its Work cover).
  */
-const homeCover = (file: string, title: string, category: string, alt: string, project?: string): HomeCover => ({
+const homeCover = (
+  file: string,
+  title: string,
+  category: string,
+  alt: string,
+  project?: string,
+  dir = "Home/Cover",
+): HomeCover => ({
   slug: file.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
   title,
   category,
-  image: { src: `/images/Home/Cover/${file}.jpg`, alt },
-  href: project ? `/work/${project}` : "/work",
+  image: { src: `/images/${dir}/${file}.jpg`, alt },
+  href: project ? projectHref(project) : "/work",
 });
 
 export const works = {
@@ -77,18 +87,16 @@ export const works = {
   title: "Selected work",
   intro: "Explore a selection of my work across digital products, websites and graphic design.",
   cta: { label: "View all projects", href: "/work" },
-  // The ticker's own covers: the home page only, so the work page keeps its
-  // project covers (content/projects.ts). Ordered so similar covers do not sit side by side.
+  // The home covers, kept apart from the work page's project covers (content/projects.ts). Six, for the 3 x 2 grid
+  // (Selected work.png, 2026-12-29), with the titles and in the order given 2026-12-29. Graphics, Logos and
+  // Information Architecture are left to the Work page.
   covers: [
-    homeCover("Scanner", "Digital Identity Verification App", "Handheld app", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass", "identity-verification"),
-    homeCover("Web-based Systems", "Web-based Systems", "Web app", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list", "web-based-systems"),
-    homeCover("Graphics", "Graphics", "Graphic design", "Marketing graphics: a recipe poster, an ID verification flyer, an app user guide and an entry kiosk"),
-    homeCover("Mobile", "Mobile Apps", "Mobile app", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports", "mobile-apps"),
-    homeCover("Design System", "Design System", "Design system", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography", "design-system"),
-    homeCover("Logo", "Logos", "Brand identity", "Logo designs on coloured panels: RR Designs, RN Designs, Verified Technologies and Coders Interactive"),
-    homeCover("Website", "Website", "Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets", "website"),
-    homeCover("IA", "Information Architecture", "Information architecture", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections", "information-architecture"),
-    // Graphics and Logos have no case study yet, so they open the Work page. TODO: link them when they do.
+    homeCover("Mobile", "Mobile applications", "UX/UI Design", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports", "mobile-apps"),
+    homeCover("Scanner", "Scanner applications", "UX/UI Design", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass", "identity-verification"),
+    homeCover("Web-based Systems", "Web applications", "UX/UI Design", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list", "web-based-systems"),
+    homeCover("Website", "Public website", "UX/UI Design", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets", "website"),
+    homeCover("Design System", "Design systems", "UX/UI Design", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography", "design-system"),
+    homeCover("Web development", "Web development", "Front-end Development", "The RN Creative website: the home page hero, and the About page in a browser window below it", "web-development", "Work/Project cover"),
   ],
 };
 
@@ -166,11 +174,14 @@ export const process = {
 export const caseStudy = {
   eyebrow: "Featured case study",
   intro: "A closer look at the problem, my design process and the decisions behind the final experience.",
-  title: "Digital Identity Verification App",
+  title: "Scanner applications",
   category: "Product Design · UX/UI Design",
   // TODO (copy guide): confirm this is the SQR project and use its actual imagery.
   body: "A digital identity verification experience designed to help users verify their identity and access regulated services.",
-  cta: { label: "Read case study", href: "/work/identity-verification" },
+  // While the detail pages are hidden (content/projects.ts), the button opens the Work page.
+  cta: showWorkDetails
+    ? { label: "Read case study", href: projectHref("identity-verification") }
+    : { label: "View all projects", href: "/work" },
   // The project's home cover until the phone mockup is supplied (TODO: 544 x 429 in Home.jpg, 2026-12-28 03:14).
   image: {
     src: "/images/Home/Cover/Scanner.jpg",
@@ -187,8 +198,8 @@ export const contactCta = {
   // Two lines from lg up, as in the design.
   title: { lead: "Let's work", rest: "together." },
   body: "Whether you need design support for a project or are looking for a designer to join your team, I'd love to hear from you.",
-  // TODO: point to the résumé PDF (e.g. /resume.pdf) or an email link.
-  resume: { label: "Request my résumé", href: "/contact" },
+  // TODO: point to the resume PDF (e.g. /resume.pdf) or an email link.
+  resume: { label: "Request my resume", href: "/contact" },
   primary: { label: siteConfig.cta.label, href: siteConfig.cta.href },
   // Cut-out portrait (transparent PNG), used by the About hero. Decorative.
   portrait: { src: "/images/randy-portrait.png", width: 1319, height: 1193 } as {

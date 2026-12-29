@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
  */
 export function CaseStudy() {
   return (
-    <section id="case-study" aria-labelledby="case-study-title" className="mt-39 scroll-mt-28">
+    <section id="case-study" aria-labelledby="case-study-title" className="mt-section scroll-mt-28">
       <SectionHeading id="case-study-title" title={caseStudy.eyebrow} intro={caseStudy.intro} align="center" outline />
       <CaseStudyScene className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content items-center gap-8 md:grid-cols-[544fr_523fr] md:gap-13">
         {/* Cursor drift (subtle): the media drifts with the mouse. */}

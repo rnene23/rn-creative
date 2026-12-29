@@ -1,5 +1,5 @@
-/** The services the work page filters by (copy guide v2.0, section 4). A filter with no entries is hidden. */
-export const projectServices = ["Product & UX/UI Design", "Graphic Design", "Front-end Development"] as const;
+/** The services the work page filters by (copy guide v2.0, section 4). Each is a filter on the work page, even with no entries yet. */
+export const projectServices = ["UX/UI Design", "Graphic Design", "Front-End Development"] as const;
 export type ProjectService = (typeof projectServices)[number];
 
 /**
@@ -19,11 +19,11 @@ export type Project = {
   category: string;
   /** What was done on it, for the work page filter. Only work actually performed. */
   services: ProjectService[];
-  /** Cover picture (1074 x 801), cropped to each card. */
-  image: { src: string; alt: string };
+  /** Cover picture (1074 x 801), cropped to each card. null: not supplied yet, shown as "Image needed". */
+  image: { src: string; alt: string } | null;
   /** One line, on the work card and as the detail page intro. */
   summary: string;
-  /** Label on the work card's button. */
+  /** Label on the work card's button: "View projects" on every card (2026-12-29). */
   cta: string;
   /** Search and sharing copy (copy guide v2.0, section 8). The title gets " · RN Creative" from the layout. */
   meta: { title: string; description: string };
@@ -46,11 +46,25 @@ export type GallerySlide =
   | ({ caption: string; crop: [number, number, number] } & GalleryLink)
   | ({ caption: string; image: { src: string; alt: string; width: number; height: number }; fit?: "cover" | "contain" } & GalleryLink);
 
+/**
+ * Whether the project detail pages (/work/<slug>) are published. Off for now (2026-12-29): the pages return 404,
+ * the work cards are not links and the home page links open the Work page. Turn on to bring them all back.
+ */
+export const showWorkDetails = false;
+
+/** The page a project opens: its detail page, or the Work page while details are hidden. */
+export function projectHref(slug: string) {
+  return showWorkDetails ? `/work/${slug}` : "/work";
+}
+
 /** The cover's size in pixels, for the gallery close-ups. */
 export const coverSize = { width: 1074, height: 801 } as const;
 
 /** A cover from public/images/Work/Project cover (1074 x 801, supplied 2026-12-28), kept under the file names given. */
 const cover = (file: string, alt: string) => ({ src: `/images/Work/Project cover/${file}.jpg`, alt });
+
+/** A home page cover (public/images/Home/Cover, also 1074 x 801), for work with no project cover of its own yet. */
+const homeCover = (file: string, alt: string) => ({ src: `/images/Home/Cover/${file}.jpg`, alt });
 
 /*
  * Private to-do (copy guide v2.0): nothing below is published until Randy confirms it.
@@ -63,19 +77,56 @@ const cover = (file: string, alt: string) => ({ src: `/images/Work/Project cover
  */
 export const projects: Project[] = [
   {
+    slug: "mobile-apps",
+    kind: "collection",
+    title: "Mobile applications",
+    eyebrow: "Portfolio collection · Mobile app design",
+    category: "Collection",
+    services: ["UX/UI Design"],
+    image: cover("Mobile", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"),
+    summary: "Mobile interfaces for account management, verification, events and everyday tasks.",
+    cta: "View projects",
+    meta: { title: "Mobile applications", description: "A collection of mobile app interface designs by Randy Nene." },
+    facts: [],
+    sections: [
+      {
+        title: "Overview",
+        body: "A selection of mobile interfaces covering identity verification, user profiles, progress tracking, events and reporting.",
+      },
+      {
+        title: "What you'll see",
+        body: "Screen designs for everyday tasks, such as viewing a profile, submitting a photo, checking progress and exploring events.",
+      },
+    ],
+    gallery: [
+      {
+        // The collection overview names identity verification, so the case study is listed here too.
+        caption: "Scanner applications",
+        tag: "Case study",
+        href: "/work/identity-verification",
+        image: { ...cover("Scanner", "Identity verification screens on handheld scanners"), width: 1074, height: 801 },
+        fit: "cover",
+      },
+      { caption: "Profile and account screens", crop: [10, 100, 400] },
+      { caption: "Photo capture and upload", crop: [240, 20, 400] },
+      { caption: "Progress and activity", crop: [230, 500, 400] },
+      { caption: "Event and reporting screens", crop: [560, 300, 480] },
+    ],
+  },
+  {
     slug: "identity-verification",
     kind: "case-study",
-    title: "Digital Identity Verification App",
+    title: "Scanner applications",
     eyebrow: "Case study · Handheld app",
     category: "Handheld app",
-    services: ["Product & UX/UI Design"],
+    services: ["UX/UI Design"],
     image: cover("Scanner", "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"),
     summary:
       "A handheld app for scanning digital passes, capturing a face photo and guiding users through identity verification.",
     // "Read case study" once the case study is complete (copy guide v2.0).
-    cta: "View project",
+    cta: "View projects",
     meta: {
-      title: "Digital Identity Verification App",
+      title: "Scanner applications",
       description: "A handheld interface design for digital pass scanning, photo capture and identity verification.",
     },
     facts: [{ label: "Platform", value: "Handheld scanners" }],
@@ -102,53 +153,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "mobile-apps",
-    kind: "collection",
-    title: "Mobile app designs",
-    eyebrow: "Portfolio collection · Mobile app design",
-    category: "Collection",
-    services: ["Product & UX/UI Design"],
-    image: cover("Mobile", "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"),
-    summary: "Mobile interfaces for account management, verification, events and everyday tasks.",
-    cta: "Explore collection",
-    meta: { title: "Mobile app designs", description: "A collection of mobile app interface designs by Randy Nene." },
-    facts: [],
-    sections: [
-      {
-        title: "Overview",
-        body: "A selection of mobile interfaces covering identity verification, user profiles, progress tracking, events and reporting.",
-      },
-      {
-        title: "What you'll see",
-        body: "Screen designs for everyday tasks, such as viewing a profile, submitting a photo, checking progress and exploring events.",
-      },
-    ],
-    gallery: [
-      {
-        // The collection overview names identity verification, so the case study is listed here too.
-        caption: "Digital Identity Verification App",
-        tag: "Case study",
-        href: "/work/identity-verification",
-        image: { ...cover("Scanner", "Identity verification screens on handheld scanners"), width: 1074, height: 801 },
-        fit: "cover",
-      },
-      { caption: "Profile and account screens", crop: [10, 100, 400] },
-      { caption: "Photo capture and upload", crop: [240, 20, 400] },
-      { caption: "Progress and activity", crop: [230, 500, 400] },
-      { caption: "Event and reporting screens", crop: [560, 300, 480] },
-    ],
-  },
-  {
     slug: "web-based-systems",
     kind: "collection",
-    title: "Web application designs",
+    title: "Web applications",
     eyebrow: "Portfolio collection · Web app design",
     category: "Collection",
-    services: ["Product & UX/UI Design"],
+    services: ["UX/UI Design"],
     image: cover("Web-based Systems", "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"),
     summary: "Dashboards and web interfaces for managing users, bookings, visitor activity and daily operations.",
-    cta: "Explore collection",
-    meta: { title: "Web application designs", description: "A collection of dashboard, booking and management interface designs." },
+    cta: "View projects",
+    meta: { title: "Web applications", description: "A collection of dashboard, booking and management interface designs." },
     facts: [],
     sections: [
       {
@@ -177,15 +191,15 @@ export const projects: Project[] = [
   {
     slug: "website",
     kind: "collection",
-    title: "Website designs",
+    title: "Public website",
     eyebrow: "Portfolio collection · Web design",
     category: "Collection",
-    // Not "Front-end Development": the build work is not verified (copy guide v2.0).
-    services: ["Product & UX/UI Design"],
+    // Not "Front-End Development": the build work is not verified (copy guide v2.0).
+    services: ["UX/UI Design"],
     image: cover("Website", "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"),
     summary: "Website interfaces for businesses and services, from information pages to ticketing experiences.",
-    cta: "Explore collection",
-    meta: { title: "Website designs", description: "Selected website interfaces for businesses and services." },
+    cta: "View projects",
+    meta: { title: "Public website", description: "Selected website interfaces for businesses and services." },
     facts: [],
     sections: [
       {
@@ -210,11 +224,11 @@ export const projects: Project[] = [
     title: "Design systems",
     eyebrow: "Portfolio work · Design systems",
     category: "Design systems",
-    // Design systems belong under Product & UX/UI Design, not graphics (copy guide v2.0).
-    services: ["Product & UX/UI Design"],
+    // Design systems belong under UX/UI Design, not graphics (copy guide v2.0).
+    services: ["UX/UI Design"],
     image: cover("Design System", "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"),
     summary: "Design foundations and reusable UI components for consistent digital products.",
-    cta: "View work",
+    cta: "View projects",
     meta: { title: "Design systems", description: "Examples of design foundations and reusable interface components." },
     facts: [],
     sections: [
@@ -241,10 +255,10 @@ export const projects: Project[] = [
     title: "Information architecture",
     eyebrow: "Portfolio work · UX design",
     category: "Design artefact",
-    services: ["Product & UX/UI Design"],
+    services: ["UX/UI Design"],
     image: cover("IA", "Information architecture flow chart, from the start screen through login to the employee, booking and food ordering sections"),
     summary: "User flows and product structures that map how people navigate between key tasks and features.",
-    cta: "View work",
+    cta: "View projects",
     meta: { title: "Information architecture", description: "A product structure and user-flow design example." },
     facts: [],
     sections: [
@@ -256,6 +270,64 @@ export const projects: Project[] = [
       {
         title: "Design approach",
         body: "Information architecture helps make the relationship between features visible before detailed interface design begins.",
+      },
+    ],
+  },
+  // Added 2026-12-29. TODO (Randy): confirm the copy, and supply a project cover for Graphic designs.
+  {
+    slug: "graphic-designs",
+    kind: "collection",
+    title: "Graphic designs",
+    eyebrow: "Portfolio collection · Graphic design",
+    category: "Collection",
+    services: ["Graphic Design"],
+    image: homeCover("Graphics", "Marketing graphics: a recipe poster, an ID verification flyer, an app user guide and an entry kiosk"),
+    summary: "Marketing and print graphics, from posters and flyers to user guides and on-site signage.",
+    cta: "View projects",
+    meta: { title: "Graphic designs", description: "A collection of marketing and print graphic design by Randy Nene." },
+    facts: [],
+    sections: [
+      {
+        title: "Overview",
+        body: "A selection of graphic design work, including a recipe poster, an identity verification flyer, an app user guide and an entry kiosk.",
+      },
+    ],
+  },
+  {
+    slug: "brand-logo",
+    kind: "collection",
+    title: "Brand logo",
+    eyebrow: "Portfolio collection · Brand identity",
+    category: "Collection",
+    services: ["Graphic Design"],
+    image: cover("Logo", "Logo designs on coloured panels: RR Designs, the RN Creative mark with its construction grid and wordmark, Verified Technologies and Coders Interactive"),
+    summary: "Logo designs for studios and technology companies.",
+    cta: "View projects",
+    meta: { title: "Brand logo", description: "A collection of logo and brand identity designs by Randy Nene." },
+    facts: [],
+    sections: [
+      {
+        title: "Overview",
+        body: "Logo designs for RR Designs, RN Creative, Verified Technologies and Coders Interactive.",
+      },
+    ],
+  },
+  {
+    slug: "web-development",
+    kind: "work",
+    title: "Web development",
+    eyebrow: "Portfolio work · Web development",
+    category: "Web development",
+    services: ["Front-End Development"],
+    image: cover("Web development", "The RN Creative website: the home page hero, and the About page in a browser window below it"),
+    summary: "Websites built with modern front-end tools, from layout to responsive, accessible pages.",
+    cta: "View projects",
+    meta: { title: "Web development", description: "Front-end web development work by Randy Nene." },
+    facts: [],
+    sections: [
+      {
+        title: "Overview",
+        body: "Front-end web development work, turning designs into responsive, accessible websites.",
       },
     ],
   },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComingSoonButton } from "@/components/ui/coming-soon";
 import {
   IconBrandBehance,
   IconBrandDribbble,
@@ -42,7 +43,7 @@ function ColumnLabel({ id, children }: { id: string; children: React.ReactNode }
  */
 export function SiteFooter() {
   return (
-    <footer data-header-ink className="mt-25 w-full bg-ink-band text-white">
+    <footer data-header-ink className="mt-section w-full bg-ink-band text-white">
       <Reveal className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
           <div>
@@ -99,15 +100,15 @@ export function SiteFooter() {
                           {icon}
                         </a>
                       ) : (
-                        // No profile URL yet (src/config/site.ts): the icon shows, but it is not a link.
-                        <span
-                          role="img"
+                        // No profile URL yet (src/config/site.ts): a click shows the "In build" pop-up.
+                        <ComingSoonButton
+                          message={`My ${link.label} profile is coming soon.`}
                           aria-label={`${link.label}, coming soon`}
                           title={`${link.label}, coming soon`}
-                          className="block cursor-default rounded-full text-white"
+                          className={`${linkStyles} smooth-chip block rounded-full text-white`}
                         >
                           {icon}
-                        </span>
+                        </ComingSoonButton>
                       )}
                     </li>
                   );

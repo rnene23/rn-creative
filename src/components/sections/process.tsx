@@ -18,7 +18,7 @@ const titleParts = [
 
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="mt-39 scroll-mt-28">
+    <section id="process" aria-labelledby="process-title" className="mt-section scroll-mt-28">
       {/* One line from lg up, as in the design: about 1,100px at 96px in the 1120px column. */}
       <SectionHeading id="process-title" title={titleParts} intro={process.intro} className="lg:whitespace-nowrap" />
       <StaggerList as="ol" className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content gap-6 sm:grid-cols-2 lg:grid-cols-3">

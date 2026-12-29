@@ -5,7 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Compass, Eye, Monitor, PackageCheck, Target, type LucideIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { coverSize, getNextProject, getProject, nextLabel, projects, type Project } from "@/content/projects";
+import { coverSize, getNextProject, getProject, nextLabel, projects, showWorkDetails, type Project } from "@/content/projects";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { PageIntro } from "@/components/motion/page-intro";
 import { HoverCard, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
@@ -21,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
-  if (!project) return {};
+  if (!project || !showWorkDetails) return {};
   return { title: project.meta.title, description: project.meta.description };
 }
 
@@ -36,12 +36,14 @@ const cardIcons: Record<string, LucideIcon> = {
 
 /** The gallery items: close-ups of the cover, or pictures of their own (a related case study links to its page). */
 function itemsFor(project: Project): GalleryItem[] {
-  const cover = { src: project.image.src, width: coverSize.width, height: coverSize.height };
-  return (project.gallery ?? []).map((slide): GalleryItem => {
+  const image = project.image;
+  // Close-ups need the cover, so without one only the items with pictures of their own are listed.
+  return (project.gallery ?? []).flatMap((slide): GalleryItem[] => {
     const link = { href: slide.href, tag: slide.tag };
-    return "image" in slide
-      ? { ...slide.image, ...link, title: slide.caption, fit: slide.fit ?? "contain" }
-      : { ...cover, ...link, title: slide.caption, alt: `${project.title}: ${slide.caption.toLowerCase()}`, crop: slide.crop, fit: "cover" };
+    if ("image" in slide) return [{ ...slide.image, ...link, title: slide.caption, fit: slide.fit ?? "contain" }];
+    if (!image) return [];
+    const cover = { src: image.src, width: coverSize.width, height: coverSize.height };
+    return [{ ...cover, ...link, title: slide.caption, alt: `${project.title}: ${slide.caption.toLowerCase()}`, crop: slide.crop, fit: "cover" }];
   });
 }
 
@@ -96,7 +98,8 @@ function CaseStudySkeleton() {
 async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  // Hidden for now (showWorkDetails in content/projects.ts).
+  if (!project || !showWorkDetails) notFound();
   const next = getNextProject(slug);
   const items = itemsFor(project);
 
@@ -147,7 +150,9 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
       {/* The cover rises out of the band. */}
       <Reveal className="mx-auto -mt-36 w-[calc(100%-2rem)] max-w-[52rem] md:-mt-64">
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-          <Image src={project.image.src} alt={project.image.alt} fill priority sizes="(min-width: 864px) 832px, 100vw" className="object-cover" />
+          {project.image ? (
+            <Image src={project.image.src} alt={project.image.alt} fill priority sizes="(min-width: 864px) 832px, 100vw" className="object-cover" />
+          ) : null}
         </div>
       </Reveal>
 
@@ -209,13 +214,15 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
               className="group grid items-center gap-6 rounded-lg p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring md:grid-cols-[2fr_3fr] md:gap-10"
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
-                <Image
-                  src={next.image.src}
-                  alt={next.image.alt}
-                  fill
-                  sizes="(min-width: 1152px) 430px, (min-width: 768px) 38vw, 100vw"
-                  className="object-cover transition-transform duration-1600 ease-smooth group-hover:scale-105 motion-reduce:transition-none"
-                />
+                {next.image ? (
+                  <Image
+                    src={next.image.src}
+                    alt={next.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 430px, (min-width: 768px) 38vw, 100vw"
+                    className="object-cover transition-transform duration-1600 ease-smooth group-hover:scale-105 motion-reduce:transition-none"
+                  />
+                ) : null}
               </div>
               <div className="flex items-start justify-between gap-6 md:pr-5">
                 <div>

@@ -12,7 +12,7 @@ import { ProjectBrief } from "@/components/sections/project-brief";
  */
 export function ContactCta() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mt-16 scroll-mt-28 lg:mt-27">
+    <section id="contact" aria-labelledby="contact-title" className="mt-section scroll-mt-28">
       <ContactScene className="mx-auto w-[calc(100%-2rem)] max-w-content">
         <div className="grid gap-8 rounded-2xl bg-card p-4.5 lg:grid-cols-[1fr_25rem] lg:gap-6">
           <div className="px-2 pt-6 pb-2 sm:px-4.5 lg:pt-12">

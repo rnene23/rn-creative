@@ -18,14 +18,14 @@ export const contact = {
       { label: "Location", value: "Metro Manila, Philippines" },
       { label: "Local time", value: null },
       { label: "Time zone", value: "Philippine Time (UTC+8)" },
-      { label: "Work setup", value: "Remote" },
+      { label: "Work setup", value: "Remote, Hybrid, On-site" },
     ],
     fly: "Zoom to Metro Manila",
   },
   employers: {
     title: "For employers",
-    body: "I'm open to full-time Product Design and UX/UI Design roles. Get in touch to discuss an opportunity or request my latest résumé.",
-    cta: { label: "Request my résumé", href: mailto("Résumé request") },
+    body: "I'm open to full-time Product Design and UX/UI Design roles. Get in touch to discuss an opportunity or request my latest resume.",
+    cta: { label: "Request my resume", href: mailto("Resume request") },
   },
   clients: {
     title: "For clients",

@@ -12,7 +12,7 @@ import { StaggerItem, StaggerList } from "@/components/motion/reveal";
 export function Services() {
   const last = services.items.length - 1;
   return (
-    <section id="services" aria-labelledby="services-title" className="mt-21 scroll-mt-28">
+    <section id="services" aria-labelledby="services-title" className="mt-section scroll-mt-28">
       <SectionHeading id="services-title" title={services.homeTitle} intro={services.intro} align="center" />
       <StaggerList className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {services.items.map((item, index) => (

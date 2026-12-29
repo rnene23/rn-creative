@@ -15,6 +15,7 @@
     /* Layout */
     --container-content: 70rem; /* 1120px content width: max-w-content */
     --spacing-header: 4rem; /* 64px header height: h-header (full-width header, home redesign 2026-12-28 03:14) */
+    --spacing-section: clamp(4.5rem, 3.4rem + 4.7vw, 7rem); /* 72px to 112px between page sections and before the footer: mt-section (2026-12-29) */
 
     /*
      * Smooth interaction (approved 2026-12-26, after tritally.com.au): one
@@ -131,6 +132,7 @@
     /* Radii measured from the redesign (2026-12-27 23:36); md and lg raised 2px at the user's request (2026-12-28). */
     --radius-sm: 6px;
     --radius-md: 10px; /* buttons, nav highlight, the theme toggle */
+    --radius-tab: 8px; /* the work filter tabs: rounded-tab (2026-12-29) */
     --radius-tile: 12px; /* icon tiles: rounded-tile (2026-12-28) */
     --radius-lg: var(--radius); /* 14px: cards, the header */
     --radius-xl: 16px; /* panels */

@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { InspectOverlay } from "@/components/motion/inspect-overlay";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { ComingSoonProvider } from "@/components/ui/coming-soon";
 import "./globals.css";
 
 // Headings and display text. Next has no fallback metrics for Google Sans,
@@ -80,12 +81,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <InspectOverlay />
+          <ComingSoonProvider>
+            <SiteHeader />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+            <InspectOverlay />
+          </ComingSoonProvider>
         </MotionProvider>
       </body>
     </html>

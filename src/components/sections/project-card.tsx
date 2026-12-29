@@ -10,18 +10,18 @@ import { cn } from "@/lib/utils";
 /**
  * Project thumbnail card, 552 x 437 at 1920px wide (Home.jpg, 2026-12-28 03:14; 349 x 276 before). On hover the picture
  * zooms in slightly inside the card and a soft shadow blooms; the card itself
- * stays put, because the works ticker clips anything that moves outside it.
+ * stays put.
  * With caption, a white label with the title, category and an arrow rises on
  * hover or when the link around the card (group/link) has keyboard focus; on
  * touch screens, which cannot hover, it always shows.
  */
-/** What a card needs: the home works ticker has its own covers (content/home.ts), so this is narrower than Project. */
+/** What a card needs: the home works mosaic has its own covers (content/home.ts), so this is narrower than Project. */
 export type ProjectCardItem = Pick<Project, "slug" | "title" | "category" | "image">;
 
 type ProjectCardProps = {
   project: ProjectCardItem;
   className?: string;
-  /** The image sizes hint, to match a width set with className (the works ticker uses 420px cards). */
+  /** The image sizes hint, to match a width set with className (the home works mosaic). */
   sizes?: string;
   /** Show the hover label (title, category, arrow): for cards that are links. */
   caption?: boolean;
