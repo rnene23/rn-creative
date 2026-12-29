@@ -10,6 +10,9 @@ import { motionOk, motionTokens } from "@/components/motion/tokens";
  * - data-hero-highlight: lime blocks that wipe in from the left
  * - data-hero-item: intro, buttons and slider, which rise in after the title
  * - data-hero-grid: the background grid, which drifts as the hero scrolls away
+ * - data-hero-lift-text, data-hero-lift-frame, data-hero-lift-shadow: the parallax lift on scroll (option D,
+ *   2026-12-30): the text drifts up slowly, fades and blurs while the demo frame rises faster over it and grows
+ *   slightly, its shadow blooming. They are wrappers, so the intro's own transforms on the parts are not touched.
  * Parts marked data-hero-reveal stay hidden in CSS until this runs (globals.css).
  */
 export function HeroMotion({ children }: { children: React.ReactNode }) {
@@ -54,6 +57,19 @@ export function HeroMotion({ children }: { children: React.ReactNode }) {
           { autoAlpha: 0, y: 40, duration: intro, stagger: 0.12 * k },
           0.7 * k,
         );
+
+        // Parallax lift, scrubbed over the first 70% of a screen of scrolling.
+        const lift = { trigger: scope.current, start: "top top", end: () => `+=${Math.round(window.innerHeight * 0.7)}`, scrub: 0.6, invalidateOnRefresh: true };
+        const liftText = q("[data-hero-lift-text]")[0];
+        const liftFrame = q("[data-hero-lift-frame]")[0];
+        if (liftText && liftFrame) {
+          const lifted = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: lift });
+          lifted
+            // The text moves at about half the scroll speed, so it seems to sink behind the frame.
+            .to(liftText, { y: () => window.innerHeight * 0.32, autoAlpha: 0.1, filter: "blur(5px)" }, 0)
+            .to(liftFrame, { y: -64, scale: 1.04, transformOrigin: "50% 0%" }, 0)
+            .to(q("[data-hero-lift-shadow]"), { opacity: 1 }, 0);
+        }
 
         const grid = q("[data-hero-grid]")[0];
         if (grid) {

@@ -52,7 +52,7 @@ function HeroText() {
   const { title } = hero;
 
   return (
-    <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-40">
+    <div data-hero-lift-text className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-40">
       <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-white">
         <span className="md:block">
           {title.lead} <Highlight>{title.highlightOne}</Highlight>
@@ -108,8 +108,10 @@ export function Hero() {
             <HeroText />
           </div>
 
-          <div className="mx-auto -mt-(--hero-overlap) w-[calc(100%-2rem)] max-w-content text-center">
-            <figure data-hero-item data-hero-reveal>
+          {/* Parallax lift (option D, 2026-12-30): on scroll this column rises faster than the text and its shadow blooms (HeroMotion). */}
+          <div data-hero-lift-frame className="relative mx-auto -mt-(--hero-overlap) w-[calc(100%-2rem)] max-w-content text-center">
+            <div aria-hidden="true" data-hero-lift-shadow className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-soft-lg" />
+            <figure data-hero-item data-hero-reveal className="relative">
               {/* Cursor drift (subtle): the frame drifts with the mouse and the screens drift less, so they seem to sit deeper. */}
               <Drift>
                 <div data-depth="1" className="rounded-xl bg-card p-2 sm:p-3">
