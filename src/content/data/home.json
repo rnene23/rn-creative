@@ -76,7 +76,7 @@
         "title": "Mobile applications",
         "category": "UX/UI Design",
         "image": {
-          "src": "/images/Home/Cover/Mobile.jpg",
+          "src": "/images/Work/Project cover/Mobile.jpg",
           "alt": "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"
         },
         "project": "mobile-apps"
@@ -85,7 +85,7 @@
         "title": "Scanner applications",
         "category": "UX/UI Design",
         "image": {
-          "src": "/images/Home/Cover/Scanner.jpg",
+          "src": "/images/Work/Project cover/Scanner.jpg",
           "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
         },
         "project": "identity-verification"
@@ -94,7 +94,7 @@
         "title": "Web applications",
         "category": "UX/UI Design",
         "image": {
-          "src": "/images/Home/Cover/Web-based Systems.jpg",
+          "src": "/images/Work/Project cover/Web-based Systems.jpg",
           "alt": "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"
         },
         "project": "web-based-systems"
@@ -103,7 +103,7 @@
         "title": "Public website",
         "category": "UX/UI Design",
         "image": {
-          "src": "/images/Home/Cover/Website.jpg",
+          "src": "/images/Work/Project cover/Website.jpg",
           "alt": "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"
         },
         "project": "website"
@@ -112,7 +112,7 @@
         "title": "Design systems",
         "category": "UX/UI Design",
         "image": {
-          "src": "/images/Home/Cover/Design System.jpg",
+          "src": "/images/Work/Project cover/Design System.jpg",
           "alt": "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"
         },
         "project": "design-system"
@@ -203,7 +203,7 @@
     "body": "A digital identity verification experience designed to help users verify their identity and access regulated services.",
     "project": "identity-verification",
     "image": {
-      "src": "/images/Home/Cover/Scanner.jpg",
+      "src": "/images/Work/Project cover/Scanner.jpg",
       "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
     }
   },
