@@ -171,11 +171,12 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
                 return (
                   <StaggerItem key={card.label}>
                     <div className="flex gap-4 rounded-card bg-white p-5 shadow-dash-card">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-brand-ink text-brand-lime" aria-hidden="true">
-                        <Icon className="size-4.5" />
+                      {/* Grey tiles, as the other Frost cards: ink is kept for the one highlighted item of an area. */}
+                      <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-dash-panel text-brand-ink" aria-hidden="true">
+                        <Icon className="size-4.5" strokeWidth={1.6} />
                       </span>
                       <div>
-                        <h3 className="text-caption text-subtle-foreground">{card.label}</h3>
+                        <h3 className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{card.label}</h3>
                         <p className="mt-1 text-small font-medium">{card.value}</p>
                       </div>
                     </div>

@@ -10,7 +10,7 @@ import { motionTokens } from "@/components/motion/tokens";
  *
  * Frost site (2027-01-02, after the dashboard): the bar itself is clear and its capsules (the nav track, the theme
  * toggle, the CTA) carry the surfaces, so they read over both the grey bands and the ink half of the About hero. Once
- * the page scrolls past 24px a soft panel wash fades in behind them (1s, smooth curve), marked data-scrolled. The dark
+ * the page scrolls past 24px the solid panel grey and a hairline fade in behind them, as the dashboard's panels are solid (1s, smooth curve), marked data-scrolled. The dark
  * tone it used to take over the ink bands (data-header-ink) is gone with the bands.
  */
 export function HeaderBar({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -25,7 +25,7 @@ export function HeaderBar({ children, className }: { children: React.ReactNode; 
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: motionTokens.duration.intro, ease: motionTokens.ease }}
       data-scrolled={scrolled || undefined}
-      className={cn("bg-transparent transition-[background-color] duration-1000 ease-smooth data-scrolled:bg-dash-panel/70", className)}
+      className={cn("border-b border-transparent bg-transparent transition-[background-color,border-color] duration-1000 ease-smooth data-scrolled:border-frost-line data-scrolled:bg-dash-panel", className)}
     >
       {children}
     </motion.div>
