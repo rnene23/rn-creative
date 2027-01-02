@@ -37,12 +37,85 @@
   },
   "clients": {
     "title": "For clients",
-    "body": "Need help with a digital product, website or visual design project? Tell me what you're working on.",
-    "subject": "New project"
+    "body": "Need help with a digital product, website or visual design project? Tell me what you're working on."
   },
   "email": {
     "title": "Email me directly",
     "body": "For general enquiries or anything else you'd like to discuss.",
     "ctaLabel": "Send an email"
+  },
+  "forms": {
+    "project": {
+      "eyebrow": "Let's work together",
+      "title": "Start a project",
+      "intro": "Have a project in mind? Share a few details and I'll get back to you as soon as possible.",
+      "modes": {
+        "quick": "Quick message",
+        "steps": "Step by step"
+      },
+      "name": {
+        "label": "Your name",
+        "placeholder": "Alex Morgan"
+      },
+      "email": {
+        "label": "Your email",
+        "placeholder": "alex@company.com"
+      },
+      "type": {
+        "label": "Project type",
+        "placeholder": "Select a project type",
+        "error": "Choose a project type.",
+        "options": [
+          "UX/UI design",
+          "Brand and graphic design",
+          "Front-end development",
+          "Design and development",
+          "Something else"
+        ]
+      },
+      "message": {
+        "label": "Tell me about your project",
+        "placeholder": "Goals, timeline, budget range..."
+      },
+      "note": "I'll reply to the email you enter above.",
+      "send": "Send message",
+      "subject": "New project",
+      "status": {
+        "sending": "Sending...",
+        "successTitle": "Thank you, your message is in.",
+        "successBody": "I will get back to you by email soon.",
+        "error": "Your message could not be sent. Please try again, or email it to me instead.",
+        "fallback": "Email me instead"
+      }
+    },
+    "resume": {
+      "eyebrow": "Interested in working together?",
+      "title": "Request my resume",
+      "intro": "I'm open to full-time roles and new opportunities. Leave your details and I'll send my latest resume.",
+      "name": {
+        "label": "Your name",
+        "placeholder": "Alex Morgan"
+      },
+      "company": {
+        "label": "Company",
+        "placeholder": "Company name"
+      },
+      "email": {
+        "label": "Work email",
+        "placeholder": "alex@company.com"
+      },
+      "send": "Send request",
+      "preferEmail": "Prefer email?",
+      "copy": "Copy email address",
+      "copied": "Copied",
+      "subjectNote": "Suggested subject",
+      "status": {
+        "sending": "Sending...",
+        "successTitle": "Thank you, your request is in.",
+        "successBody": "I will send my latest resume to your email soon.",
+        "error": "Your request could not be sent. Please try again, or email me instead.",
+        "fallback": "Email me instead"
+      }
+    }
   }
 }

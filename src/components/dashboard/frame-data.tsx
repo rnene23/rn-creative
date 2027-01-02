@@ -3,15 +3,17 @@ import { Rail } from "@/components/dashboard/rail";
 import { Sidebar, type SidebarData } from "@/components/dashboard/sidebar";
 import { documents } from "@/lib/dashboard/schema";
 import { getDashboardStats } from "@/lib/dashboard/stats";
+import { getUnreadCount } from "@/lib/inbox";
 
 const editorPath = { site: "settings", home: "home", about: "about", contact: "contact", projects: "projects" } as const;
 
 /** Once per request: the rail and the sidebar share it. */
 const loadFrame = cache(async () => {
-  const stats = await getDashboardStats();
+  const [stats, unread] = await Promise.all([getDashboardStats(), getUnreadCount()]);
   const commands: SidebarData["commands"] = [
     { id: "overview", label: "Overview", group: "Page", href: "/dashboard" },
     { id: "projects", label: "Projects", group: "Page", href: "/dashboard/projects", hint: "All work, order and publishing" },
+    { id: "inbox", label: "Inbox", group: "Page", href: "/dashboard/inbox", hint: "Messages from the site's forms" },
     ...(["home", "about", "contact", "site"] as const).flatMap((key) =>
       documents[key].sections.map((section) => ({
         id: `${key}-${section.id}`,
@@ -27,6 +29,7 @@ const loadFrame = cache(async () => {
     stats,
     sidebar: {
       projects: stats.projects.length,
+      unread,
       todos: stats.todos.length,
       notes: stats.notes.length,
       showWorkDetails: stats.showWorkDetails,

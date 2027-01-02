@@ -6,6 +6,7 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { HoverCard, HoverTile, Reveal, StaggerItem, StaggerList } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { LocationCard } from "@/components/pages/location-map";
+import { ProjectDialog, ResumeDialog } from "@/components/pages/contact-forms";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
  * centred 96px title and intro on the page colour (the band behind the header was removed, 2027-01-02, as on Work),
  * then three white cards in a row (For employers, For clients, Email); the location card
  * (details beside a zoomable map, option E of the map canvas) follows 24px below.
- * No form: sending one needs an email service, which is not approved, so
- * every action is a mailto link.
+ * The For clients and For employers buttons open the Start a project and Request my resume dialogs (2027-01-02,
+ * components/pages/contact-forms.tsx), which save to Supabase; the email card stays a mailto link.
  */
 export default function ContactPage() {
   const { location, employers, clients, email } = contact;
@@ -56,16 +57,12 @@ export default function ContactPage() {
         <StaggerList className="relative grid items-stretch gap-6 md:grid-cols-3">
           <StaggerItem>
             <ContactCard icon={Handshake} title={employers.title} body={employers.body}>
-              <ArrowLink href={employers.cta.href} tone="ink">
-                {employers.cta.label}
-              </ArrowLink>
+              <ResumeDialog label={employers.cta.label} />
             </ContactCard>
           </StaggerItem>
           <StaggerItem>
             <ContactCard icon={BriefcaseBusiness} title={clients.title} body={clients.body}>
-              <ArrowLink href={clients.cta.href} tone="ink">
-                {clients.cta.label}
-              </ArrowLink>
+              <ProjectDialog label={clients.cta.label} />
             </ContactCard>
           </StaggerItem>
           <StaggerItem>

@@ -238,23 +238,41 @@
         ]
       },
       "message": {
-        "title": "Message",
-        "hint": "Tell me a little about the project. This step is optional.",
-        "placeholder": "Enter your message..."
+        "title": "Your details",
+        "hint": "How can I reach you? The message is optional.",
+        "name": {
+          "label": "Name",
+          "placeholder": "Alex Morgan"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "alex@company.com"
+        },
+        "messageLabel": "Message",
+        "placeholder": "Tell me a little about the project..."
       },
       "review": {
         "title": "Ready to send?",
-        "hint": "Your email app opens with this brief and message, addressed to",
+        "hint": "Check your brief, then send it. I reply by email.",
         "labels": {
+          "name": "Name",
+          "email": "Email",
           "services": "Services",
           "timeline": "Timeline",
           "message": "Message"
         },
         "noMessage": "No message"
       },
-      "send": "Send an email",
+      "send": "Send",
       "next": "Continue",
-      "back": "Back"
+      "back": "Back",
+      "status": {
+        "sending": "Sending...",
+        "successTitle": "Thank you, your brief is in.",
+        "successBody": "I will get back to you by email soon.",
+        "error": "Your brief could not be sent. Please try again, or email it to me instead.",
+        "fallback": "Email me instead"
+      }
     }
   }
 }
