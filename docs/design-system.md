@@ -185,7 +185,7 @@ Rules:
 - **How it works.** `.dark` flips the two base colours rather than renaming classes. `white` (`--paper`: cards, raised buttons) becomes the charcoal card `#232428`, and `brand-ink` (text, main buttons) becomes near-white `#F2F2F3`. So an ink button turns into a light pill with dark text, as in Graphite. Lime stays lime. The panel greys and the `shadow-dash-*` shadows (through `--dash-shadow-*`) have dark values.
 - **Keeping true ink.** Anything on a lime fill (`bg-brand-lime`, `bg-primary`), and an ink tile with a lime icon (`bg-brand-ink text-brand-lime`), keep the light ink and white automatically. Mark other areas that must stay ink with the `keep-light` utility: an ink surface with lime lines or dots on it (the project brief, the compare slider, the map, the "In build" notice, the chart callout), the dashboard rail and logo tiles, and lime highlight words whose lime is a separate layer (hero, Work, Contact).
 - **Scrims.** Dialog backdrops use `bg-scrim` (`#151515` in both themes), not `brand-ink`.
-- **About hero.** Its two halves swap: the designer half is dark and the build half light, so the split keeps its contrast.
+- **About hero.** The build half stays ink (`keep-light`): its white "design." sits over the dark sweater in the photo. The design half uses `--split-design`, the Frost grey in light and `#2A2B2F` in dark, so the split still reads.
 - Contrast on the card (`#232428`): text 13.9:1, body (`--muted-foreground` `#C4C5CA`) 9.0:1, captions (`--subtle-foreground` `#9A9CA2`) 5.6:1, and 5.2:1 on the inset grey.
 
 ## Redesign (2026-12-27 23:36)

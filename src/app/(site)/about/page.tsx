@@ -106,17 +106,17 @@ export default function AboutPage() {
     <PageTransition>
       <section aria-labelledby="about-title" className="relative isolate">
         {/* The halves reach up behind the header, as the home hero does. */}
-        {/* Frost site (2027-01-02): the split sits in a rounded window, as the dashboard's frame: Frost grey for design,
-            ink for build. The window is 8 to 12px in from the page's edges, so both halves stay centred on the seam. */}
+        {/* Frost site (2027-01-02): the split sits in a rounded window, as the dashboard's frame: Frost grey for design
+            (--split-design, lifted in the dark theme), ink for build; the build half stays ink in both themes (keep-light). The window is 8 to 12px in from the page's edges, so both halves stay centred on the seam. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-3 -top-[calc(var(--spacing-header)-0.75rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-[linear-gradient(90deg,var(--color-dash-frame)_50%,var(--color-brand-ink)_50%)] shadow-dash-frame max-lg:hidden"
+          className="pointer-events-none absolute inset-x-3 -top-[calc(var(--spacing-header)-0.75rem)] bottom-0 -z-10 overflow-hidden keep-light rounded-frame bg-[linear-gradient(90deg,var(--split-design)_50%,var(--brand-ink)_50%)] shadow-dash-frame max-lg:hidden"
         >
           <HeroGrid className="absolute inset-y-0 right-0 left-1/2" />
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)] lg:hidden"
+          className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-split-design sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)] lg:hidden"
         />
 
         <PageIntro
@@ -147,7 +147,7 @@ export default function AboutPage() {
           </p>
 
           {portrait ? (
-            <div className="max-lg:-mx-4 max-lg:mt-10 sm:max-lg:-mx-5 max-lg:bg-[linear-gradient(90deg,var(--color-dash-frame)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[clamp(30rem,42.6vw,51rem)] lg:-translate-x-1/2">
+            <div className="keep-light max-lg:-mx-4 max-lg:mt-10 sm:max-lg:-mx-5 max-lg:bg-[linear-gradient(90deg,var(--split-design)_50%,var(--brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[clamp(30rem,42.6vw,51rem)] lg:-translate-x-1/2">
               <SplitPortrait className="relative mx-auto aspect-[1319/1193] w-[90%] max-w-[34rem] lg:w-full lg:max-w-none">
                 <Image
                   data-split="build"
@@ -178,7 +178,7 @@ export default function AboutPage() {
             aria-hidden="true"
             data-intro-item
             data-intro-reveal
-            className="relative z-10 pl-[0.3em] font-heading text-hero text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 sm:max-lg:-mx-5 sm:max-lg:pr-5 sm:max-lg:pl-[calc(1.25rem+0.3em)] lg:col-start-2 lg:row-start-3 lg:mb-9"
+            className="keep-light relative z-10 pl-[0.3em] font-heading text-hero text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 sm:max-lg:-mx-5 sm:max-lg:pr-5 sm:max-lg:pl-[calc(1.25rem+0.3em)] lg:col-start-2 lg:row-start-3 lg:mb-9"
           >
             <em className="-ml-[0.3em] inline-block bg-brand-lime px-[0.3em] text-brand-ink">
               {title.highlight}
@@ -188,7 +188,7 @@ export default function AboutPage() {
           <p
             data-intro-item
             data-intro-reveal
-            className="relative z-10 text-body leading-normal text-white/80 italic max-lg:-mx-4 max-lg:rounded-b-frame max-lg:bg-brand-ink max-lg:px-4 max-lg:pt-6 max-lg:pb-14 sm:max-lg:-mx-5 sm:max-lg:px-5 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
+            className="keep-light relative z-10 text-body leading-normal text-white/80 italic max-lg:-mx-4 max-lg:rounded-b-frame max-lg:bg-brand-ink max-lg:px-4 max-lg:pt-6 max-lg:pb-14 sm:max-lg:-mx-5 sm:max-lg:px-5 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
           >
             {bio.build}
           </p>

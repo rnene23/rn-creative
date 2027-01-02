@@ -126,6 +126,7 @@
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
     --color-scrim: var(--scrim);
+    --color-split-design: var(--split-design);
     --color-white: var(--paper); /* bg-white, text-white and ring-white follow the theme (Graphite, 2027-01-02) */
     --color-subtle-foreground: var(--subtle-foreground);
     --color-grid-line: var(--grid-line);
@@ -218,6 +219,7 @@
     --dash-shadow-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
     --dash-shadow-track: inset 0 1px 2px rgb(21 21 21 / 0.06);
     --scrim: #151515; /* behind open dialogs: ink in both themes */
+    --split-design: #dcdce1; /* About hero: the design half (dash-frame in light; Graphite lifts it) */
     --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
@@ -268,6 +270,7 @@
     --subtle-foreground: #9a9ca2;
     --grid-line: #1d1e21;
     --ink-raised: #d9dadd; /* the hover of a main button, which is now light */
+    --split-design: #2a2b2f; /* About hero: the design half, a step lighter than the ink build half */
     --dash-frame: #17181b;
     --dash-panel: #1c1d20;
     --dash-inset: #2a2b2f;

@@ -223,7 +223,7 @@ function Viewer({ items, index, onIndex, onClose }: { items: GalleryItem[]; inde
         if (event.key === "ArrowLeft") step(-1);
         if (event.key === "ArrowRight") step(1);
       }}
-      className="m-auto max-h-none w-[calc(100%-2rem)] max-w-[72rem] overflow-visible bg-transparent p-0 backdrop:bg-scrim/85 backdrop:backdrop-blur-sm"
+      className="keep-light m-auto max-h-none w-[calc(100%-2rem)] max-w-[72rem] overflow-visible bg-transparent p-0 backdrop:bg-scrim/85 backdrop:backdrop-blur-sm"
     >
       {item ? (
         <div>
