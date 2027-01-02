@@ -5,7 +5,7 @@ import { THEME_KEY as KEY } from "@/lib/theme-script";
 
 /**
  * Light (Frost) or dark (Graphite) theme (2027-01-02). The choice is kept in localStorage under "theme"; with no
- * choice the page follows the system setting. themeScript (lib/theme-script.ts, run by app/layout.tsx) applies it before the first paint, so
+ * choice the page is light (the default, whatever the system setting). themeScript (lib/theme-script.ts, run by app/layout.tsx) applies it before the first paint, so
  * a reload never flashes the wrong theme. The .dark class on <html> is the only switch the CSS reads.
  */
 export type Theme = "light" | "dark";

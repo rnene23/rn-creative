@@ -181,7 +181,7 @@ Rules:
 ## Dark mode
 
 "Graphite" (2027-01-02, after the Graphite screenshots in `public/images/Dashboard`). The `.dark` class on `<html>` switches it.
-- **Switching.** `lib/theme-script.ts` runs inline in the head before the first paint: a saved choice (`localStorage.theme`), or else the system setting. `lib/theme.ts` has `useTheme()` and `setTheme()`; other open tabs follow.
+- **Switching.** `lib/theme-script.ts` runs inline in the head before the first paint: a saved choice (`localStorage.theme`). Light is the default: with no saved choice the page is light, whatever the system setting. `lib/theme.ts` has `useTheme()` and `setTheme()`; other open tabs follow.
 - **How it works.** `.dark` flips the two base colours rather than renaming classes. `white` (`--paper`: cards, raised buttons) becomes the charcoal card `#232428`, and `brand-ink` (text, main buttons) becomes near-white `#F2F2F3`. So an ink button turns into a light pill with dark text, as in Graphite. Lime stays lime. The panel greys and the `shadow-dash-*` shadows (through `--dash-shadow-*`) have dark values.
 - **Keeping true ink.** Anything on a lime fill (`bg-brand-lime`, `bg-primary`), and an ink tile with a lime icon (`bg-brand-ink text-brand-lime`), keep the light ink and white automatically. Mark other areas that must stay ink with the `keep-light` utility: an ink surface with lime lines or dots on it (the project brief, the compare slider, the map, the "In build" notice, the chart callout), the dashboard rail and logo tiles, and lime highlight words whose lime is a separate layer (hero, Work, Contact).
 - **Scrims.** Dialog backdrops use `bg-scrim` (`#151515` in both themes), not `brand-ink`.
