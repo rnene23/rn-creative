@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import data from "@/content/data/home.json";
 import { contentIcon } from "@/content/icons";
-import { projectHref, showWorkDetails } from "@/content/projects";
+import { getProject, projectHref, projects, showWorkDetails } from "@/content/projects";
 import type { ProjectCardItem } from "@/components/sections/project-card";
 
 /*
@@ -28,6 +28,12 @@ export const hero = {
 /** A home works cover, with the page it opens (2026-12-28: the cards are links). */
 export type HomeCover = ProjectCardItem & { href: string };
 
+/** A project's place on the Work page, for sorting the home covers; a cover with no project sorts last. */
+const workOrder = (slug: string | null) => {
+  const index = slug ? projects.findIndex((project) => project.slug === slug) : -1;
+  return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+};
+
 /** The slug of a cover, from its file name ("Web-based Systems.jpg" is web-based-systems). */
 const coverSlug = (src: string) =>
   (src.split("/").pop() ?? src)
@@ -40,15 +46,17 @@ export const works = {
   title: data.works.title,
   intro: data.works.intro,
   cta: data.works.cta,
-  // The home covers (public/images/Home/Cover, 1074 x 801), kept apart from the work page's project covers. Six, for
-  // the 3 x 2 grid (Selected work.png, 2026-12-29). category: the project's service. project: the case study it opens
-  // (content/projects.ts); a cover with none opens the Work page.
-  covers: data.works.covers.map(
+  // Six covers, for the 3 x 2 grid (Selected work.png, 2026-12-29). category: the project's service. project: the case
+  // study it opens (content/projects.ts); a cover with none opens the Work page. The picture is the project's Work
+  // card image (2027-01-02), so the two pages always match; the cover's own image is used only when the project has
+  // none or the cover names no project. The covers follow the Work page's order (2027-01-02); one with no project
+  // goes last.
+  covers: [...data.works.covers].sort((a, b) => workOrder(a.project) - workOrder(b.project)).map(
     (cover): HomeCover => ({
       slug: coverSlug(cover.image.src),
       title: cover.title,
       category: cover.category,
-      image: cover.image,
+      image: (cover.project ? getProject(cover.project)?.image : null) ?? cover.image,
       href: cover.project ? projectHref(cover.project) : "/work",
     }),
   ),

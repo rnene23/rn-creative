@@ -50,7 +50,7 @@ function HeroText() {
   const { title } = hero;
 
   return (
-    <div data-hero-lift-text className="band-column pt-16 pb-10 text-center md:pt-40">
+    <div data-hero-lift-text className="band-column pt-16 pb-10 text-center md:py-16">
       <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-brand-ink">
         <span className="md:block">
           {title.lead} <Highlight>{title.highlightOne}</Highlight>
@@ -80,7 +80,10 @@ function HeroText() {
  * Frost site (2027-01-02): the band is a rounded dash-frame window, 8 to 12px in from the page's edges, as the
  * dashboard's frame, with a faint frost-grid; the slider sits on a white card with the frame shadow. As in home.jpg
  * (redesign 2026-12-27 23:36), the band runs from behind the header, past the buttons and 152px into the slider frame
- * (--hero-overlap, less on small screens), and its grid has 6 rows that divide it evenly.
+ * (--hero-overlap, less on small screens), and its grid has 6 rows that divide it evenly. From md up the band fits
+ * the screen's height (2027-01-02): its bottom edge sits 12px above the window's bottom, as its sides do, so the slider
+ * peeks in by --hero-overlap, and the text is centred in the space above it. Capped at 70rem so very tall screens do
+ * not get an empty band; on short screens the content sets the height, as before.
  */
 export function Hero() {
   return (
@@ -92,7 +95,7 @@ export function Hero() {
     >
       <HeroMotion>
         <HeroParallax>
-          <div className="relative pb-[calc(2.5rem+var(--hero-overlap))] md:pb-[calc(7.75rem+var(--hero-overlap))]">
+          <div className="relative pb-[calc(2.5rem+var(--hero-overlap))] md:flex md:min-h-[min(calc(100svh-var(--spacing-header)-0.75rem),70rem)] md:flex-col md:justify-center">
             {/* The band starts at the top of the page (the header's 24 or 32px margin plus its 60px), so it also fills the space behind the header. */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
               {/* Decorative grid: 175px columns, 6 rows. The wrapper reaches 24px past the band and drifts with

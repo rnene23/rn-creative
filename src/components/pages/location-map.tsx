@@ -209,8 +209,8 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
   const rows = details.map((row) => ({ label: row.label, value: row.value ?? (time || "–") }));
 
   return (
-    <section aria-labelledby="location-title" className="grid gap-4 rounded-frame bg-white p-3 shadow-dash-card md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
-      <div className="flex flex-col items-start p-3 md:pr-6">
+    <section aria-labelledby="location-title" className="grid gap-5 rounded-frame bg-white p-5 shadow-dash-card md:grid-cols-[21rem_minmax(0,1fr)] md:gap-0">
+      <div className="flex flex-col items-start md:pr-6">
         {/* Frost site (2027-01-02): the icon on a grey 44px tile, as the other cards. */}
         <span className="grid size-11 place-items-center rounded-tile bg-dash-panel text-brand-ink">
           <MapPin className="size-5.5" strokeWidth={1.6} aria-hidden="true" />
@@ -238,7 +238,7 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
       </div>
 
       {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. From md it fills the
-          card's height, so the card's 12px padding shows the same above and below it (2027-01-02). */}
+          card's height, so the card's 20px padding shows the same above and below it (2027-01-02). */}
       <div className="keep-light relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-auto md:min-h-93.5">
         <div
           ref={panel}
