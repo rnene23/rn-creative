@@ -29,7 +29,7 @@ function CardText({ project }: { project: Project }) {
 function CardImage({ project, zoom }: { project: Project; zoom: boolean }) {
   if (!project.image) {
     return (
-      <div className="relative aspect-[318/251] overflow-hidden rounded-[0.875rem] bg-dash-panel">
+      <div className="relative aspect-[318/251] overflow-hidden rounded-lg bg-dash-panel">
         <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-caption text-subtle-foreground">
           <ImageIcon className="size-3.5" aria-hidden="true" />
           Image needed
@@ -38,7 +38,7 @@ function CardImage({ project, zoom }: { project: Project; zoom: boolean }) {
     );
   }
   return (
-    <div className="relative aspect-[318/251] overflow-hidden rounded-[0.875rem] bg-dash-panel">
+    <div className="relative aspect-[318/251] overflow-hidden rounded-lg bg-dash-panel">
       <motion.div className="absolute inset-0" variants={zoom ? { hover: { scale: 1.05 } } : undefined} transition={smooth(duration.reveal)}>
         <FadeImage
           src={project.image.src}
@@ -147,7 +147,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
       <LayoutGroup>
         {/* Scrolls sideways on narrow screens rather than wrapping out of the pill. */}
         <div className="flex justify-center">
-          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-full bg-dash-inset/85 p-1 shadow-[inset_0_1px_2px_rgb(21_21_21/0.06)] backdrop-blur-md">
+          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-full bg-dash-inset/85 p-1 shadow-dash-track backdrop-blur-md">
             {filters.map((name) => {
               const active = name === filter;
               const count = projects.filter((project) => matches(project, name)).length;

@@ -11,14 +11,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Work index, as in public/images/Work.jpg (redesign, 2026-12-27 23:36): a
- * dark band with a 175 x 160px grid (4 rows, ink-grid) runs from the top of
- * the page, behind the header, down to 640px, holding the centred 96px title
- * and intro. Below it on the page
- * colour: a three-column grid, then the footer. The filter pill sits inside the band, 34px above its bottom edge (2026-12-28 16:37), and
- * the second line ("the design.", copy guide v2.0) is in outline (page redesign, 2026-12-28 16:09).
- * The header turns dark while it is over the band (data-header-ink,
- * layout/header-bar.tsx).
+ * Work index, laid out as public/images/Work.jpg (redesign, 2026-12-27 23:36), in the Frost look (2027-01-02): a
+ * rounded dash-frame band with a faint 4-row frost-grid runs from behind the header down to about 640px, holding the
+ * centred 96px title and intro. Below it on the page colour: a three-column grid of white cards, then the footer. The
+ * filter (a segmented control) sits inside the band, 34px above its bottom edge (2026-12-28 16:37), and the second
+ * line ("the design.", copy guide v2.0) is in outline (page redesign, 2026-12-28 16:09).
  */
 export default function WorkPage() {
   return (

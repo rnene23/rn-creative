@@ -75,9 +75,10 @@ export function CodeLines({ lines, className }: { lines: CodeLine[]; className?:
 
 const wipe: Variants = {
   hidden: { clipPath: "inset(0 100% 0 0)" },
+  // order < 0: reduced motion, open at once.
   show: (order: number) => ({
     clipPath: "inset(0 0% 0 0)",
-    transition: { duration: duration.reveal, ease, delay: 0.2 * speed + order * 0.1 * speed },
+    transition: order < 0 ? { duration: 0 } : { duration: duration.reveal, ease, delay: 0.2 * speed + order * 0.1 * speed },
   }),
 };
 
@@ -98,7 +99,9 @@ export function GrowBar({
 }) {
   const reduce = useReducedMotion();
   return (
-    <motion.span className={className} style={style} variants={reduce ? undefined : wipe} custom={order}>
+    // The same variants on the server and the client (useReducedMotion is unknown on the server, so switching them off
+    // made the first render differ: hydration mismatch, fixed 2027-01-02). Reduced motion only makes the wipe instant.
+    <motion.span className={className} style={style} variants={wipe} custom={reduce ? -1 : order}>
       {children}
     </motion.span>
   );

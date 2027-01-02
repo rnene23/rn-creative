@@ -71,12 +71,12 @@ function CaseStudySkeleton() {
       <div className="mx-2 -mt-[calc(var(--spacing-header)-0.5rem)] rounded-frame bg-dash-frame pt-header pb-48 sm:mx-3">
         <div className="mx-auto flex w-[calc(100%-2rem)] max-w-content flex-col items-center pt-24">
           <div className="h-4 w-48 rounded-full bg-white/60" />
-          <div className="mt-6 h-14 w-full max-w-[36rem] rounded-md bg-white/60 md:h-20" />
+          <div className="mt-6 h-14 w-full max-w-[36rem] rounded-full bg-white/60 md:h-20" />
           <div className="mt-6 h-5 w-full max-w-[28rem] rounded-full bg-white/60" />
-          <div className="mt-8 h-12 w-44 rounded-md bg-white/60" />
+          <div className="mt-8 h-12 w-44 rounded-full bg-white/60" />
         </div>
       </div>
-      <div className="mx-auto -mt-36 aspect-[4/3] w-[calc(100%-2rem)] max-w-[52rem] rounded-lg bg-muted" />
+      <div className="mx-auto -mt-36 aspect-[4/3] w-[calc(100%-2rem)] max-w-[52rem] rounded-card bg-white shadow-dash-frame" />
     </div>
   );
 }
@@ -203,17 +203,17 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
 
       {/* Next project or collection: one card with its cover, so the reader keeps going. */}
       <section aria-labelledby="next-title" className="mx-auto mt-28 w-[calc(100%-2rem)] max-w-content">
-        <p id="next-title" className="flex items-center gap-2.5 text-eyebrow uppercase">
-          <span className="size-1.5 rounded-full bg-brand-ink" aria-hidden="true" />
+        <p id="next-title" className="flex items-center gap-2 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
+          <span className="size-2 rounded-full bg-brand-ink" aria-hidden="true" />
           {nextLabel(next)}
         </p>
         <Reveal className="mt-6">
           <HoverCard press className="rounded-card bg-white shadow-dash-card">
             <Link
               href={`/work/${next.slug}`}
-              className="group grid items-center gap-6 rounded-lg p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring md:grid-cols-[2fr_3fr] md:gap-10"
+              className="group grid items-center gap-6 rounded-card p-2 outline-none focus-visible:ring-3 focus-visible:ring-ring md:grid-cols-[2fr_3fr] md:gap-10"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-dash-panel">
                 {next.image ? (
                   <Image
                     src={next.image.src}
@@ -224,15 +224,15 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
                   />
                 ) : null}
               </div>
-              <div className="flex items-start justify-between gap-6 md:pr-5">
+              <div className="flex items-start justify-between gap-6 p-3 md:pr-5">
                 <div>
-                  <p className="text-caption tracking-wide text-subtle-foreground uppercase">{next.category}</p>
+                  <p className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{next.category}</p>
                   <p className="mt-2 font-heading text-subheading">{next.title}</p>
                   <p className="mt-3 max-w-[28rem] text-small text-muted-foreground">{next.summary}</p>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime transition-[rotate,background-color,color] duration-900 ease-smooth group-hover:rotate-45 group-hover:bg-brand-lime group-hover:text-brand-ink motion-reduce:transition-none"
+                  className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime shadow-dash-ink transition-[rotate,background-color,color] duration-900 ease-smooth group-hover:rotate-45 group-hover:bg-brand-lime group-hover:text-brand-ink motion-reduce:transition-none"
                 >
                   <ArrowUpRight className="size-6" />
                 </span>

@@ -110,6 +110,7 @@
     --shadow-dash-raised: 0 0 0 1px rgb(21 21 21 / 0.04), 0 1px 2px rgb(21 21 21 / 0.06), 0 6px 16px -8px rgb(21 21 21 / 0.2);
     --shadow-dash-ink: 0 1px 2px rgb(21 21 21 / 0.2), 0 8px 18px -8px rgb(21 21 21 / 0.6);
     --shadow-dash-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
+    --shadow-dash-track: inset 0 1px 2px rgb(21 21 21 / 0.06); /* the sunken track of a segmented control (Frost site) */
 }
 
 @theme inline {

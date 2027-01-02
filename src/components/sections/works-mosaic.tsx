@@ -22,7 +22,7 @@ export function WorksMosaic({ projects }: { projects: HomeCover[] }) {
             <ProjectCard
               project={project}
               caption
-              className="aspect-[4/3] w-full rounded-[0.875rem]"
+              className="aspect-[4/3] w-full rounded-lg"
               sizes="(min-width: 1024px) 373px, (min-width: 640px) 50vw, 100vw"
             />
           </Link>

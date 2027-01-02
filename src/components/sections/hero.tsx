@@ -78,12 +78,9 @@ function HeroText() {
 
 /**
  * Frost site (2027-01-02): the band is a rounded dash-frame window, 8 to 12px in from the page's edges, as the
- * dashboard's frame, with a faint frost-grid; the slider sits on a white card with the frame shadow. Before:
- * Dark hero (home.jpg, redesign 2026-12-27 23:36). An ink band runs from the
- * top of the page, behind the header, down past the buttons and 152px into
- * the slider frame (--hero-overlap, less on small screens). Its grid has 6
- * rows that divide the band evenly (ink-grid). The header turns dark while it is
- * over the band (data-header-ink, layout/header-bar.tsx).
+ * dashboard's frame, with a faint frost-grid; the slider sits on a white card with the frame shadow. As in home.jpg
+ * (redesign 2026-12-27 23:36), the band runs from behind the header, past the buttons and 152px into the slider frame
+ * (--hero-overlap, less on small screens), and its grid has 6 rows that divide it evenly.
  */
 export function Hero() {
   return (

@@ -13,9 +13,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Contact, as in public/images/Contact.jpg (redesign, 2026-12-27 23:36): the
- * Work page's dark band (640px, 175 x 160px grid, ink-grid) holds the centred
- * 96px title and intro. Three white cards in a row (For employers, For
+ * Contact, laid out as public/images/Contact.jpg (redesign, 2026-12-27 23:36), in the Frost look (2027-01-02): the
+ * Work page's rounded dash-frame band (frost-grid) holds the centred 96px title and intro. Three white cards in a row (For employers, For
  * clients, Email) start 67px over the band's bottom edge; the location card
  * (details beside a zoomable map, option E of the map canvas) follows 24px below.
  * No form: sending one needs an email service, which is not approved, so
@@ -83,7 +82,7 @@ export default function ContactPage() {
                   {email.body}
                   <a
                     href={email.href}
-                    className="mt-2 block w-fit font-semibold break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
+                    className="mt-2 block w-fit font-mono text-ui font-medium break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     {email.address}
                   </a>

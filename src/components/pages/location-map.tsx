@@ -257,14 +257,14 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
             <path d={path} className="fill-white/10 stroke-white/20" strokeWidth={0.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
           <span className="pointer-events-none absolute size-0" style={pin} aria-hidden="true">
-            {!reduce && (
-              <motion.span
-                className="absolute -top-5.5 -left-5.5 size-11 rounded-full border-2 border-brand-lime/60"
-                initial={{ scale: 0.4, opacity: 0.9 }}
-                animate={{ scale: 1.6, opacity: 0 }}
-                transition={{ duration: motionTokens.duration.intro, ease: motionTokens.ease, repeat: Infinity }}
-              />
-            )}
+            {/* Always rendered, hidden by CSS under reduced motion: useReducedMotion is unknown on the server, so a
+                conditional pulse made the first render differ (hydration mismatch, fixed 2027-01-02). */}
+            <motion.span
+              className="absolute -top-5.5 -left-5.5 size-11 rounded-full border-2 border-brand-lime/60 motion-reduce:hidden"
+              initial={{ scale: 0.4, opacity: 0.9 }}
+              animate={{ scale: 1.6, opacity: 0 }}
+              transition={{ duration: motionTokens.duration.intro, ease: motionTokens.ease, repeat: Infinity }}
+            />
             <span className="absolute -top-5.5 -left-5.5 size-11 rounded-full border border-white/20 bg-white/10" />
             <span className="absolute -top-2.5 -left-2.5 size-5 rounded-full border-3 border-brand-ink bg-brand-lime" />
           </span>

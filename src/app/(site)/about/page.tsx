@@ -93,11 +93,10 @@ function ToolChip({ tool, tone }: { tool: Tool; tone: (typeof layers)[number] })
 
 /**
  * About, from the wireframe public/images/About.jpg (updated 2026-12-27,
- * 19:13). The hero is split white and ink down the middle, with the portrait
- * grey on one side and in colour on the other; the header turns ink over it.
- * Then What I do (four cards, as on the home page, Front-end on ink), How I work as six cards with the icon beside
- * the text, Experience as a timeline on an ink card, and the tools
- * in three layers, 20px apart.
+ * 19:13), in the Frost look (2027-01-02). The hero is a rounded window split Frost grey and ink down the middle, with
+ * the portrait grey on one side and in colour on the other. Then What I do (four white cards, as on the home page,
+ * Front-end marked by an ink tile), How I work as six cards with the icon beside the text, Experience as a timeline on
+ * a white card, and the tools in layers of white cards, 20px apart.
  */
 export default function AboutPage() {
   const portrait = contactCta.portrait;
@@ -147,7 +146,7 @@ export default function AboutPage() {
           </p>
 
           {portrait ? (
-            <div className="max-lg:-mx-4 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-dash-frame)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[clamp(30rem,42.6vw,51rem)] lg:-translate-x-1/2">
+            <div className="max-lg:-mx-2 max-lg:mt-10 max-lg:bg-[linear-gradient(90deg,var(--color-dash-frame)_50%,var(--color-brand-ink)_50%)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[clamp(30rem,42.6vw,51rem)] lg:-translate-x-1/2">
               <SplitPortrait className="relative mx-auto aspect-[1319/1193] w-[90%] max-w-[34rem] lg:w-full lg:max-w-none">
                 <Image
                   data-split="build"
@@ -178,7 +177,7 @@ export default function AboutPage() {
             aria-hidden="true"
             data-intro-item
             data-intro-reveal
-            className="relative z-10 pl-[0.3em] font-heading text-hero text-white max-lg:-mx-4 max-lg:bg-brand-ink max-lg:pr-4 max-lg:pl-[calc(1rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-9"
+            className="relative z-10 pl-[0.3em] font-heading text-hero text-white max-lg:-mx-2 max-lg:bg-brand-ink max-lg:pr-2 max-lg:pl-[calc(0.5rem+0.3em)] max-lg:pt-10 lg:col-start-2 lg:row-start-3 lg:mb-9"
           >
             <em className="-ml-[0.3em] inline-block bg-brand-lime px-[0.3em] text-brand-ink">
               {title.highlight}
@@ -188,7 +187,7 @@ export default function AboutPage() {
           <p
             data-intro-item
             data-intro-reveal
-            className="relative z-10 text-body leading-normal text-white/80 italic max-lg:-mx-4 max-lg:bg-brand-ink max-lg:px-4 max-lg:pt-6 max-lg:pb-14 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
+            className="relative z-10 text-body leading-normal text-white/80 italic max-lg:-mx-2 max-lg:rounded-b-frame max-lg:bg-brand-ink max-lg:px-2 max-lg:pt-6 max-lg:pb-14 lg:col-start-2 lg:row-start-1 lg:max-w-64 lg:justify-self-end lg:pt-20 lg:text-right"
           >
             {bio.build}
           </p>

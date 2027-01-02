@@ -252,7 +252,8 @@ The public pages take on the dashboard's Frost look (public/images/Dashboard), f
 - **Cards.** White, `rounded-card` (20px), `shadow-dash-card`, no borders. Icons sit on a 44px `rounded-tile`: grey
   (`bg-dash-panel`) with an ink icon, or ink with a lime icon for the one highlighted card.
 - **Header.** A clear bar with floating parts: the nav is a segmented control (`bg-dash-panel/95` track, white raised
-  pill on the current page, gliding with Motion), a white round theme toggle and the ink CTA.
+  pill on the current page, gliding with Motion), a white round theme toggle and the ink CTA. It has no dark tone any
+  more. The Work filter and the gallery view switch are the same control, on a sunken track (`shadow-dash-track`).
 - **Buttons.** Full pills. Ink with `shadow-dash-ink` and a lime arrow circle is the primary; white with
   `shadow-dash-raised` is the secondary. Lime stays a fill with ink text: the title highlights and small marks.
 - **Type.** Headings are medium (500) with tighter tracking; eyebrows, categories, labels and facts use the mono

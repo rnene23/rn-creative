@@ -31,7 +31,7 @@ export function ProjectCard({ project, className, sizes = "(min-width: 690px) 55
   return (
     <motion.article
       whileHover="hover"
-      className={cn("group/card relative aspect-[349/276] w-[min(552px,80vw)] overflow-hidden rounded-lg bg-muted transition-shadow duration-800 ease-smooth hover:shadow-soft-lg", className)}
+      className={cn("group/card relative aspect-[349/276] w-[min(552px,80vw)] overflow-hidden rounded-card bg-dash-panel transition-shadow duration-800 ease-smooth hover:shadow-soft-lg", className)}
     >
       <motion.div
         className="absolute inset-0"
