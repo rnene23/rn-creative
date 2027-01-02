@@ -64,7 +64,7 @@ function StepCard({ item, label }: { item: IconItem; label: string }) {
   const Icon = item.icon;
   return (
     <StaggerItem>
-      <HoverCard className="flex h-full gap-5 rounded-card bg-white p-6 shadow-dash-card lg:min-h-41.25">
+      <HoverCard className="flex h-full gap-5 rounded-card bg-white p-5 shadow-dash-card lg:min-h-41.25">
         <HoverTile className="grid size-11 shrink-0 origin-center place-items-center rounded-tile bg-dash-panel text-brand-ink">
           <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.6} />
         </HoverTile>
@@ -237,7 +237,7 @@ export default function AboutPage() {
 
       <section
         aria-labelledby="about-experience"
-        className={cn(column, section, "rounded-card bg-white p-6 shadow-dash-card sm:p-8")}
+        className={cn(column, section, "rounded-card bg-white p-5 shadow-dash-card")}
       >
         <AboutExperience />
       </section>
@@ -265,7 +265,7 @@ export default function AboutPage() {
               <StackLayer
                 key={group.title}
                 order={index}
-                className={cn("flex gap-6 rounded-card p-6", tone.layer)}
+                className={cn("flex gap-6 rounded-card p-5", tone.layer)}
               >
                 <span aria-hidden="true" className={cn("grid size-12 shrink-0 place-items-center rounded-tile", tone.tile)}>
                   <Icon className="size-6" strokeWidth={1.75} />

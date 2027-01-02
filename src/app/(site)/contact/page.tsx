@@ -110,7 +110,7 @@ type ContactCardProps = {
 /** White card (Frost site, 2027-01-02: 20px corners, the dashboard card shadow, the icon on a grey 44px tile), title, copy and a button at the bottom; 20px padding. */
 function ContactCard({ icon: Icon, title, body, children }: ContactCardProps) {
   return (
-    <HoverCard className="flex h-full flex-col items-start rounded-card bg-white p-6 shadow-dash-card md:min-h-62">
+    <HoverCard className="flex h-full flex-col items-start rounded-card bg-white p-5 shadow-dash-card md:min-h-62">
       <HoverTile className="grid size-11 origin-center place-items-center rounded-tile bg-dash-panel text-brand-ink">
         <Icon className="size-5.5" strokeWidth={1.6} aria-hidden="true" />
       </HoverTile>

@@ -11,7 +11,7 @@ type IconCardProps = {
 
 /**
  * Frost site (2027-01-02, after the dashboard cards): a white card with 20px corners and the dashboard's soft card
- * shadow, no border. The icon sits on a 44px tile: grey with an ink icon, or, for the one highlighted card, ink with
+ * shadow, no border, 20px padding (2027-01-02). The icon sits on a 44px tile: grey with an ink icon, or, for the one highlighted card, ink with
  * a lime icon (lime as a colour on ink, as the dashboard's banner mark). A 24px medium title and 14px copy. Lifts as
  * a larger shadow blooms on hover; the tile tilts.
  */
@@ -19,7 +19,7 @@ export function IconCard({ item, tone = "white", className }: IconCardProps) {
   const Icon = item.icon;
   const ink = tone === "ink";
   return (
-    <HoverCard className={cn("h-full rounded-card bg-white p-6 shadow-dash-card", className)}>
+    <HoverCard className={cn("h-full rounded-card bg-white p-5 shadow-dash-card", className)}>
       <HoverTile
         className={cn(
           "grid size-11 origin-center place-items-center rounded-tile",
