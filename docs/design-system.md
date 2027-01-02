@@ -159,7 +159,6 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | Case study | Image frame opens from an inset wipe and settles from a zoom, tied to scroll; text rises in. The media drifts with the cursor | GSAP (ScrollTrigger), CSS (`Drift`) | `motion/scroll-scenes.tsx` |
 | Contact card and project brief | The title, copy, buttons and brief rise in (`ContactScene`). The brief's four bars fill with lime (scaleX, 1s); each step slides 24px in the direction of travel as the old one slides out (Motion, 0.4s; only a fade with reduced motion), and focus moves to the new step's title | GSAP (ScrollTrigger), Motion | `motion/scroll-scenes.tsx`, `sections/project-brief.tsx` |
 | Buttons | Lift 2px, shadow blooms, lime ones get a sheen, label rolls, arrow circle turns white; press on click | CSS | `ui/arrow-link.tsx`, `ui/pill-link.tsx`, `ui/roll-label.tsx` |
-| Section dots | Bar glides between dots (1.2s); inactive dots grow on hover | Motion, CSS | `sections/section-dots.tsx` |
 | Mobile menu | Panel glides in from the edge (1.1s, out 0.6s), backdrop fades (0.8s), links rise in one by one | tw-animate-css, Motion | `layout/mobile-nav.tsx`, `ui/sheet.tsx` |
 | Footer | Rises in; links use `smooth-underline`, social icons `smooth-chip` | Motion, CSS | `motion/reveal.tsx`, `layout/site-footer.tsx` |
 | Page changes | Old page fades and sinks, new one rises in | React `ViewTransition` | `motion/page-transition.tsx` |

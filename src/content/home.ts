@@ -96,12 +96,3 @@ export const contactCta = {
   },
 };
 
-/** Sections listed by the side dots, in page order. */
-export const homeSections = [
-  { id: "intro", label: "Intro" },
-  { id: "works", label: "Selected work" },
-  { id: "services", label: "What I do" },
-  { id: "case-study", label: "Featured case study" },
-  { id: "process", label: "Process" },
-  { id: "contact", label: "Contact" },
-];

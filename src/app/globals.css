@@ -329,7 +329,7 @@
     @apply font-heading;
     }
 }
-/* Smooth in-page scrolling (section dots), only when motion is welcome. */
+/* Smooth in-page scrolling (links to a section), only when motion is welcome. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
