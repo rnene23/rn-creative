@@ -11,6 +11,7 @@ import type { SocialLink, SocialPlatform } from "@/types/site";
 import { Logo } from "@/components/layout/logo";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { cn } from "@/lib/utils";
 
 // Tabler is used for brand logos only.
 const socialIcons: Record<SocialPlatform, typeof IconBrandDribbble> = {
@@ -45,7 +46,6 @@ function ColumnLabel({ id, children }: { id: string; children: React.ReactNode }
 export function SiteFooter() {
   return (
     <footer className="mt-section w-full px-2 pb-2 sm:px-3 sm:pb-3">
-      <div className="rounded-frame bg-dash-frame p-2 shadow-dash-frame">
       <div className="rounded-card bg-white shadow-dash-card">
       <Reveal className="mx-auto w-[calc(100%-2rem)] max-w-content pt-14 pb-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
@@ -98,7 +98,7 @@ export function SiteFooter() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${link.label} (opens in a new tab)`}
-                          className={`${linkStyles} smooth-chip grid size-9 place-items-center rounded-full bg-dash-panel text-brand-ink`}
+                          className={cn(linkStyles, "smooth-chip grid size-9 place-items-center rounded-full bg-dash-panel text-brand-ink")}
                         >
                           {icon}
                         </a>
@@ -131,7 +131,6 @@ export function SiteFooter() {
           <p>{siteConfig.location}</p>
         </div>
       </Reveal>
-      </div>
       </div>
     </footer>
   );

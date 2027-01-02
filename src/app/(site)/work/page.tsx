@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { projectServices, projects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import { PageIntro } from "@/components/motion/page-intro";
 import { WorkGrid } from "@/components/pages/work-grid";
 import { PageTransition } from "@/components/motion/page-transition";
@@ -11,22 +11,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * Work index, laid out as public/images/Work.jpg (redesign, 2026-12-27 23:36), in the Frost look (2027-01-02): a
- * rounded dash-frame band with a faint 4-row frost-grid runs from behind the header down to about 640px, holding the
- * centred 96px title and intro. Below it on the page colour: a three-column grid of white cards, then the footer. The
- * filter (a segmented control) sits inside the band, 34px above its bottom edge (2026-12-28 16:37), and the second
- * line ("the design.", copy guide v2.0) is in outline (page redesign, 2026-12-28 16:09).
+ * Work index, laid out as public/images/Work.jpg (redesign, 2026-12-27 23:36), in the Frost look (2027-01-02): the
+ * centred 96px title and intro on the page colour, then a three-column grid of white cards over the light page grid,
+ * then the footer. The second line ("the design.", copy guide v2.0) is in outline (page redesign, 2026-12-28 16:09).
+ * The band behind the header and the filter bar were removed (2027-01-02): every project shows at once.
  */
 export default function WorkPage() {
   return (
     <PageTransition>
       <div className="relative isolate">
-        {/* Frost site (2027-01-02): the band is a rounded dash-frame window, reaching up behind the clear header. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
-          <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
-        </div>
-
-        <PageIntro className="band-column pt-16 pb-30 text-center md:pt-27.75 md:pb-43">
+        <PageIntro className="band-column pt-16 pb-12 text-center md:pt-27.75 md:pb-20">
           <h1 id="work-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             {/* "The work behind the design." (copy guide v2.0) in the Work.jpg treatment: a lime block on one word, the second line in outline. */}
             <span className="md:block">
@@ -47,11 +41,10 @@ export default function WorkPage() {
         </PageIntro>
       </div>
 
-      {/* The filter bar (48px) sits inside the band, 34px above its bottom edge (Work.jpg, 2026-12-28 16:37), so the
-          section starts 82px up; the light page grid runs behind the cards from the band's edge. */}
-      <section aria-labelledby="work-title" className="relative isolate -mt-20.5">
-        <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-20.5 -bottom-25 -z-10" />
-        <WorkGrid projects={projects} services={projectServices} />
+      {/* The light page grid runs behind the cards. */}
+      <section aria-labelledby="work-title" className="relative isolate">
+        <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-0 -bottom-25 -z-10" />
+        <WorkGrid projects={projects} />
       </section>
     </PageTransition>
   );

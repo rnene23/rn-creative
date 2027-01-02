@@ -79,86 +79,6 @@
       ]
     },
     {
-      "slug": "identity-verification",
-      "kind": "case-study",
-      "title": "Scanner applications",
-      "eyebrow": "Case study · Handheld app",
-      "category": "Handheld app",
-      "services": [
-        "UX/UI Design"
-      ],
-      "image": {
-        "src": "/images/Work/Project cover/Scanner.jpg",
-        "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
-      },
-      "summary": "A handheld app for scanning digital passes, capturing a face photo and guiding users through identity verification.",
-      "cta": "View projects",
-      "meta": {
-        "title": "Scanner applications",
-        "description": "A handheld interface design for digital pass scanning, photo capture and identity verification."
-      },
-      "facts": [
-        {
-          "label": "Platform",
-          "value": "Handheld scanners"
-        }
-      ],
-      "glance": [
-        {
-          "label": "Challenge",
-          "value": "Guide users and on-site operators through identity checks with clear next steps."
-        },
-        {
-          "label": "Design approach",
-          "value": "A step-by-step flow for pass scanning, photo capture and verification status."
-        },
-        {
-          "label": "Design deliverables",
-          "value": "Handheld interface designs for key steps in the verification journey."
-        }
-      ],
-      "sections": [
-        {
-          "title": "The challenge",
-          "body": "Identity checks can involve several steps. The design aims to make the sequence easy to follow and help users understand what to do next."
-        },
-        {
-          "title": "The solution",
-          "body": "The screens organise the process into a clear sequence: scan the digital pass, capture a face photo and display verification status. Each screen focuses on the current task."
-        },
-        {
-          "title": "The outcome",
-          "body": "The design illustrates the core verification flow on a handheld device."
-        }
-      ],
-      "gallery": [
-        {
-          "caption": "Scan a digital pass",
-          "crop": [
-            220,
-            60,
-            360
-          ]
-        },
-        {
-          "caption": "Capture a face photo",
-          "crop": [
-            640,
-            180,
-            360
-          ]
-        },
-        {
-          "caption": "View verification status",
-          "crop": [
-            40,
-            280,
-            360
-          ]
-        }
-      ]
-    },
-    {
       "slug": "web-based-systems",
       "kind": "collection",
       "title": "Web applications",
@@ -294,6 +214,113 @@
             561,
             320
           ]
+        }
+      ]
+    },
+    {
+      "slug": "identity-verification",
+      "kind": "case-study",
+      "title": "Scanner applications",
+      "eyebrow": "Case study · Handheld app",
+      "category": "Handheld app",
+      "services": [
+        "UX/UI Design"
+      ],
+      "image": {
+        "src": "/images/Work/Project cover/Scanner.jpg",
+        "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
+      },
+      "summary": "A handheld app for scanning digital passes, capturing a face photo and guiding users through identity verification.",
+      "cta": "View projects",
+      "meta": {
+        "title": "Scanner applications",
+        "description": "A handheld interface design for digital pass scanning, photo capture and identity verification."
+      },
+      "facts": [
+        {
+          "label": "Platform",
+          "value": "Handheld scanners"
+        }
+      ],
+      "glance": [
+        {
+          "label": "Challenge",
+          "value": "Guide users and on-site operators through identity checks with clear next steps."
+        },
+        {
+          "label": "Design approach",
+          "value": "A step-by-step flow for pass scanning, photo capture and verification status."
+        },
+        {
+          "label": "Design deliverables",
+          "value": "Handheld interface designs for key steps in the verification journey."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The challenge",
+          "body": "Identity checks can involve several steps. The design aims to make the sequence easy to follow and help users understand what to do next."
+        },
+        {
+          "title": "The solution",
+          "body": "The screens organise the process into a clear sequence: scan the digital pass, capture a face photo and display verification status. Each screen focuses on the current task."
+        },
+        {
+          "title": "The outcome",
+          "body": "The design illustrates the core verification flow on a handheld device."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Scan a digital pass",
+          "crop": [
+            220,
+            60,
+            360
+          ]
+        },
+        {
+          "caption": "Capture a face photo",
+          "crop": [
+            640,
+            180,
+            360
+          ]
+        },
+        {
+          "caption": "View verification status",
+          "crop": [
+            40,
+            280,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "web-development",
+      "kind": "work",
+      "title": "Web development",
+      "eyebrow": "Portfolio work · Web development",
+      "category": "Web development",
+      "services": [
+        "Front-End Development"
+      ],
+      "image": {
+        "src": "/images/Work/Project cover/Web development.jpg",
+        "alt": "The RN Creative website: the home page hero, and the About page in a browser window below it"
+      },
+      "summary": "Websites built with modern front-end tools, from layout to responsive, accessible pages.",
+      "cta": "View projects",
+      "meta": {
+        "title": "Web development",
+        "description": "Front-end web development work by Randy Nene."
+      },
+      "facts": [],
+      "sections": [
+        {
+          "title": "Overview",
+          "body": "Front-end web development work, turning designs into responsive, accessible websites."
         }
       ]
     },
@@ -452,33 +479,6 @@
         {
           "title": "Overview",
           "body": "Logo designs for RR Designs, RN Creative, Verified Technologies and Coders Interactive."
-        }
-      ]
-    },
-    {
-      "slug": "web-development",
-      "kind": "work",
-      "title": "Web development",
-      "eyebrow": "Portfolio work · Web development",
-      "category": "Web development",
-      "services": [
-        "Front-End Development"
-      ],
-      "image": {
-        "src": "/images/Work/Project cover/Web development.jpg",
-        "alt": "The RN Creative website: the home page hero, and the About page in a browser window below it"
-      },
-      "summary": "Websites built with modern front-end tools, from layout to responsive, accessible pages.",
-      "cta": "View projects",
-      "meta": {
-        "title": "Web development",
-        "description": "Front-end web development work by Randy Nene."
-      },
-      "facts": [],
-      "sections": [
-        {
-          "title": "Overview",
-          "body": "Front-end web development work, turning designs into responsive, accessible websites."
         }
       ]
     }

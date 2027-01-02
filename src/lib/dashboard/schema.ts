@@ -512,7 +512,7 @@ export const projectSections: Section[] = [
       text("slug", "Slug", { mono: true, hint: "The address: /work/<slug>. Lowercase letters, numbers and dashes." }),
       { kind: "select", key: "kind", label: "Kind", options: projectKinds },
       text("category", "Type label", { hint: "On the card, e.g. Collection." }),
-      { kind: "multi", key: "services", label: "Services", options: projectServices, wide: true, hint: "Only work actually performed: the Work page filters by these." },
+      { kind: "multi", key: "services", label: "Services", options: projectServices, wide: true, hint: "Only work actually performed: shown as the tags on the Work cards." },
       area("summary", "Summary"),
       text("cta", "Card button"),
       picture("image", "Cover", { nullable: true, hint: "1074 x 801. Not set: shown as Image needed." }),
