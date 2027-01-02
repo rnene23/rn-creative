@@ -45,8 +45,9 @@ Measured with the WCAG 2 formula:
 | --- | --- | --- | --- |
 | Headings, display | Google Sans | `--font-google-sans` | `font-heading` (applied to `h1` to `h6` by default) |
 | Body, UI | Inter | `--font-inter` | `font-sans` (default) |
+| Dashboard system voice (labels, paths, IDs, numbers) | Google Sans Code | `--font-google-sans-code` | `font-mono` (2027-01-02, dashboard only) |
 
-Both are loaded with `next/font/google` (Latin, `display: swap`). Next.js has no fallback metrics for Google Sans, so headings fall back to `system-ui` or `arial` without size matching.
+All three are loaded with `next/font/google` (Latin, `display: swap`). Next.js has no fallback metrics for Google Sans or Google Sans Code, so they fall back to `system-ui` or `arial` (mono: `ui-monospace`) without size matching.
 
 ### Type scale
 
@@ -145,8 +146,8 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | Work cards | Lift with a soft shadow, press on click, picture zoom. Filter chips lift; the ink pill glides (1s) | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
 | Case study progress | Ink bar along the top fills as you read | Motion (`useScroll`, `useSpring`) | `motion/reading-progress.tsx` |
 | Case study cover | Inset wipe and zoom as it scrolls in (same scene as the home case study) | GSAP (ScrollTrigger) | `CaseStudyScene` |
-| Case study sections | Titles stick on the left while the content reveals on the right | CSS sticky + Motion | `app/work/[slug]/page.tsx` |
-| About page (from `public/images/About.jpg`, updated 2026-12-27, 21:02) | The hero is split white and ink down the middle and reaches up behind the header, which turns ink over it (`data-header-ink`). The ink half carries the home hero's grid (1px lines every 194px, white at 6%, starting on the seam), which fades in (`HeroGrid`); the lime seam line, drawn over the portrait, draws down from the top (`SeamLine`); on laptops and up the hero is clamp(33.5rem, 45vw, 52rem) tall with the portrait clamp(30rem, 40vw, 46rem) wide; the headline and bios rise in with `PageIntro`; the portrait stands on the seam, grey on the white half and in colour on the ink half, and its two halves open outward from the centre line (1.8s). What I do (one white panel: the three design services as rows with ink icon tiles, the Front-end ink card beside them) and How I work (six cards, 3 x 2, the icon beside the text; icon tiles are ink with lime icons) rise in a wave; cards lift on hover (`smooth-card`). The Front-end code types in line by line, then a lime caret blinks (`CodeLines`). The three tool layers (white, ink, grey, 20px apart) rise one after another (`StackLayer`); chips lift on hover. Below lg the hero stacks (white, portrait, ink) | GSAP, Motion | `app/about/page.tsx`, `motion/about-motion.tsx`, `motion/split-portrait.tsx` |
+| Case study sections | Titles stick on the left while the content reveals on the right | CSS sticky + Motion | `app/(site)/work/[slug]/page.tsx` |
+| About page (from `public/images/About.jpg`, updated 2026-12-27, 21:02) | The hero is split white and ink down the middle and reaches up behind the header, which turns ink over it (`data-header-ink`). The ink half carries the home hero's grid (1px lines every 194px, white at 6%, starting on the seam), which fades in (`HeroGrid`); the lime seam line, drawn over the portrait, draws down from the top (`SeamLine`); on laptops and up the hero is clamp(33.5rem, 45vw, 52rem) tall with the portrait clamp(30rem, 40vw, 46rem) wide; the headline and bios rise in with `PageIntro`; the portrait stands on the seam, grey on the white half and in colour on the ink half, and its two halves open outward from the centre line (1.8s). What I do (one white panel: the three design services as rows with ink icon tiles, the Front-end ink card beside them) and How I work (six cards, 3 x 2, the icon beside the text; icon tiles are ink with lime icons) rise in a wave; cards lift on hover (`smooth-card`). The Front-end code types in line by line, then a lime caret blinks (`CodeLines`). The three tool layers (white, ink, grey, 20px apart) rise one after another (`StackLayer`); chips lift on hover. Below lg the hero stacks (white, portrait, ink) | GSAP, Motion | `app/(site)/about/page.tsx`, `motion/about-motion.tsx`, `motion/split-portrait.tsx` |
 | About experience | Option D, overlap lanes (chosen 2026-12-28): an ink card at the content width, 24px padding on every side. From md up, a year axis with a line per year and one lane for each set of jobs that overlap (worked out from the dates), with numbered bars: lime for current jobs, lime outline for past ones. Each bar wipes open from its start year, one after another (`GrowBar`, inside a `Reveal`). Below it, numbered cards (5 across on lg, 2 on sm, 1 on phones) give the years, company and role, and rise in a wave. The chart is hidden from screen readers since the cards say the same; below md only the cards show | Motion | `pages/about-experience.tsx`, `content/about.ts` |
 | FAQ | Round chevron turns over and fills ink with a lime icon (0.8s); the answer opens on the smooth curve (0.9s) and its text fades in | CSS, tw-animate-css | `ui/accordion.tsx` |
 | Compare slider (annotated, option E, chosen 2026-12-27) | Divider sweeps once after load (to 16%, 86%, back to 50%) and stops for good when the visitor drags or uses keys. As the divider passes a part of the wireframe, an ink note with a lime dot names it (fades and scales in, 0.8s); a note shows only once it fits beside the divider, measured in px. The "Low fidelity" and "High fidelity" side labels fade out near their edge. Notes from md up; side labels everywhere. Notes are `hero.compare.notes` in `content/home.ts` (top-left corner in % of the screen). The divider is ink, never lime. Handle grows on hover and focus with a soft halo, shrinks on press. The slider drifts with the cursor | GSAP, Motion, CSS (`Drift`) | `sections/compare-slider.tsx` |
@@ -174,7 +175,7 @@ Rules:
 - **`cn` knows the type tokens.** `src/lib/utils.ts` registers display, heading, subheading, title, body, small, caption and eyebrow as font sizes, so `text-body text-white` keeps both. Every component, shadcn ones included, must import `cn` from `@/lib/utils`, not from the `cn` package.
 - **Placeholders, not invented facts.** Use `<Missing>` (`ui/missing.tsx`) for any fact not supplied yet; it renders a dashed "[Add …]" label.
 - **Inspect mode is for the hero only.** Only parts marked `data-inspect="Name"` are inspectable, all in the hero; buttons elsewhere are not. Add `data-inspect-plain` to show the name without the font. Spacing is measured inside the nearest `data-inspect-scope` (the hero).
-- **Read `params` inside `<Suspense>`.** Partial Prefetching shares one shell for every link to a route, so a page must not await `params` at the top. Pass the promise to a child inside `<Suspense>` with a fallback shaped like the content (see `CaseStudy` and `CaseStudySkeleton` in `app/work/[slug]/page.tsx`).
+- **Read `params` inside `<Suspense>`.** Partial Prefetching shares one shell for every link to a route, so a page must not await `params` at the top. Pass the promise to a child inside `<Suspense>` with a fallback shaped like the content (see `CaseStudy` and `CaseStudySkeleton` in `app/(site)/work/[slug]/page.tsx`).
 - Server components stay server components: wrap them in the client helpers (`Reveal`, `HoverCard`, the scenes) and mark parts with `data-*` attributes instead of making them client components.
 
 ## Dark mode
@@ -214,3 +215,29 @@ The text on every page follows `public/images/RN Creative - Website Copy and Imp
 - About: My expertise and How I work have their own card text (Home's icons and titles). Work experience has an intro and a "Request my resume" link. Tools & technologies has four groups, the last one "Other tools" with WordPress. Recognition is not added until the awards are confirmed.
 - Contact: the location card has a description and Location, Local time, Time zone and Work setup rows; the coordinates are gone.
 - Footer: the third column is "Get in touch", and the location reads UTC+8.
+
+## Content dashboard (2027-01-02)
+
+The dev-only editor at `/dashboard` (see README, "Content dashboard"), modelled on the Frost screenshots in `public/images/Dashboard` (light only, RN Creative's tokens and fonts, none of the reference's names). Parts live in `src/components/dashboard`; `ui.tsx` holds the primitives.
+
+**Structure.** One rounded frame (`rounded-frame`, 28px, `bg-dash-frame`) fills the window and holds three columns:
+1. the icon rail: an ink capsule of places (the selected one raised, with a lime mark inside the ink), a light capsule with the fill meter and the rotated studio name, and an ink "open the site" button
+2. the sidebar (`bg-dash-panel`): the studio card, search (⌘K), Workspace and Pages with counts, Live status, By service in an inset box, and the owner card
+3. the page panel, which scrolls on its own. It holds a mono breadcrumb, the title (`text-dash-title`), a meta line and the actions on the right, then white cards (`rounded-card`, 20px, `shadow-dash-card`).
+
+Below lg the sidebar is hidden and the places scroll across the top of the panel.
+
+**Surfaces, from back to front:** `--background` page, `--dash-frame` #dcdce1, `--dash-panel` #ebecef, `--dash-inset` #e0e1e6 (search, inputs, filters, waiting cards), white cards. The selected item is a raised white pill (`shadow-dash-raised`). Depth comes from shadows, not borders: lines appear only between table rows (`--dash-line`).
+
+**Colour means status, nothing else:**
+- Ink is what acts: primary buttons (`shadow-dash-ink`), the rail, avatars, filled marks.
+- Lime is the one fill with ink text in an area ("94% filled", "3 unsaved changes", the Needs you count), or a colour on ink (the rail mark, the callout dot). Status dots on light are lime with an ink ring (`Dot tone="ok"`), never lime alone.
+- `--signal-red` #e0533d marks missing or failed: a dot or a single bar, never a fill.
+- A hollow ring means empty, scheduled or hidden.
+
+**Type:** `font-mono` `text-micro` (11px, uppercase via `MonoLabel`) for breadcrumbs, group labels, column headers, IDs and numbers; Inter `text-ui` (13px) for nav, rows, inputs and buttons; Google Sans for card titles, page titles and the overview figure (`text-stat`, 72px, weight 400). These four sizes are registered with `cn` in `src/lib/utils.ts`.
+
+**Patterns:** underlined tabs with counts, inset pill selects, tables with mono headers and a `MarkStrip` (one bar per field: ink filled, hatched empty, red missing), status pills, the banner (ink tile with a lime icon, a sentence, an ink action), the Needs you queue (the first card white and raised, the rest hatched inset), and key hints (`Kbd`, `InkKbd`).
+
+**Every number is real.** The overview, sidebar and rail read the content files (`src/lib/dashboard/stats.ts`): field counts, covers, close-ups, empty profile links, TODO notes in the content modules. No sample data, and no analytics.
+

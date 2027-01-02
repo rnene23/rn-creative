@@ -86,11 +86,41 @@
     --text-eyebrow--line-height: 1;
     --text-eyebrow--letter-spacing: 0.04em; /* ~ */
     --text-eyebrow--font-weight: 600; /* ~ */
+
+    /*
+     * Dashboard (/dashboard, dev only; 2027-01-02, after public/images/Dashboard). Smaller UI steps, a light page
+     * title and a large light figure for the overview.
+     */
+    --text-micro: 0.6875rem; /* 11px mono labels, column headers, breadcrumbs */
+    --text-micro--line-height: 1.3;
+    --text-micro--letter-spacing: 0.06em;
+    --text-ui: 0.8125rem; /* 13px nav items, table rows, buttons */
+    --text-ui--line-height: 1.35;
+    --text-dash-title: 2rem; /* 32px page titles */
+    --text-dash-title--line-height: 1.15;
+    --text-dash-title--letter-spacing: -0.02em;
+    --text-dash-title--font-weight: 500;
+    --text-stat: 4.5rem; /* 72px overview figure */
+    --text-stat--line-height: 1;
+    --text-stat--letter-spacing: -0.04em;
+    --text-stat--font-weight: 400;
+
+    /* Dashboard depth: surfaces are separated by soft shadows, not borders. */
+    --shadow-dash-card: 0 0 0 1px rgb(21 21 21 / 0.03), 0 1px 2px rgb(21 21 21 / 0.04), 0 10px 28px -14px rgb(21 21 21 / 0.14);
+    --shadow-dash-raised: 0 0 0 1px rgb(21 21 21 / 0.04), 0 1px 2px rgb(21 21 21 / 0.06), 0 6px 16px -8px rgb(21 21 21 / 0.2);
+    --shadow-dash-ink: 0 1px 2px rgb(21 21 21 / 0.2), 0 8px 18px -8px rgb(21 21 21 / 0.6);
+    --shadow-dash-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
 }
 
 @theme inline {
     --font-heading: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+    --color-dash-frame: var(--dash-frame);
+    --color-dash-panel: var(--dash-panel);
+    --color-dash-inset: var(--dash-inset);
+    --color-dash-line: var(--dash-line);
+    --color-signal-red: var(--signal-red);
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
     --color-subtle-foreground: var(--subtle-foreground);
@@ -139,6 +169,8 @@
     --radius-2xl: 20px; /* the contact panel */
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-card: 20px; /* dashboard cards: rounded-card */
+    --radius-frame: 28px; /* the dashboard frame and rail capsules: rounded-frame */
 }
 
 /*
@@ -168,6 +200,12 @@
     --ink-raised: #232323; /* on ink: the header pill, the R on the contact panel */
     --ink-line: #1e1e1e; /* on ink: the band's grid lines (ink-grid) */
     --ink-mark: #2c2c2c; /* on ink: the quiet R on the home contact panel */
+    /* Dashboard greys (sampled from the Frost reference, cool and slightly blue). */
+    --dash-frame: #dcdce1; /* the app frame and the gaps between cards */
+    --dash-panel: #ebecef; /* the sidebar and main panels */
+    --dash-inset: #e0e1e6; /* search, filters, tracks, waiting cards */
+    --dash-line: #ececef; /* row separators on white cards */
+    --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
     --destructive: oklch(0.577 0.245 27.325);

@@ -1,9 +1,11 @@
+import type { socialPlatforms } from "@/content/options";
+
 export type NavItem = {
   label: string;
   href: string;
 };
 
-export type SocialPlatform = "dribbble" | "behance" | "linkedin";
+export type SocialPlatform = (typeof socialPlatforms)[number];
 
 export type SocialLink = {
   platform: SocialPlatform;

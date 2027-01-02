@@ -8,7 +8,7 @@ import { ProjectBrief } from "@/components/sections/project-brief";
 /**
  * "Have a project in mind?" (Home.jpg and the form reference, 2026-12-28 16:09): one white card, 1120 x 434px at
  * 1920 wide. On the left, the title in ink, the copy and two buttons; on the right, 18px in from the card's edges, the
- * four-step brief on ink (400 x 400px). The light page grid behind it and the process cards is drawn by the home page (app/page.tsx).
+ * four-step brief on ink (400 x 400px). The light page grid behind it and the process cards is drawn by the home page (app/(site)/page.tsx).
  */
 export function ContactCta() {
   return (
