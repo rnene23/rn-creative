@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function MobileNav() {
   const active = activeNav(usePathname());
   return (
-    <nav aria-label="Dashboard" className="-mx-1 mb-5 flex gap-1 overflow-x-auto px-1 pb-1 lg:hidden">
+    <nav aria-label="Dashboard" className="scroll-fade-x -mx-1 mb-5 flex gap-1 overflow-x-auto px-1 pb-1 lg:hidden">
       {dashNav.map((item) => {
         const Icon = item.icon;
         return (

@@ -127,7 +127,7 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
         meta={
           <>
             {description ? <span>{description}</span> : null}
-            <span aria-hidden="true">·</span>
+            {description ? <span aria-hidden="true" className="max-sm:hidden">·</span> : null}
             {dirty ? (
               <StatusPill attention>
                 {changedFields} unsaved {changedFields === 1 ? "change" : "changes"}
@@ -152,9 +152,9 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
               <RotateCcw className="size-4" />
               Revert
             </DashButton>
-            <DashButton tone="ink" disabled={!dirty || pending} onClick={save} className="pr-2">
+            <DashButton tone="ink" disabled={!dirty || pending} onClick={save} className="pr-2 max-sm:order-first max-sm:basis-full max-sm:justify-center max-sm:pr-4">
               {pending ? "Saving…" : "Save changes"}
-              <InkKbd>⌘S</InkKbd>
+              <InkKbd className="max-sm:hidden">⌘S</InkKbd>
             </DashButton>
           </>
         }
@@ -215,8 +215,7 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
             </Banner>
           ) : null}
           <div className="grid gap-4 xl:grid-cols-2">
-            {cardsOf(section.fields).map((card, index) => {
-              const wide = card.fields.some((field) => field.kind === "list") || card.fields.length > 4 || card.fields.some((field) => field.kind === "group" && field.fields.length > 3);
+            {spans(cardsOf(section.fields)).map(({ card, wide }, index) => {
               return (
                 <Card key={card.title ?? `details-${index}`} className={cn(wide && "xl:col-span-2")}>
                   {card.list ? null : <CardHeader title={card.title ?? section.title} />}
@@ -244,6 +243,26 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
       ) : null}
     </div>
   );
+}
+
+const isWide = (card: ReturnType<typeof cardsOf>[number]) =>
+  card.fields.some((field) => field.kind === "list") || card.fields.length > 4 || card.fields.some((field) => field.kind === "group" && field.fields.length > 3);
+
+/**
+ * Which cards span both columns from xl up. A half-width card with no half-width partner (before a wide card, or last)
+ * spans too, so no card stands beside an empty column (2027-01-02).
+ */
+function spans(cards: ReturnType<typeof cardsOf>) {
+  const wide = cards.map(isWide);
+  const out: { card: (typeof cards)[number]; wide: boolean }[] = [];
+  for (let i = 0; i < cards.length; i += 1) {
+    if (wide[i]) out.push({ card: cards[i], wide: true });
+    else if (i + 1 < cards.length && !wide[i + 1]) {
+      out.push({ card: cards[i], wide: false }, { card: cards[i + 1], wide: false });
+      i += 1;
+    } else out.push({ card: cards[i], wide: true });
+  }
+  return out;
 }
 
 /** A top-level group fills its own card, so its fields sit straight in the card's grid. */

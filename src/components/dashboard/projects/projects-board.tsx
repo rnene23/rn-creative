@@ -137,7 +137,7 @@ export function ProjectsBoard({ initial, hash: initialHash, rows, service }: { i
 
       <Card>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-dash-line">
-          <div role="tablist" aria-label="Kind" className="flex gap-5 overflow-x-auto">
+          <div role="tablist" aria-label="Kind" className="scroll-fade-x flex max-w-full gap-5 overflow-x-auto">
             {kindTabs.map((tab) => {
               const count = tab.id === "all" ? draft.items.length : draft.items.filter((item) => item.kind === tab.id).length;
               return (
@@ -176,14 +176,15 @@ export function ProjectsBoard({ initial, hash: initialHash, rows, service }: { i
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[44rem] border-collapse text-left">
+        {/* relative: an absolute (sr-only) child escapes an unpositioned scroller and widened the page (2027-01-02). */}
+        <div className="scroll-fade-x relative overflow-x-auto">
+          <table className="w-full border-collapse text-left sm:min-w-[44rem]">
             <thead>
               <tr>
                 <th scope="col" className="pb-2 font-normal"><MonoLabel>Project</MonoLabel></th>
-                <th scope="col" className="pb-2 font-normal"><MonoLabel>Fields</MonoLabel></th>
-                <th scope="col" className="pb-2 font-normal"><MonoLabel>Gallery</MonoLabel></th>
-                <th scope="col" className="pb-2 font-normal"><MonoLabel>Status</MonoLabel></th>
+                <th scope="col" className="pb-2 font-normal max-sm:hidden"><MonoLabel>Fields</MonoLabel></th>
+                <th scope="col" className="pb-2 font-normal max-md:hidden"><MonoLabel>Gallery</MonoLabel></th>
+                <th scope="col" className="pb-2 font-normal max-sm:hidden"><MonoLabel>Status</MonoLabel></th>
                 <th scope="col" className="pb-2 font-normal"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -193,7 +194,7 @@ export function ProjectsBoard({ initial, hash: initialHash, rows, service }: { i
                 const Icon = kindIcon[item.kind] ?? Shapes;
                 return (
                   <tr key={item.slug} className="group border-t border-dash-line">
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pr-4 max-sm:w-full max-sm:max-w-0">
                       <Link href={`/dashboard/projects/${item.slug}`} className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         <Icon className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
                         <span className="min-w-0">
@@ -204,11 +205,11 @@ export function ProjectsBoard({ initial, hash: initialHash, rows, service }: { i
                         </span>
                       </Link>
                     </td>
-                    <td className="py-3 pr-4">{row ? <MarkStrip marks={row.marks} /> : <MonoLabel>unsaved</MonoLabel>}</td>
-                    <td className="py-3 pr-4 font-mono text-micro text-muted-foreground">
+                    <td className="py-3 pr-4 max-sm:hidden">{row ? <MarkStrip marks={row.marks} /> : <MonoLabel>unsaved</MonoLabel>}</td>
+                    <td className="py-3 pr-4 font-mono text-micro text-muted-foreground max-md:hidden">
                       {row ? (row.gallery ? `${row.gallery - row.closeUps} own · ${row.closeUps} close-up` : "none") : "—"}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 pr-4 max-sm:hidden">
                       {row?.status === "needs-cover" ? (
                         <StatusPill tone="bad">Needs cover</StatusPill>
                       ) : row?.status === "close-ups" ? (

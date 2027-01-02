@@ -144,7 +144,7 @@ export function PageHeader({ crumbs, title, meta, actions }: { crumbs: string[];
         <h1 className="mt-2 text-dash-title text-brand-ink">{title}</h1>
         {meta ? <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-subtle-foreground">{meta}</div> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div> : null}
     </header>
   );
 }
@@ -178,8 +178,8 @@ export function Banner({ icon, children, actions, tone = "inset", className }: {
   return (
     <div className={cn("flex flex-wrap items-center gap-3 rounded-xl px-3 py-2.5 sm:flex-nowrap", tone === "inset" ? "bg-dash-panel" : "bg-white shadow-dash-card", className)}>
       <InkTile>{icon}</InkTile>
-      <p className="min-w-0 flex-1 text-ui text-brand-ink">{children}</p>
-      {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+      <p className="min-w-0 flex-1 text-ui text-brand-ink max-sm:basis-[calc(100%-2.75rem)]">{children}</p>
+      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2 max-sm:w-full">{actions}</div> : null}
     </div>
   );
 }
@@ -187,7 +187,7 @@ export function Banner({ icon, children, actions, tone = "inset", className }: {
 /** Underlined tabs with counts. Links, so a tab has its own address (?tab=…). */
 export function TabLinks({ tabs, active, className }: { tabs: { id: string; label: string; href: string; count?: number; dirty?: boolean }[]; active: string; className?: string }) {
   return (
-    <nav aria-label="Sections" className={cn("flex gap-5 overflow-x-auto border-b border-dash-line", className)}>
+    <nav aria-label="Sections" className={cn("scroll-fade-x flex gap-5 overflow-x-auto border-b border-dash-line", className)}>
       {tabs.map((tab) => (
         <Link
           key={tab.id}

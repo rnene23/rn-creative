@@ -261,7 +261,9 @@ function ImageInput({ id, value, onChange, images }: { id: string; value: string
   const [picking, setPicking] = useState(false);
   const known = images.some((image) => image.src === value);
   return (
-    <div className="flex items-center gap-3">
+    // In a narrow card the path takes its own row under the preview and Choose, so it stays readable (2027-01-02).
+    <div className="@container">
+    <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
         onClick={() => setPicking(true)}
@@ -275,7 +277,7 @@ function ImageInput({ id, value, onChange, images }: { id: string; value: string
           <ImageIcon className="size-4 text-subtle-foreground" />
         )}
       </button>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 @max-sm:order-last @max-sm:basis-full">
         <input id={id} value={value} onChange={(event) => onChange(event.target.value)} placeholder="/images/…" className={cn(inputClass, "h-9 font-mono text-micro")} />
         {value && !known ? (
           <span className="flex items-center gap-1.5 text-micro text-muted-foreground">
@@ -288,6 +290,7 @@ function ImageInput({ id, value, onChange, images }: { id: string; value: string
         Choose
       </button>
       <ImagePicker open={picking} onOpenChange={setPicking} images={images} value={value} onPick={(src) => onChange(src)} />
+    </div>
     </div>
   );
 }

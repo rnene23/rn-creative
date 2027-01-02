@@ -31,7 +31,7 @@ function FillChart({ sections }: { sections: SectionFill[] }) {
 
   return (
     <figure className="min-w-0">
-      <div className="flex min-h-64 items-end gap-4 overflow-x-auto pt-10 pb-1">
+      <div className="scroll-fade-x flex items-end gap-4 overflow-x-auto pt-10 pb-1 lg:min-h-64">
         {groups.map((group) => (
           <div key={group.doc} className="flex min-w-fit flex-col gap-2" style={{ flexGrow: group.items.length }}>
             <div className="flex items-end justify-around gap-1.5 border-b border-dashed border-border pb-2">
@@ -189,12 +189,12 @@ export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
               </CardLink>
             }
           />
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[34rem] border-collapse text-left">
+          <div className="relative overflow-x-auto">
+            <table className="w-full border-collapse text-left sm:min-w-[34rem]">
               <thead>
                 <tr>
                   <th scope="col" className="pb-2 font-normal"><MonoLabel>Project</MonoLabel></th>
-                  <th scope="col" className="pb-2 font-normal"><MonoLabel>Fields</MonoLabel></th>
+                  <th scope="col" className="pb-2 font-normal max-sm:hidden"><MonoLabel>Fields</MonoLabel></th>
                   <th scope="col" className="pb-2 font-normal"><MonoLabel>Status</MonoLabel></th>
                 </tr>
               </thead>
@@ -203,7 +203,7 @@ export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
                   const Icon = kindIcon[row.kind] ?? Shapes;
                   return (
                     <tr key={row.slug} className="border-t border-dash-line">
-                      <td className="py-2.5 pr-4">
+                      <td className="py-2.5 pr-4 max-sm:w-full max-sm:max-w-0">
                         <Link href={`/dashboard/projects/${row.slug}`} className="group flex items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
                           <Icon className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
                           <span className="min-w-0">
@@ -214,7 +214,7 @@ export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
                           </span>
                         </Link>
                       </td>
-                      <td className="py-2.5 pr-4">
+                      <td className="py-2.5 pr-4 max-sm:hidden">
                         <MarkStrip marks={row.marks} />
                       </td>
                       <td className="py-2.5">
@@ -297,6 +297,7 @@ export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
               <li key={`${note.file}:${note.line}`} className={cn("flex min-w-0 items-start gap-3 border-t border-dash-line py-2.5")}>
                 <Dot tone="idle" className="mt-1.5" />
                 <span className="min-w-0">
+                  {note.context ? <span className="block text-micro text-subtle-foreground">{note.context}</span> : null}
                   <span className="block text-ui text-brand-ink">{note.text}</span>
                   <span className="block truncate font-mono text-micro text-subtle-foreground">
                     {note.file}:{note.line}

@@ -70,13 +70,38 @@ export type DashboardStats = Awaited<ReturnType<typeof getDashboardStats>>;
 /** Lines marked TODO in the content modules: notes written while building, each still waiting on an answer. */
 async function codeNotes() {
   const files = ["src/content/home.ts", "src/content/about.ts", "src/content/contact.ts", "src/content/projects.ts", "src/config/site.ts"];
-  const notes: { file: string; line: number; text: string }[] = [];
+  const notes: { file: string; line: number; text: string; context: string }[] = [];
+  const bare = (line: string) => line.replace(/^\s*(\/\/+|\/\*+|\*+)\s?/, "").replace(/\*\/\s*$/, "").trim();
   for (const file of files) {
     // Dev only (the dashboard), so the build need not trace these files.
     const raw = await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), file), "utf8");
-    raw.split(/\r?\n/).forEach((line, index) => {
+    const lines = raw.split(/\r?\n/);
+    lines.forEach((line, index) => {
       const match = line.match(/TODO[^:]*:\s*(.+)$/);
-      if (match) notes.push({ file, line: index + 1, text: match[1].replace(/\*\/\s*$/, "").trim() });
+      if (!match) return;
+      // The ask runs on while the comment does (2027-01-02): a note cut at the line end read as half a sentence.
+      let text = match[1].replace(/\*\/\s*$/, "").trim();
+      const style = line.trimStart().startsWith("//") ? "//" : line.includes("*/") ? null : "*";
+      const sentenceEnd = /[.!?](?=\s+[A-Z(]|\s*$)/;
+      for (let next = index + 1; style && !sentenceEnd.test(text) && next < lines.length; next += 1) {
+        const trimmed = lines[next].trimStart();
+        if (!trimmed.startsWith(style) || trimmed.startsWith("*/") || /TODO/.test(trimmed) || !bare(trimmed)) break;
+        text += " " + bare(trimmed);
+        if (trimmed.includes("*/")) break;
+      }
+      const end = text.search(sentenceEnd);
+      if (end >= 0) text = text.slice(0, end + 1);
+      if (!text.includes("(")) text = text.replace(/\)(\.?)$/, "$1"); // a bracket opened before "TODO"
+      // What the note is about: the sentence before "TODO" (from earlier comment lines if need be), so a bare
+      // "confirm." still says what to confirm.
+      let before = bare(line.slice(0, line.indexOf("TODO")));
+      for (let prev = index - 1; style && prev >= Math.max(0, index - 3) && !/^[A-Z]/.test(before); prev -= 1) {
+        const trimmed = lines[prev].trimStart();
+        if (!trimmed.startsWith(style) || !bare(trimmed)) break;
+        before = `${bare(trimmed)} ${before}`.trim();
+      }
+      const context = (before.split(/(?<=[.!?])\s+/).filter(Boolean).at(-1) ?? "").replace(/\s*\($/, "");
+      notes.push({ file, line: index + 1, text: text.charAt(0).toUpperCase() + text.slice(1), context });
     });
   }
   return notes;

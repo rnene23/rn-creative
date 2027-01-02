@@ -352,7 +352,7 @@ const about: DocumentSpec = {
           key: "title",
           label: "Headline",
           wide: true,
-          hint: "Reads: design, highlight, build.",
+          hint: "Reads: first part, highlight, last part.",
           fields: [text("design", "First part"), text("highlight", "Highlight"), text("build", "Last part")],
         },
         { kind: "group", key: "bio", label: "Bio", wide: true, fields: [area("design", "Designer"), area("build", "Builder")] },
