@@ -86,7 +86,7 @@ The radius steps are set by hand from the redesign (2026-12-27 23:36): `rounded-
 | --- | --- | --- |
 | `ArrowLink` | `src/components/ui/arrow-link.tsx` | Lime button (8px corners) with an ink arrow circle. `sm` 40px (header), `md` 44px (CTA panel), `lg` 48px (hero) |
 | `PillLink` | `src/components/ui/pill-link.tsx` | Button without an arrow (8px corners), `tone` white or lime, same sizes |
-| `Logo` | `src/components/layout/logo.tsx` | Lime icon, wordmark in the current text colour, 24px tall |
+| `Logo` | `src/components/layout/logo.tsx` | Icon in ink on the light theme (as `logo-lockup-on-light.svg`, 2027-01-02: lime was too faint on the light page) and lime with its olive fold on dark (`--logo-mark`, `--logo-shade`); wordmark in the current text colour; 24px tall |
 | `LogoMark` | `src/components/layout/logo-mark.tsx` | The lime R alone (decoration in the CTA panel) |
 | `IconCard` | `src/components/sections/icon-card.tsx` | White (or ink) card, 20px padding, a 52px line icon with no tile (home redesign, 2026-12-28 04:21): ink on white, lime on ink; the home services and process cards |
 | `ProjectCard` | `src/components/sections/project-card.tsx` | 349 x 276px thumbnail card |

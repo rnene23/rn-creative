@@ -219,6 +219,8 @@
     --dash-shadow-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
     --dash-shadow-track: inset 0 1px 2px rgb(21 21 21 / 0.06);
     --scrim: #151515; /* behind open dialogs: ink in both themes */
+    --logo-mark: #151515; /* the logo icon on the light page: ink, as logo-lockup-on-light.svg (lime was too faint) */
+    --logo-shade: #151515; /* its fold shape, ink too in light */
     --split-design: #dcdce1; /* About hero: the design half (dash-frame in light; Graphite lifts it) */
     --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
@@ -271,6 +273,8 @@
     --grid-line: #1d1e21;
     --ink-raised: #d9dadd; /* the hover of a main button, which is now light */
     --split-design: #2a2b2f; /* About hero: the design half, a step lighter than the ink build half */
+    --logo-mark: #caf402; /* the logo icon on dark: the brand lime, as logo-lockup-on-dark.svg */
+    --logo-shade: #879603; /* its olive fold */
     --dash-frame: #17181b;
     --dash-panel: #1c1d20;
     --dash-inset: #2a2b2f;
