@@ -4,11 +4,13 @@ import { Globe } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { activeNav, dashNav } from "@/components/dashboard/nav";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 /**
  * The icon rail: an ink capsule of places (the selected one raised, with a lime mark inside the ink), a light capsule
- * with the content meter and the rotated studio name, and an ink button that opens the site.
+ * with the content meter and the rotated studio name, the theme toggle (from lg: below that the phone bar has it), and
+ * an ink button that opens the site. The rail and that button stay ink in the dark theme (keep-light), as in Graphite.
  */
 export function Rail({ fill }: { fill: { filled: number; empty: number } | null }) {
   const active = activeNav(usePathname());
@@ -18,7 +20,7 @@ export function Rail({ fill }: { fill: { filled: number; empty: number } | null 
 
   return (
     <div className="hidden w-12 shrink-0 flex-col items-center gap-2 md:flex">
-      <nav aria-label="Dashboard" className="flex w-12 flex-col items-center gap-1 rounded-frame bg-brand-ink py-2 shadow-dash-ink">
+      <nav aria-label="Dashboard" className="keep-light flex w-12 flex-col items-center gap-1 rounded-frame bg-brand-ink py-2 shadow-dash-ink">
         <span aria-hidden="true" className="mb-1 grid size-8 place-items-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 20px SVG mark */}
           <img src="/images/logo-icon-on-dark.svg" alt="" className="size-5" />
@@ -59,12 +61,13 @@ export function Rail({ fill }: { fill: { filled: number; empty: number } | null 
         </span>
       </div>
 
+      <ThemeToggle className="hidden size-12 lg:grid" />
       <Link
         href="/"
         target="_blank"
         aria-label="Open the site in a new tab"
         title="Open the site"
-        className="smooth-chip grid size-12 shrink-0 place-items-center rounded-full bg-brand-ink text-white shadow-dash-ink outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="keep-light smooth-chip grid size-12 shrink-0 place-items-center rounded-full bg-brand-ink text-white shadow-dash-ink outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <Globe className="size-4" strokeWidth={1.75} />
       </Link>
@@ -76,9 +79,10 @@ export function Rail({ fill }: { fill: { filled: number; empty: number } | null 
 export function RailSkeleton() {
   return (
     <div aria-hidden="true" className="hidden w-12 shrink-0 flex-col items-center gap-2 md:flex">
-      <span className="h-72 w-12 rounded-frame bg-brand-ink shadow-dash-ink" />
+      <span className="keep-light h-72 w-12 rounded-frame bg-brand-ink shadow-dash-ink" />
       <span className="w-12 flex-1 rounded-frame bg-white/60" />
-      <span className="size-12 rounded-full bg-brand-ink" />
+      <span className="hidden size-12 rounded-full bg-white lg:block" />
+      <span className="keep-light size-12 rounded-full bg-brand-ink" />
     </div>
   );
 }

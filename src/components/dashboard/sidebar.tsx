@@ -61,7 +61,7 @@ export function Sidebar({ data }: { data: SidebarData }) {
     <>
     <aside className="hidden w-60 shrink-0 flex-col gap-5 overflow-y-auto rounded-card bg-dash-panel p-3 lg:flex">
       <Link href="/" target="_blank" className="flex items-center gap-3 rounded-md p-1.5 outline-none hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-brand-ink shadow-dash-ink">
+        <span className="keep-light grid size-9 shrink-0 place-items-center rounded-md bg-brand-ink shadow-dash-ink">
           {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 18px SVG mark */}
           <img src="/images/logo-icon-on-dark.svg" alt="" className="size-[18px]" />
         </span>

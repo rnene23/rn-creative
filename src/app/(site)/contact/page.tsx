@@ -35,7 +35,7 @@ export default function ContactPage() {
             <span className="md:block">
               Let&apos;s{" "}
               {/* A 1.2em block on a 1.15 line, as on the Work page. Ink text: lime is only ever a background. */}
-              <em className="relative isolate ml-[0.15em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
+              <em className="keep-light relative isolate ml-[0.15em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
                 <span aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
                 {/* Ink outline on the lime block (page redesign, 2026-12-28 16:09). */}
                 <span className="text-outline">build something</span>

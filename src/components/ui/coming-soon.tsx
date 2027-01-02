@@ -41,7 +41,7 @@ export function ComingSoonProvider({ children }: { children: React.ReactNode }) 
               initial={{ opacity: 0, y: motionTokens.rise, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1, transition: smooth(motionTokens.duration.settle) }}
               exit={{ opacity: 0, y: motionTokens.rise / 2, transition: smooth(motionTokens.duration.button) }}
-              className="flex max-w-[28rem] items-center gap-3 rounded-full bg-brand-ink py-2.5 pr-5 pl-2.5 text-white shadow-dash-ink"
+              className="keep-light flex max-w-[28rem] items-center gap-3 rounded-full bg-brand-ink py-2.5 pr-5 pl-2.5 text-white shadow-dash-ink"
             >
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-micro font-medium tracking-[0.06em] uppercase">
                 <span className="size-1.5 rounded-full bg-brand-lime" aria-hidden="true" />

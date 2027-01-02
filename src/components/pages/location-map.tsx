@@ -238,7 +238,7 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
       </div>
 
       {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. */}
-      <div className="relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-93.5">
+      <div className="keep-light relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-93.5">
         <div
           ref={panel}
           role="group"

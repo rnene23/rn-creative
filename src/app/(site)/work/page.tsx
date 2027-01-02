@@ -32,7 +32,7 @@ export default function WorkPage() {
             <span className="md:block">
               The{" "}
               {/* The design's block is 1.2em tall (114px at 96px), a little taller than the 1.15 line. Ink text: lime is only ever a background. */}
-              <em className="relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
+              <em className="keep-light relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
                 <span aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
                 work
               </em>{" "}

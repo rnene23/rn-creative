@@ -106,11 +106,11 @@
     --text-stat--font-weight: 400;
 
     /* Dashboard depth: surfaces are separated by soft shadows, not borders. */
-    --shadow-dash-card: 0 0 0 1px rgb(21 21 21 / 0.03), 0 1px 2px rgb(21 21 21 / 0.04), 0 10px 28px -14px rgb(21 21 21 / 0.14);
-    --shadow-dash-raised: 0 0 0 1px rgb(21 21 21 / 0.04), 0 1px 2px rgb(21 21 21 / 0.06), 0 6px 16px -8px rgb(21 21 21 / 0.2);
-    --shadow-dash-ink: 0 1px 2px rgb(21 21 21 / 0.2), 0 8px 18px -8px rgb(21 21 21 / 0.6);
-    --shadow-dash-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
-    --shadow-dash-track: inset 0 1px 2px rgb(21 21 21 / 0.06); /* the sunken track of a segmented control (Frost site) */
+    --shadow-dash-card: var(--dash-shadow-card);
+    --shadow-dash-raised: var(--dash-shadow-raised);
+    --shadow-dash-ink: var(--dash-shadow-ink);
+    --shadow-dash-frame: var(--dash-shadow-frame);
+    --shadow-dash-track: var(--dash-shadow-track); /* the sunken track of a segmented control (Frost site) */
 }
 
 @theme inline {
@@ -125,6 +125,8 @@
     --color-signal-red: var(--signal-red);
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
+    --color-scrim: var(--scrim);
+    --color-white: var(--paper); /* bg-white, text-white and ring-white follow the theme (Graphite, 2027-01-02) */
     --color-subtle-foreground: var(--subtle-foreground);
     --color-grid-line: var(--grid-line);
     --color-ink-band: var(--ink-band);
@@ -183,6 +185,7 @@
 :root {
     --brand-lime: #cbf402;
     --brand-ink: #151515;
+    --paper: #ffffff; /* what "white" means: cards and raised buttons (Graphite turns it charcoal) */
 
     --background: #f3f3f3; /* page (redesign, 2026-12-27 23:36) */
     --foreground: #151515; /* headings, 16.2:1 on page */
@@ -208,6 +211,13 @@
     --dash-inset: #e0e1e6; /* search, filters, tracks, waiting cards */
     --dash-line: #ececef; /* row separators on white cards */
     --frost-line: #e6e7eb; /* the public site's band grid, on dash-frame (Frost site, 2027-01-02) */
+    /* Dashboard shadows: the shadow-dash-* utilities read these, so Graphite can replace them. */
+    --dash-shadow-card: 0 0 0 1px rgb(21 21 21 / 0.03), 0 1px 2px rgb(21 21 21 / 0.04), 0 10px 28px -14px rgb(21 21 21 / 0.14);
+    --dash-shadow-raised: 0 0 0 1px rgb(21 21 21 / 0.04), 0 1px 2px rgb(21 21 21 / 0.06), 0 6px 16px -8px rgb(21 21 21 / 0.2);
+    --dash-shadow-ink: 0 1px 2px rgb(21 21 21 / 0.2), 0 8px 18px -8px rgb(21 21 21 / 0.6);
+    --dash-shadow-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
+    --dash-shadow-track: inset 0 1px 2px rgb(21 21 21 / 0.06);
+    --scrim: #151515; /* behind open dialogs: ink in both themes */
     --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
@@ -231,39 +241,70 @@
     --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* shadcn defaults, not used yet: dark mode is not approved. */
+/*
+ * Graphite: the dark theme (2027-01-02, after the Graphite screenshots in public/images/Dashboard). It is switched
+ * by the .dark class on <html> (the theme script in app/layout.tsx, and the theme toggles).
+ * It flips the two base colours instead of renaming every class: "white" (cards, raised buttons) becomes the
+ * charcoal card, and "ink" (text, the main buttons) becomes near-white. So an ink button turns into a light pill
+ * with dark text, as in the reference, and lime stays lime. Areas that must keep true ink and white keep the
+ * light values: anything on lime and an ink tile with a lime icon (the rules below), and areas marked keep-light.
+ * Contrast on the card (#232428): text 13.9:1, body 9.0:1, captions 5.6:1 (5.2:1 on the inset grey).
+ */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    color-scheme: dark;
+    --background: #0f0f11;
+    --foreground: #f2f2f3;
+    --brand-ink: #f2f2f3;
+    --paper: #232428;
+    --card: #232428;
+    --card-foreground: #f2f2f3;
+    --popover: #232428;
+    --popover-foreground: #f2f2f3;
+    --primary-foreground: #151515;
+    --secondary: #232428;
+    --secondary-foreground: #f2f2f3;
+    --muted: #2a2b2f;
+    --muted-foreground: #c4c5ca;
+    --subtle-foreground: #9a9ca2;
+    --grid-line: #1d1e21;
+    --ink-raised: #d9dadd; /* the hover of a main button, which is now light */
+    --dash-frame: #17181b;
+    --dash-panel: #1c1d20;
+    --dash-inset: #2a2b2f;
+    --dash-line: #2f3034;
+    --frost-line: #232428;
+    --accent: #2a2b2f;
+    --accent-foreground: #f2f2f3;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --border: #35363b;
+    --input: #35363b;
+    --dash-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+    --dash-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px -8px rgb(0 0 0 / 0.7);
+    --dash-shadow-ink: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 18px -8px rgb(0 0 0 / 0.8);
+    --dash-shadow-frame: 0 0 0 1px rgb(255 255 255 / 0.05), 0 30px 80px -40px rgb(0 0 0 / 0.9);
+    --dash-shadow-track: inset 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+/* The light theme's ink and white, for areas that keep them in Graphite. */
+@utility keep-light {
+    --brand-ink: #151515;
+    --paper: #ffffff;
+    --foreground: #151515;
+    --muted-foreground: #3b3b3b;
+    --subtle-foreground: #636363;
+    --ink-raised: #232323;
+    --border: #dadada;
+}
+.dark :is([class~="bg-brand-lime"], [class~="bg-primary"]),
+.dark [class~="bg-brand-ink"][class~="text-brand-lime"] {
+    --brand-ink: #151515;
+    --paper: #ffffff;
+    --foreground: #151515;
+    --ink-raised: #232323;
+}
+/* The lime highlight words take their colour from the heading, so set it here. */
+.dark :is([class~="bg-brand-lime"], [class~="bg-primary"]) {
+    color: #151515;
 }
 
 @layer base {

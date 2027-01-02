@@ -15,7 +15,7 @@ import { HeroParallax } from "@/components/motion/hero-parallax";
  */
 function Highlight({ children }: { children: React.ReactNode }) {
   return (
-    <em data-hero-highlight data-inspect="Highlight · lime block" className="relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
+    <em data-hero-highlight data-inspect="Highlight · lime block" className="keep-light relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
       {/* 1.2em tall, a little taller than the 1.15 line, as in the design. */}
       <span data-hero-block aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
       {children}

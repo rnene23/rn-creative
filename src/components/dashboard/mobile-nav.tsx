@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { openSearchEvent } from "@/components/dashboard/command-menu";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { activeNav, dashNav } from "@/components/dashboard/nav";
 import { cn } from "@/lib/utils";
 
@@ -50,10 +51,11 @@ export function MobileNav() {
         type="button"
         aria-label="Search"
         onClick={() => window.dispatchEvent(new Event(openSearchEvent))}
-        className="smooth-chip mr-1 mb-1 grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand-ink shadow-dash-raised outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="smooth-chip mb-1 grid size-9 shrink-0 place-items-center rounded-full bg-white text-brand-ink shadow-dash-raised outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Search className="size-4" strokeWidth={1.75} />
       </button>
+      <ThemeToggle className="mr-1 mb-1 size-9" />
     </nav>
   );
 }

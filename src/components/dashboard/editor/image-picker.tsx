@@ -32,7 +32,7 @@ export function ImagePicker({ open, onOpenChange, images, value, onPick }: { ope
       aria-label="Choose an image"
       onClose={() => onOpenChange(false)}
       onClick={(event) => event.target === dialog.current && onOpenChange(false)}
-      className="m-auto w-[min(56rem,calc(100%-2rem))] rounded-card bg-white p-0 text-brand-ink shadow-soft-lg backdrop:bg-brand-ink/25 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(56rem,calc(100%-2rem))] rounded-card bg-white p-0 text-brand-ink shadow-soft-lg backdrop:bg-scrim/25 backdrop:backdrop-blur-[2px]"
     >
       <div className="flex items-center gap-x-3 border-b border-dash-line px-5 py-3">
         <h2 className="font-heading text-body font-semibold whitespace-nowrap">Choose an image</h2>

@@ -171,7 +171,7 @@ Rules:
 - **Scroll entrances run once.** Content does not hide again when scrolled back.
 - **Animate transforms, opacity and clip-path only,** not layout properties, except the section-dot height and the FAQ answer height.
 - **Use the smooth utilities and tokens** for new interactive parts rather than new durations, curves or springs. Tailwind durations follow the 2× table (for example `duration-600` for buttons, `duration-800` for cards).
-- **Theme toggle is a placeholder.** `layout/theme-toggle.tsx` is the design's 40px grey round sun button beside the header CTA. It is `aria-disabled` and labelled "Dark mode, coming soon" until dark mode is approved. On hover it lifts (`smooth-chip`) and the sun turns 45°; it does nothing when clicked.
+- **Theme toggle.** `layout/theme-toggle.tsx` is the design's 40px round white button beside the header CTA (also in the dashboard rail from lg, and the dashboard phone bar). It is a switch labelled "Dark mode": a moon in light, a sun in dark. On hover it lifts (`smooth-chip`) and the icon turns 45°.
 - **`cn` knows the type tokens.** `src/lib/utils.ts` registers display, heading, subheading, title, body, small, caption and eyebrow as font sizes, so `text-body text-white` keeps both. Every component, shadcn ones included, must import `cn` from `@/lib/utils`, not from the `cn` package.
 - **Placeholders, not invented facts.** Use `<Missing>` (`ui/missing.tsx`) for any fact not supplied yet; it renders a dashed "[Add …]" label.
 - **Inspect mode is for the hero only.** Only parts marked `data-inspect="Name"` are inspectable, all in the hero; buttons elsewhere are not. Add `data-inspect-plain` to show the name without the font. Spacing is measured inside the nearest `data-inspect-scope` (the hero).
@@ -180,7 +180,13 @@ Rules:
 
 ## Dark mode
 
-Not approved yet. The `.dark` block in `globals.css` holds shadcn's neutral defaults and nothing turns it on.
+"Graphite" (2027-01-02, after the Graphite screenshots in `public/images/Dashboard`). The `.dark` class on `<html>` switches it.
+- **Switching.** `lib/theme-script.ts` runs inline in the head before the first paint: a saved choice (`localStorage.theme`), or else the system setting. `lib/theme.ts` has `useTheme()` and `setTheme()`; other open tabs follow.
+- **How it works.** `.dark` flips the two base colours rather than renaming classes. `white` (`--paper`: cards, raised buttons) becomes the charcoal card `#232428`, and `brand-ink` (text, main buttons) becomes near-white `#F2F2F3`. So an ink button turns into a light pill with dark text, as in Graphite. Lime stays lime. The panel greys and the `shadow-dash-*` shadows (through `--dash-shadow-*`) have dark values.
+- **Keeping true ink.** Anything on a lime fill (`bg-brand-lime`, `bg-primary`), and an ink tile with a lime icon (`bg-brand-ink text-brand-lime`), keep the light ink and white automatically. Mark other areas that must stay ink with the `keep-light` utility: an ink surface with lime lines or dots on it (the project brief, the compare slider, the map, the "In build" notice, the chart callout), the dashboard rail and logo tiles, and lime highlight words whose lime is a separate layer (hero, Work, Contact).
+- **Scrims.** Dialog backdrops use `bg-scrim` (`#151515` in both themes), not `brand-ink`.
+- **About hero.** Its two halves swap: the designer half is dark and the build half light, so the split keeps its contrast.
+- Contrast on the card (`#232428`): text 13.9:1, body (`--muted-foreground` `#C4C5CA`) 9.0:1, captions (`--subtle-foreground` `#9A9CA2`) 5.6:1, and 5.2:1 on the inset grey.
 
 ## Redesign (2026-12-27 23:36)
 

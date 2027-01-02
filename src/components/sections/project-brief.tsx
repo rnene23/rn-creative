@@ -77,7 +77,7 @@ export function ProjectBrief({ className }: { className?: string }) {
         e.preventDefault();
         if (canNext && step < STEPS) go(step + 1);
       }}
-      className={cn("flex flex-col overflow-hidden rounded-card bg-brand-ink p-5 text-white shadow-dash-ink", className)}
+      className={cn("keep-light flex flex-col overflow-hidden rounded-card bg-brand-ink p-5 text-white shadow-dash-ink", className)}
     >
       <p className="text-caption text-white/60">
         Step {step} of {STEPS}

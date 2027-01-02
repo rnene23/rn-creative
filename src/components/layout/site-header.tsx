@@ -12,7 +12,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
  * capsules, lined up with the 1120px content column. The logo on the left, the nav in the middle as the reference's
  * segmented control (a grey track with a raised white pill on the current page), the theme toggle and the ink CTA on
  * the right. HeaderBar adds the entrance and a panel wash once the page scrolls.
- * The theme toggle is a placeholder: dark mode is not built yet.
+ * The theme toggle switches to the dark theme (Graphite) and back.
  */
 export function SiteHeader() {
   return (

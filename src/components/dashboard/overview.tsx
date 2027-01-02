@@ -57,7 +57,7 @@ function FillChart({ sections }: { sections: SectionFill[] }) {
                     ))}
                     {isFocus ? (
                       <span aria-hidden="true" className={cn("absolute bottom-full mb-2 flex flex-col", focusRight ? "right-0 items-end" : "left-0 items-start")}>
-                        <span className="flex items-center gap-1.5 rounded-full bg-brand-ink px-2 py-1 font-mono text-micro whitespace-nowrap text-white shadow-dash-ink">
+                        <span className="keep-light flex items-center gap-1.5 rounded-full bg-brand-ink px-2 py-1 font-mono text-micro whitespace-nowrap text-white shadow-dash-ink">
                           <span className="size-1.5 rounded-full bg-brand-lime" />
                           MOST TO FILL · {section.title.toUpperCase()}
                         </span>

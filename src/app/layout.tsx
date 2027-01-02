@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Google_Sans, Google_Sans_Code, Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
@@ -73,11 +74,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // Smooth scrolling is for in-page links; this tells Next to turn it off during page changes.
       data-scroll-behavior="smooth"
+      // The theme script adds .dark before React loads (lib/theme.ts), so the class differs from the server HTML.
+      suppressHydrationWarning
       className={cn(googleSans.variable, googleSansCode.variable, inter.variable, "font-sans antialiased")}
     >
       <head>
         {/* Inline in the head, so it runs as the HTML is read, on every load and reload. */}
         <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-svh flex-col">
         <a
