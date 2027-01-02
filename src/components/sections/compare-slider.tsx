@@ -137,8 +137,13 @@ export function CompareSlider({
   return (
     <div
       ref={frameRef}
-      style={{ aspectRatio: `${width} / ${height}` }}
-      className="keep-light relative cursor-ew-resize touch-pan-y overflow-hidden rounded-card bg-brand-ink select-none"
+      // The background follows the divider (2027-01-03): ink behind the dark wireframe, white behind the light design. The
+      // browser softens the rounded edges, and one ink background showed through as a thin black line around the design.
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        backgroundImage: `linear-gradient(to right, var(--color-brand-ink) ${position}%, var(--color-white) ${position}%)`,
+      }}
+      className="keep-light relative cursor-ew-resize touch-pan-y overflow-hidden rounded-card select-none"
       onPointerDown={(event) => {
         takeOver();
         dragging.current = true;

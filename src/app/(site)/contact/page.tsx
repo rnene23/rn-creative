@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { gmailLinkProps } from "@/lib/gmail";
 import { BriefcaseBusiness, Handshake, Mail, SendHorizontal, type LucideIcon } from "lucide-react";
 import { contact } from "@/content/contact";
 import { PageIntro } from "@/components/motion/page-intro";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
  * then three white cards in a row (For employers, For clients, Email); the location card
  * (details beside a zoomable map, option E of the map canvas) follows 24px below.
  * The For clients and For employers buttons open the Start a project and Request my resume dialogs (2027-01-02,
- * components/pages/contact-forms.tsx), which save to Supabase; the email card stays a mailto link.
+ * components/pages/contact-forms.tsx), which save to Supabase; the email card's links open a new email in Gmail in a new tab (lib/gmail.ts, 2027-01-03).
  */
 export default function ContactPage() {
   const { location, employers, clients, email } = contact;
@@ -74,6 +75,7 @@ export default function ContactPage() {
                   {email.body}
                   <a
                     href={email.href}
+                    {...gmailLinkProps}
                     className="mt-2 block w-fit font-mono text-ui font-medium break-all text-foreground underline underline-offset-2 outline-none focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     {email.address}
@@ -81,7 +83,7 @@ export default function ContactPage() {
                 </>
               }
             >
-              <ArrowLink href={email.cta.href} icon={SendHorizontal}>
+              <ArrowLink href={email.cta.href} {...gmailLinkProps} icon={SendHorizontal}>
                 {email.cta.label}
               </ArrowLink>
             </ContactCard>

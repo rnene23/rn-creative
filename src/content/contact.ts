@@ -1,8 +1,9 @@
+import { emailMeUrl } from "@/lib/gmail";
 import { siteConfig } from "@/config/site";
 import data from "@/content/data/contact.json";
 
-const mailto = (subject?: string) =>
-  `mailto:${siteConfig.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+// Email links open a new email in Gmail (lib/gmail.ts, 2027-01-03), not the mail app.
+const mailto = (subject?: string) => emailMeUrl(subject);
 
 /**
  * Contact page copy, laid out as public/images/Contact.jpg; the text is from the copy guide (2026-12-28) and lives in

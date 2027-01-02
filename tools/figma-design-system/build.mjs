@@ -13,6 +13,8 @@ const NAMES = [
   "circle-alert", "circle-check", "corner-down-left", "eye", "eye-off", "file-text", "folder", "folder-kanban",
   "folder-open", "globe", "grip-vertical", "house", "image", "layers", "layout-grid", "mail", "plus", "rotate-ccw",
   "search", "settings-2", "shapes", "sparkles", "trash-2", "user-round", "x", "moon", "sun",
+  // 2027-01-03: the inbox and the Contact dialogs.
+  "reply", "send", "external-link", "mail-open", "copy", "inbox", "arrow-left", "triangle-alert",
 ];
 
 const attrs = (o) => Object.entries(o).filter(([k]) => k !== "key").map(([k, v]) => `${k}="${String(v).replace(/"/g, "&quot;")}"`).join(" ");

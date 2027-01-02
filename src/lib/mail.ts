@@ -20,12 +20,27 @@ export function mailConfigured() {
 
 export type MailResult = { ok: true } | { ok: false; message: string };
 
-export async function sendMail({ to, subject, text, replyTo }: { to: string; subject: string; text: string; replyTo?: { name: string; address: string } }): Promise<MailResult> {
+export type MailAttachment = { filename: string; content: Buffer; contentType?: string };
+
+export async function sendMail({
+  to,
+  subject,
+  text,
+  replyTo,
+  attachments,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+  replyTo?: { name: string; address: string };
+  /** Inbox replies only (lib/inbox-actions.ts). */
+  attachments?: MailAttachment[];
+}): Promise<MailResult> {
   const pass = password();
   if (!pass) return { ok: false, message: "GMAIL_APP_PASSWORD is not set." };
   try {
     const transport = nodemailer.createTransport({ service: "gmail", auth: { user: siteConfig.email, pass } });
-    await transport.sendMail({ from: { name: siteConfig.name, address: siteConfig.email }, to, subject, text, replyTo });
+    await transport.sendMail({ from: { name: siteConfig.name, address: siteConfig.email }, to, subject, text, replyTo, attachments });
     return { ok: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : "The email could not be sent.";

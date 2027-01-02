@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Copy, ExternalLink, Inbox as InboxIcon, Mail, MailOpen, Reply, Search, Send, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Check, Copy, ExternalLink, Inbox as InboxIcon, Mail, MailOpen, Paperclip, Reply, Search, Send, Trash2, TriangleAlert, X } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
@@ -8,7 +8,7 @@ import { smooth, motionTokens } from "@/components/motion/tokens";
 import { inputClass } from "@/components/dashboard/editor/fields";
 import { Banner, Card, DashButton, Dot, MonoLabel, PageHeader, StatusPill } from "@/components/dashboard/ui";
 import { deleteMessages, logGmailReply, sendReply, setMessagesRead } from "@/lib/inbox-actions";
-import { REPLY_MAX, firstName, gmailComposeUrl, mailtoUrl, replySubject, replyText } from "@/lib/inbox-format";
+import { ATTACH_MAX_BYTES, REPLY_MAX, attachmentProblem, fileSize, firstName, gmailComposeUrl, mailtoUrl, replySubject, replyText } from "@/lib/inbox-format";
 import type { InboxMessage, InboxResult, MessageKind } from "@/lib/inbox";
 import { cn } from "@/lib/utils";
 
@@ -358,6 +358,16 @@ function MessageDetail({
                   <span suppressHydrationWarning>{fullDate.format(new Date(reply.createdAt))}</span>
                 </p>
                 <p className="mt-2 text-small leading-relaxed whitespace-pre-wrap text-brand-ink">{reply.body}</p>
+                {reply.attachments.length ? (
+                  <ul aria-label="Attachments" className="mt-3 flex flex-wrap gap-1.5">
+                    {reply.attachments.map((name, i) => (
+                      <li key={i} className="flex max-w-full items-center gap-1.5 rounded-full bg-dash-panel px-2.5 py-1 text-micro text-muted-foreground">
+                        <Paperclip aria-hidden="true" className="size-3 shrink-0" />
+                        <span className="truncate">{name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ol>
@@ -397,6 +407,7 @@ type ReplyStatus = { tone: "ok" | "bad"; text: string } | null;
  * Write a reply under the message. Send (with GMAIL_APP_PASSWORD set) emails it from your Gmail and saves it here;
  * Open in Gmail fills in a Gmail draft in a new tab and saves it here; the email app link opens the default mail
  * app and saves nothing. The box starts with "Hi <first name>," and their message is quoted under the reply.
+ * Attachments (Attach, or drop files on the box) go with Send only; their names are saved with the reply.
  */
 function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessage; canSend: boolean; textarea: React.RefObject<HTMLTextAreaElement | null> }) {
   const greeting = `Hi ${firstName(m.name)},\n\n`;
@@ -406,6 +417,20 @@ function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessag
   // page is refreshed here once a reply is saved, to show it under the message.
   const router = useRouter();
   const [pending, setPending] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [dropping, setDropping] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const addFiles = (list: FileList | null) => {
+    if (!list?.length || !canSend) return;
+    const key = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
+    setFiles((current) => {
+      const seen = new Set(current.map(key));
+      return [...current, ...Array.from(list).filter((f) => !seen.has(key(f)))];
+    });
+    setStatus(null);
+  };
+  const fileProblem = attachmentProblem(files);
+  const totalSize = files.reduce((sum, f) => sum + f.size, 0);
   const run = async (action: () => Promise<void>) => {
     setPending(true);
     try {
@@ -421,12 +446,17 @@ function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessag
   const full = replyText(m, body);
 
   const send = () => {
-    if (!written || pending) return;
+    if (!written || pending || fileProblem) return;
     setStatus(null);
+    const form = new FormData();
+    form.set("id", m.id);
+    form.set("body", body);
+    for (const file of files) form.append("files", file);
     void run(async () => {
-      const result = await sendReply(m.id, body);
+      const result = await sendReply(form);
       if (result.ok) {
         setBody(greeting);
+        setFiles([]);
         setStatus({ tone: "ok", text: result.note ?? `Sent to ${m.email}. It is in your Gmail Sent folder too.` });
         router.refresh();
       } else setStatus({ tone: "bad", text: result.message });
@@ -441,14 +471,31 @@ function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessag
       const result = await logGmailReply(m.id, body);
       if (result.ok) {
         setBody(greeting);
-        setStatus({ tone: "ok", text: "Opened in Gmail. Press Send there; a copy is saved here." });
+        setStatus({ tone: "ok", text: files.length ? "Opened in Gmail. Add the files there (a link cannot carry them), then press Send; a copy is saved here." : "Opened in Gmail. Press Send there; a copy is saved here." });
         router.refresh();
       } else setStatus({ tone: "bad", text: `Opened in Gmail, but the copy was not saved here: ${result.message}` });
     });
   };
 
   return (
-    <section aria-label={`Reply to ${m.name}`} className="mt-5 rounded-xl bg-dash-panel p-3">
+    <section
+      aria-label={`Reply to ${m.name}`}
+      className={cn("mt-5 rounded-xl bg-dash-panel p-3", dropping && "ring-2 ring-ring")}
+      onDragOver={(e) => {
+        if (!canSend || !e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        setDropping(true);
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false);
+      }}
+      onDrop={(e) => {
+        if (!canSend) return;
+        e.preventDefault();
+        setDropping(false);
+        addFiles(e.dataTransfer.files);
+      }}
+    >
       <label className="block">
         <span className="flex flex-wrap items-center justify-between gap-2 px-1">
           <MonoLabel>Reply</MonoLabel>
@@ -473,12 +520,38 @@ function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessag
       </label>
       {m.message ? <p className="mt-2 px-1 text-micro text-subtle-foreground">Their message is quoted under your reply.</p> : null}
 
+      {files.length ? (
+        <div className="mt-3 px-1">
+          <ul aria-label="Attachments" className="flex flex-wrap gap-1.5">
+            {files.map((file, i) => (
+              <li key={`${file.name}-${file.lastModified}-${i}`} className="flex max-w-full items-center gap-1.5 rounded-full bg-white py-1 pr-1 pl-2.5 text-micro text-brand-ink shadow-dash-raised">
+                <Paperclip aria-hidden="true" className="size-3 shrink-0 text-muted-foreground" />
+                <span className="truncate">{file.name}</span>
+                <span className="shrink-0 text-subtle-foreground">{fileSize(file.size)}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${file.name}`}
+                  disabled={pending}
+                  onClick={() => setFiles((current) => current.filter((_, j) => j !== i))}
+                  className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-dash-panel hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X aria-hidden="true" className="size-3" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className={cn("mt-1.5 text-micro", fileProblem ? "text-destructive" : "text-subtle-foreground")} aria-live="polite">
+            {fileProblem ?? `${files.length} ${files.length === 1 ? "file" : "files"} · ${fileSize(totalSize)} of ${fileSize(ATTACH_MAX_BYTES)}. Sent with Send only.`}
+          </p>
+        </div>
+      ) : null}
+
       <p aria-live="polite" className={cn("px-1 text-ui empty:hidden", status && "mt-3", status?.tone === "bad" ? "text-destructive" : "text-brand-ink")}>
         {status?.text ?? ""}
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <DashButton tone="ink" disabled={!canSend || !written || pending} onClick={send} title={canSend ? "Send (Ctrl Enter)" : undefined}>
+        <DashButton tone="ink" disabled={!canSend || !written || pending || Boolean(fileProblem)} onClick={send} title={canSend ? "Send (Ctrl Enter)" : undefined}>
           <Send className="size-4" />
           {pending ? "Sending..." : "Send"}
         </DashButton>
@@ -486,6 +559,21 @@ function ReplyComposer({ message: m, canSend, textarea }: { message: InboxMessag
           <ExternalLink className="size-4" />
           Open in Gmail
         </DashButton>
+        <DashButton tone="ghost" disabled={!canSend || pending} onClick={() => picker.current?.click()} title={canSend ? "Attach files (or drop them here)" : "Attachments need GMAIL_APP_PASSWORD"}>
+          <Paperclip className="size-4" />
+          Attach
+        </DashButton>
+        <input
+          ref={picker}
+          type="file"
+          multiple
+          hidden
+          tabIndex={-1}
+          onChange={(e) => {
+            addFiles(e.target.files);
+            e.target.value = "";
+          }}
+        />
         <a
           href={mailtoUrl(m.email, subject, full)}
           className="ml-auto rounded-sm px-1 text-ui text-muted-foreground underline-offset-2 outline-none hover:text-brand-ink hover:underline focus-visible:ring-2 focus-visible:ring-ring"

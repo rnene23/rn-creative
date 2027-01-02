@@ -13,6 +13,7 @@ import { EMAIL_MAX, NAME_MAX, ProjectBrief, isEmail } from "@/components/section
 import { Dot } from "@/components/dashboard/ui";
 import { formStyles } from "@/components/forms/form-styles";
 import { submitContact, type ContactInput } from "@/lib/contact-submit";
+import { emailMeUrl, gmailLinkProps } from "@/lib/gmail";
 import { cn } from "@/lib/utils";
 
 /*
@@ -36,8 +37,8 @@ const COMPANY_MAX = 200;
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const mailto = (subject: string, lines: string[]) =>
-  `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+// Opens a new email in Gmail (lib/gmail.ts, 2027-01-03); the links using it open in a new tab.
+const mailto = (subject: string, lines: string[]) => emailMeUrl(subject, lines.join("\n"));
 
 /** Sends through the server action (saves the row and emails the owner); false on any failure, the network included. */
 async function submit(input: ContactInput) {
@@ -183,7 +184,7 @@ function SendError({ text, fallback, href }: { text: string; fallback: string; h
   return (
     <p role="alert" className="text-small text-brand-ink">
       {text}{" "}
-      <a href={href} className={cn("rounded-sm underline underline-offset-3", focusRing)}>
+      <a href={href} {...gmailLinkProps} className={cn("rounded-sm underline underline-offset-3", focusRing)}>
         {fallback}
       </a>
     </p>
@@ -567,6 +568,7 @@ function PreferEmail() {
         </span>
         <a
           href={mailto(resume.subject, [])}
+          {...gmailLinkProps}
           className={cn("min-w-0 flex-1 rounded-sm text-small font-medium break-all underline-offset-3 hover:underline", focusRing)}
         >
           {siteConfig.email}
