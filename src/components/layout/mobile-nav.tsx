@@ -27,7 +27,7 @@ export function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger
-        className="smooth-chip grid size-10 place-items-center rounded-md bg-muted text-foreground outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring group-data-[tone=ink]/header:bg-white/10 group-data-[tone=ink]/header:text-white group-data-[tone=ink]/header:hover:bg-white/15 group-data-[tone=ink]/header:focus-visible:ring-white md:hidden"
+        className="smooth-chip grid size-10 place-items-center rounded-full bg-white text-foreground shadow-dash-raised outline-none focus-visible:ring-3 focus-visible:ring-ring md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" />
@@ -35,7 +35,7 @@ export function MobileNav() {
       {/* Glides in on the smooth curve (1.1s at 2x) and leaves faster (0.6s). */}
       <SheetContent
         side="right"
-        className="gap-0 bg-card p-6 pt-16 duration-1100 ease-smooth data-closed:duration-600 data-[side=right]:data-open:slide-in-from-right-full data-[side=right]:data-closed:slide-out-to-right-full"
+        className="gap-0 bg-dash-panel p-6 pt-16 duration-1100 ease-smooth data-closed:duration-600 data-[side=right]:data-open:slide-in-from-right-full data-[side=right]:data-closed:slide-out-to-right-full"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <nav aria-label="Main">
@@ -52,8 +52,8 @@ export function MobileNav() {
                     href={item.href}
                     aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
                     className={cn(
-                      "block rounded-md px-5 py-3 font-heading text-title outline-none focus-visible:ring-3 focus-visible:ring-ring",
-                      isCurrent(pathname, item.href) ? "bg-muted text-foreground" : "text-foreground",
+                      "block rounded-full px-5 py-3 font-heading text-title outline-none focus-visible:ring-3 focus-visible:ring-ring",
+                      isCurrent(pathname, item.href) ? "bg-white text-foreground shadow-dash-raised" : "text-foreground",
                     )}
                   >
                     {item.label}

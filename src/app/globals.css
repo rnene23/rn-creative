@@ -33,45 +33,45 @@
     /* Redesign (2026-12-27 23:36): 96px, cap height measured 68px. */
     --text-display: clamp(2.75rem, 1.45rem + 5.57vw, 6rem); /* 44px to 96px */
     --text-display--line-height: 1.15; /* 110px line pitch at 96px */
-    --text-display--letter-spacing: -0.02em; /* ~ */
-    --text-display--font-weight: 700; /* measured: stroke width matches bold */
+    --text-display--letter-spacing: -0.035em;
+    --text-display--font-weight: 500; /* Frost site (2027-01-02): medium, as the dashboard titles; was 700 */
 
     --text-hero: clamp(2.5rem, 1.45rem + 2.98vw, 4.5rem); /* 40px to 72px: the About hero's "building what I design." (redesign, cap height 51px) */
     --text-hero--line-height: 1.45; /* 104px at 72px, the lime block's height */
     --text-hero--letter-spacing: -0.02em;
-    --text-hero--font-weight: 700;
+    --text-hero--font-weight: 500;
 
     --text-heading: clamp(2.25rem, 1.73rem + 2.21vw, 3.5rem); /* 36px to 56px */
     --text-heading--line-height: 1.15; /* ~ */
-    --text-heading--letter-spacing: -0.02em; /* ~ */
-    --text-heading--font-weight: 700; /* measured: stroke width matches bold */
+    --text-heading--letter-spacing: -0.03em;
+    --text-heading--font-weight: 500;
 
     /* Big section titles ("My works", "Design services", process, "Have a project in mind?"), 96px in the redesign (cap height 68px). */
     --text-section: clamp(2.5rem, 1.27rem + 5.25vw, 6rem); /* 40px to 96px */
     --text-section--line-height: 1.2; /* ~ */
-    --text-section--letter-spacing: -0.02em; /* ~ */
-    --text-section--font-weight: 700;
+    --text-section--letter-spacing: -0.035em;
+    --text-section--font-weight: 500;
 
     --text-subheading: clamp(2rem, 1.59rem + 1.77vw, 3rem); /* 32px to 48px */
     --text-subheading--line-height: 1.25; /* 60px at 48px */
     --text-subheading--letter-spacing: -0.01em; /* ~ */
-    --text-subheading--font-weight: 700; /* measured: stroke width matches bold */
+    --text-subheading--font-weight: 500;
 
     /* The home case study title, 36px to 64px (Home.jpg, 2026-12-28 03:14: 45px cap height, 80px line pitch). */
     --text-feature: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
     --text-feature--line-height: 1.25;
     --text-feature--letter-spacing: -0.01em; /* ~ */
-    --text-feature--font-weight: 600; /* ~ lighter than the section titles */
+    --text-feature--font-weight: 500;
 
     /* Contact page: the location card title, 30px at every width (Contact.jpg, 20:30). */
     --text-panel: 1.875rem;
     --text-panel--line-height: 1.2; /* 36px */
     --text-panel--letter-spacing: -0.01em; /* ~ */
-    --text-panel--font-weight: 600; /* ~ */
+    --text-panel--font-weight: 500;
 
     --text-title: 1.5rem; /* 24px card titles */
     --text-title--line-height: 1.25;
-    --text-title--font-weight: 600; /* measured: stroke width matches semibold */
+    --text-title--font-weight: 500;
 
     --text-body: 1rem; /* 16px */
     --text-body--line-height: 1.5; /* 24px */
@@ -86,13 +86,48 @@
     --text-eyebrow--line-height: 1;
     --text-eyebrow--letter-spacing: 0.04em; /* ~ */
     --text-eyebrow--font-weight: 600; /* ~ */
+
+    /*
+     * Dashboard (/dashboard, dev only; 2027-01-02, after public/images/Dashboard). Smaller UI steps, a light page
+     * title and a large light figure for the overview.
+     */
+    --text-micro: 0.6875rem; /* 11px mono labels, column headers, breadcrumbs */
+    --text-micro--line-height: 1.3;
+    --text-micro--letter-spacing: 0.06em;
+    --text-ui: 0.8125rem; /* 13px nav items, table rows, buttons */
+    --text-ui--line-height: 1.35;
+    --text-dash-title: 2rem; /* 32px page titles */
+    --text-dash-title--line-height: 1.15;
+    --text-dash-title--letter-spacing: -0.02em;
+    --text-dash-title--font-weight: 500;
+    --text-stat: 4.5rem; /* 72px overview figure */
+    --text-stat--line-height: 1;
+    --text-stat--letter-spacing: -0.04em;
+    --text-stat--font-weight: 400;
+
+    /* Dashboard depth: surfaces are separated by soft shadows, not borders. */
+    --shadow-dash-card: var(--dash-shadow-card);
+    --shadow-dash-raised: var(--dash-shadow-raised);
+    --shadow-dash-ink: var(--dash-shadow-ink);
+    --shadow-dash-frame: var(--dash-shadow-frame);
+    --shadow-dash-track: var(--dash-shadow-track); /* the sunken track of a segmented control (Frost site) */
 }
 
 @theme inline {
     --font-heading: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+    --color-dash-frame: var(--dash-frame);
+    --color-dash-panel: var(--dash-panel);
+    --color-dash-inset: var(--dash-inset);
+    --color-dash-line: var(--dash-line);
+    --color-frost-line: var(--frost-line);
+    --color-signal-red: var(--signal-red);
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
+    --color-scrim: var(--scrim);
+    --color-split-design: var(--split-design);
+    --color-white: var(--paper); /* bg-white, text-white and ring-white follow the theme (Graphite, 2027-01-02) */
     --color-subtle-foreground: var(--subtle-foreground);
     --color-grid-line: var(--grid-line);
     --color-ink-band: var(--ink-band);
@@ -139,6 +174,8 @@
     --radius-2xl: 20px; /* the contact panel */
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-card: 20px; /* dashboard cards: rounded-card */
+    --radius-frame: 28px; /* the dashboard frame and rail capsules: rounded-frame */
 }
 
 /*
@@ -149,6 +186,7 @@
 :root {
     --brand-lime: #cbf402;
     --brand-ink: #151515;
+    --paper: #ffffff; /* what "white" means: cards and raised buttons (Graphite turns it charcoal) */
 
     --background: #f3f3f3; /* page (redesign, 2026-12-27 23:36) */
     --foreground: #151515; /* headings, 16.2:1 on page */
@@ -168,6 +206,21 @@
     --ink-raised: #232323; /* on ink: the header pill, the R on the contact panel */
     --ink-line: #1e1e1e; /* on ink: the band's grid lines (ink-grid) */
     --ink-mark: #2c2c2c; /* on ink: the quiet R on the home contact panel */
+    /* Dashboard greys (sampled from the Frost reference, cool and slightly blue). */
+    --dash-frame: #dcdce1; /* the app frame and the gaps between cards */
+    --dash-panel: #ebecef; /* the sidebar and main panels */
+    --dash-inset: #e0e1e6; /* search, filters, tracks, waiting cards */
+    --dash-line: #ececef; /* row separators on white cards */
+    --frost-line: #e6e7eb; /* the public site's band grid, on dash-frame (Frost site, 2027-01-02) */
+    /* Dashboard shadows: the shadow-dash-* utilities read these, so Graphite can replace them. */
+    --dash-shadow-card: 0 0 0 1px rgb(21 21 21 / 0.03), 0 1px 2px rgb(21 21 21 / 0.04), 0 10px 28px -14px rgb(21 21 21 / 0.14);
+    --dash-shadow-raised: 0 0 0 1px rgb(21 21 21 / 0.04), 0 1px 2px rgb(21 21 21 / 0.06), 0 6px 16px -8px rgb(21 21 21 / 0.2);
+    --dash-shadow-ink: 0 1px 2px rgb(21 21 21 / 0.2), 0 8px 18px -8px rgb(21 21 21 / 0.6);
+    --dash-shadow-frame: 0 0 0 1px rgb(21 21 21 / 0.04), 0 30px 80px -40px rgb(21 21 21 / 0.35);
+    --dash-shadow-track: inset 0 1px 2px rgb(21 21 21 / 0.06);
+    --scrim: #151515; /* behind open dialogs: ink in both themes */
+    --split-design: #dcdce1; /* About hero: the design half (dash-frame in light; Graphite lifts it) */
+    --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
     --destructive: oklch(0.577 0.245 27.325);
@@ -190,39 +243,71 @@
     --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* shadcn defaults, not used yet: dark mode is not approved. */
+/*
+ * Graphite: the dark theme (2027-01-02, after the Graphite screenshots in public/images/Dashboard). It is switched
+ * by the .dark class on <html> (the theme script in app/layout.tsx, and the theme toggles).
+ * It flips the two base colours instead of renaming every class: "white" (cards, raised buttons) becomes the
+ * charcoal card, and "ink" (text, the main buttons) becomes near-white. So an ink button turns into a light pill
+ * with dark text, as in the reference, and lime stays lime. Areas that must keep true ink and white keep the
+ * light values: anything on lime and an ink tile with a lime icon (the rules below), and areas marked keep-light.
+ * Contrast on the card (#232428): text 13.9:1, body 9.0:1, captions 5.6:1 (5.2:1 on the inset grey).
+ */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    color-scheme: dark;
+    --background: #0f0f11;
+    --foreground: #f2f2f3;
+    --brand-ink: #f2f2f3;
+    --paper: #232428;
+    --card: #232428;
+    --card-foreground: #f2f2f3;
+    --popover: #232428;
+    --popover-foreground: #f2f2f3;
+    --primary-foreground: #151515;
+    --secondary: #232428;
+    --secondary-foreground: #f2f2f3;
+    --muted: #2a2b2f;
+    --muted-foreground: #c4c5ca;
+    --subtle-foreground: #9a9ca2;
+    --grid-line: #1d1e21;
+    --ink-raised: #d9dadd; /* the hover of a main button, which is now light */
+    --split-design: #2a2b2f; /* About hero: the design half, a step lighter than the ink build half */
+    --dash-frame: #17181b;
+    --dash-panel: #1c1d20;
+    --dash-inset: #2a2b2f;
+    --dash-line: #2f3034;
+    --frost-line: #232428;
+    --accent: #2a2b2f;
+    --accent-foreground: #f2f2f3;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --border: #35363b;
+    --input: #35363b;
+    --dash-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+    --dash-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 16px -8px rgb(0 0 0 / 0.7);
+    --dash-shadow-ink: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 18px -8px rgb(0 0 0 / 0.8);
+    --dash-shadow-frame: 0 0 0 1px rgb(255 255 255 / 0.05), 0 30px 80px -40px rgb(0 0 0 / 0.9);
+    --dash-shadow-track: inset 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+/* The light theme's ink and white, for areas that keep them in Graphite. */
+@utility keep-light {
+    --brand-ink: #151515;
+    --paper: #ffffff;
+    --foreground: #151515;
+    --muted-foreground: #3b3b3b;
+    --subtle-foreground: #636363;
+    --ink-raised: #232323;
+    --border: #dadada;
+}
+.dark :is([class~="bg-brand-lime"], [class~="bg-primary"]),
+.dark [class~="bg-brand-ink"][class~="text-brand-lime"] {
+    --brand-ink: #151515;
+    --paper: #ffffff;
+    --foreground: #151515;
+    --ink-raised: #232323;
+}
+/* The lime highlight words take their colour from the heading, so set it here. */
+.dark :is([class~="bg-brand-lime"], [class~="bg-primary"]) {
+    color: #151515;
 }
 
 @layer base {
@@ -244,7 +329,7 @@
     @apply font-heading;
     }
 }
-/* Smooth in-page scrolling (section dots), only when motion is welcome. */
+/* Smooth in-page scrolling (links to a section), only when motion is welcome. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -598,14 +683,14 @@
  */
 /*
  * Outline text (home redesign, 2026-12-28 03:14): a thin stroke in the text colour and no fill, as in "that work." and "Creative services".
- * Semibold with a 1px hairline, as measured in the design (an 11px t stem at 96px). The stroke follows
+ * Medium weight with a 1.5px stroke (first a 1px hairline, as measured in the design; one weight since 2027-01-02). The stroke follows
  * currentColor, so the ghost fill typing (ghost-type.tsx) tints and then draws the outline.
  */
 @utility text-outline {
-  font-weight: 600;
+  font-weight: 500;
   -webkit-text-fill-color: transparent;
-  /* 1px by default; the home section titles set --outline-width to 1.5px (asked for 2026-12-28). */
-  -webkit-text-stroke: var(--outline-width, 1px) currentColor;
+  /* 1.5px for every outline title (2027-01-02, the user asked for one weight: the page titles were a thinner 1px). */
+  -webkit-text-stroke: var(--outline-width, 1.5px) currentColor;
 }
 
 /* The light page grid (Home.jpg, 2026-12-28 04:21: behind the case study): 175px columns centred on the
@@ -626,4 +711,32 @@
   background-size: 175px calc((100% - 2 * var(--grid-bleed, 0px)) / var(--grid-rows, 4));
   /* Centred tiles put the lines 87.5px either side of the middle, and half a row in from the top and bottom. */
   background-position: center;
+}
+
+/*
+ * Frost site (2027-01-02, after the dashboard): the bands that were ink are rounded dash-frame windows with a faint
+ * grid in --frost-line (175px columns, as ink-grid) that fades out towards the edges.
+ */
+@utility frost-grid {
+  background-image:
+    linear-gradient(to right, var(--frost-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--frost-line) 1px, transparent 1px);
+  background-size: 175px calc((100% - 2 * var(--grid-bleed, 0px)) / var(--grid-rows, 4));
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+
+/*
+ * The content column inside a Frost band (2027-01-02): the window is 8 to 12px in from the page's edges, so the usual
+ * 16px column left text about 4px from the window's edge on small and mid screens. This column keeps 24px (32px from
+ * 640px) of page margin, about 16 to 20px inside the window, and the 1120px content width on wide screens. The header
+ * uses it too, so its logo and CTA sit inside the window.
+ */
+@utility band-column {
+  margin-inline: auto;
+  width: calc(100% - 3rem);
+  max-width: var(--container-content);
+  @media (width >= 40rem) {
+    width: calc(100% - 4rem);
+  }
 }

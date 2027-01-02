@@ -116,20 +116,20 @@ function GridView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: num
           <ItemAction
             item={item}
             onOpen={() => onOpen(index)}
-            className="smooth-card smooth-press group flex h-full w-full flex-col rounded-lg bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+            className="smooth-card smooth-press group flex h-full w-full flex-col rounded-card bg-white p-2 pb-4 shadow-dash-card outline-none focus-visible:ring-3 focus-visible:ring-ring"
           >
-            <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-muted">
+            <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-dash-panel">
               <span className="absolute inset-0 block transition-transform duration-1600 ease-smooth group-hover:scale-105 motion-reduce:transition-none">
                 <ItemPicture item={item} />
               </span>
             </span>
             <span className="mt-4 flex items-center justify-between gap-4 px-1">
               <span className="min-w-0">
-                <span className="flex items-center gap-2 text-caption text-subtle-foreground tabular-nums">
+                <span className="flex items-center gap-2 font-mono text-micro text-subtle-foreground tabular-nums">
                   {number(index)}
                   {item.tag ? <Tag>{item.tag}</Tag> : null}
                 </span>
-                <span className="mt-1 block text-small font-semibold">{item.title}</span>
+                <span className="mt-1 block text-small font-medium">{item.title}</span>
               </span>
               <ItemIcon item={item} />
             </span>
@@ -142,27 +142,27 @@ function GridView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: num
 
 function ListView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: number) => void }) {
   return (
-    <ul className="overflow-hidden rounded-lg bg-card">
+    <ul className="overflow-hidden rounded-card bg-white shadow-dash-card">
       {items.map((item, index) => (
         <motion.li
           key={item.title}
           initial={{ opacity: 0, y: motionTokens.rise / 2 }}
           animate={{ opacity: 1, y: 0 }}
           transition={smooth(duration.reveal, index * stagger * 0.5)}
-          className="border-b border-border last:border-b-0"
+          className="border-b border-dash-line last:border-b-0"
         >
           <ItemAction
             item={item}
             onOpen={() => onOpen(index)}
-            className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 p-4 outline-none transition-colors duration-600 ease-smooth hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset md:grid-cols-[3rem_1fr_auto_auto] md:gap-6 md:px-6"
+            className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 p-4 outline-none transition-colors duration-600 ease-smooth hover:bg-dash-panel/60 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset md:grid-cols-[3rem_1fr_auto_auto] md:gap-6 md:px-6"
           >
-            <span className="hidden text-small text-subtle-foreground tabular-nums md:block">{number(index)}</span>
+            <span className="hidden font-mono text-micro text-subtle-foreground tabular-nums md:block">{number(index)}</span>
             {/* The thumbnail leads on small screens and trails on wide ones. */}
             <span className="relative block aspect-[4/3] w-20 overflow-hidden rounded-sm bg-muted md:order-last md:hidden">
               <ItemPicture item={item} padded={false} />
             </span>
             <span className="min-w-0">
-              <span className="block text-small font-semibold md:text-body">{item.title}</span>
+              <span className="block text-small font-medium md:text-body">{item.title}</span>
               {item.tag ? (
                 <span className="mt-1.5 block">
                   <Tag>{item.tag}</Tag>
@@ -223,7 +223,7 @@ function Viewer({ items, index, onIndex, onClose }: { items: GalleryItem[]; inde
         if (event.key === "ArrowLeft") step(-1);
         if (event.key === "ArrowRight") step(1);
       }}
-      className="m-auto max-h-none w-[calc(100%-2rem)] max-w-[72rem] overflow-visible bg-transparent p-0 backdrop:bg-brand-ink/85 backdrop:backdrop-blur-sm"
+      className="keep-light m-auto max-h-none w-[calc(100%-2rem)] max-w-[72rem] overflow-visible bg-transparent p-0 backdrop:bg-scrim/85 backdrop:backdrop-blur-sm"
     >
       {item ? (
         <div>
@@ -253,7 +253,7 @@ function Viewer({ items, index, onIndex, onClose }: { items: GalleryItem[]; inde
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={smooth(duration.button)}
-              className="relative mx-auto aspect-[4/3] w-[min(100%,calc((100dvh-10rem)*4/3))] overflow-hidden rounded-lg bg-muted"
+              className="relative mx-auto aspect-[4/3] w-[min(100%,calc((100dvh-10rem)*4/3))] overflow-hidden rounded-card bg-muted"
             >
               <ItemPicture item={item} priority />
             </motion.div>
@@ -308,7 +308,7 @@ export function ProjectGallery({ items, heading, headingId }: { items: GalleryIt
           </p>
         </div>
         <LayoutGroup id="gallery-view">
-          <div role="group" aria-label="Show as" className="flex rounded-lg bg-card p-1.5">
+          <div role="group" aria-label="Show as" className="flex rounded-full bg-dash-inset/85 p-1 shadow-dash-track">
             {views.map(({ id, label, Icon }) => {
               const active = id === view;
               return (
@@ -318,11 +318,11 @@ export function ProjectGallery({ items, heading, headingId }: { items: GalleryIt
                   aria-pressed={active}
                   onClick={() => setView(id)}
                   className={cn(
-                    "relative flex h-9 items-center gap-2 rounded-sm px-4 text-small outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
-                    active ? "text-white" : "text-foreground hover:bg-muted",
+                    "relative flex h-8 items-center gap-2 rounded-full px-4 text-ui font-medium outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
+                    active ? "text-brand-ink" : "text-subtle-foreground hover:text-brand-ink",
                   )}
                 >
-                  {active ? <motion.span layoutId="gallery-view" transition={smooth(duration.settle)} className="absolute inset-0 rounded-sm bg-brand-ink" /> : null}
+                  {active ? <motion.span layoutId="gallery-view" transition={smooth(duration.settle)} className="absolute inset-0 rounded-full bg-white shadow-dash-raised" /> : null}
                   <Icon className="relative size-4" aria-hidden="true" />
                   <span className="relative">{label}</span>
                 </button>

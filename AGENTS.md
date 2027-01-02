@@ -29,7 +29,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Do not reuse or change any code from the separate RN Designs project.
 - Do not add Supabase, authentication, analytics or email services.
 - Animation uses GSAP and Motion only (approved 2026-12-26). Do not add other animation libraries. See "Motion" in `docs/design-system.md`.
-- Do not enable dark mode. The light theme is the only approved theme, and `.dark` is unused.
+- Dark mode ("Graphite", requested 2027-01-02) is the `.dark` block in `globals.css`, switched by the theme toggles. Build colours with the tokens so both themes work; see "Dark mode" in `docs/design-system.md`.
 
 ### Design rules
 

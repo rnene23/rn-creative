@@ -68,15 +68,15 @@ function CaseSection({ id, title, children }: { id: string; title: string; child
 function CaseStudySkeleton() {
   return (
     <div aria-hidden="true">
-      <div className="-mt-header bg-ink-band pt-header pb-48">
+      <div className="mx-2 -mt-[calc(var(--spacing-header)-0.5rem)] rounded-frame bg-dash-frame pt-header pb-48 sm:mx-3">
         <div className="mx-auto flex w-[calc(100%-2rem)] max-w-content flex-col items-center pt-24">
-          <div className="h-4 w-48 rounded-full bg-white/10" />
-          <div className="mt-6 h-14 w-full max-w-[36rem] rounded-md bg-white/10 md:h-20" />
-          <div className="mt-6 h-5 w-full max-w-[28rem] rounded-full bg-white/10" />
-          <div className="mt-8 h-12 w-44 rounded-md bg-white/10" />
+          <div className="h-4 w-48 rounded-full bg-white/60" />
+          <div className="mt-6 h-14 w-full max-w-[36rem] rounded-full bg-white/60 md:h-20" />
+          <div className="mt-6 h-5 w-full max-w-[28rem] rounded-full bg-white/60" />
+          <div className="mt-8 h-12 w-44 rounded-full bg-white/60" />
         </div>
       </div>
-      <div className="mx-auto -mt-36 aspect-[4/3] w-[calc(100%-2rem)] max-w-[52rem] rounded-lg bg-muted" />
+      <div className="mx-auto -mt-36 aspect-[4/3] w-[calc(100%-2rem)] max-w-[52rem] rounded-card bg-white shadow-dash-frame" />
     </div>
   );
 }
@@ -115,28 +115,28 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
   return (
     <>
       <div className="relative isolate">
-        {/* The band starts at the top of the page, behind the header, which turns dark over it (data-header-ink). */}
-        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
-          <div className="ink-grid absolute inset-0 [--grid-rows:4]" />
+        {/* Frost site (2027-01-02): a rounded dash-frame window, reaching up behind the clear header. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
+          <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
-        <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-8">
+        <div className="band-column pt-8">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 rounded-sm text-small font-medium text-white/70 transition-[color,box-shadow] duration-600 ease-smooth outline-none hover:text-white focus-visible:ring-3 focus-visible:ring-ring"
+            className="group inline-flex items-center gap-2 rounded-sm text-small font-medium text-subtle-foreground transition-[color,box-shadow] duration-600 ease-smooth outline-none hover:text-brand-ink focus-visible:ring-3 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-4 transition-transform duration-700 ease-smooth group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             All work
           </Link>
         </div>
-        <PageIntro className="mx-auto flex w-[calc(100%-2rem)] max-w-content flex-col items-center pt-12 pb-44 text-center md:pt-16 md:pb-72">
-          <p data-intro-item data-intro-reveal className="flex items-center gap-2.5 text-eyebrow text-white uppercase">
-            <span className="size-1.5 rounded-full bg-brand-lime" aria-hidden="true" />
+        <PageIntro className="band-column flex flex-col items-center pt-12 pb-44 text-center md:pt-16 md:pb-72">
+          <p data-intro-item data-intro-reveal className="flex items-center gap-2 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
+            <span className="size-2 rounded-full bg-brand-lime ring-[1.5px] ring-brand-ink" aria-hidden="true" />
             {project.eyebrow}
           </p>
-          <h1 id="case-title" data-intro-title data-intro-reveal className="mt-6 max-w-[56rem] text-heading text-white">
+          <h1 id="case-title" data-intro-title data-intro-reveal className="mt-6 max-w-[56rem] text-heading text-brand-ink">
             {project.title}
           </h1>
-          <p data-intro-item data-intro-reveal className="mt-6 max-w-[40rem] text-body text-white/85">
+          <p data-intro-item data-intro-reveal className="mt-6 max-w-[40rem] text-body text-muted-foreground">
             {project.summary}
           </p>
           <div data-intro-item data-intro-reveal className="mt-8">
@@ -149,7 +149,7 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
 
       {/* The cover rises out of the band. */}
       <Reveal className="mx-auto -mt-36 w-[calc(100%-2rem)] max-w-[52rem] md:-mt-64">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-white shadow-dash-frame ring-8 ring-white">
           {project.image ? (
             <Image src={project.image.src} alt={project.image.alt} fill priority sizes="(min-width: 864px) 832px, 100vw" className="object-cover" />
           ) : null}
@@ -170,12 +170,13 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
                 const Icon = cardIcons[card.label] ?? Eye;
                 return (
                   <StaggerItem key={card.label}>
-                    <div className="flex gap-4 rounded-lg bg-card p-5">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-brand-ink text-brand-lime" aria-hidden="true">
-                        <Icon className="size-4.5" />
+                    <div className="flex gap-4 rounded-card bg-white p-5 shadow-dash-card">
+                      {/* Grey tiles, as the other Frost cards: ink is kept for the one highlighted item of an area. */}
+                      <span className="grid size-10 shrink-0 place-items-center rounded-tile bg-dash-panel text-brand-ink" aria-hidden="true">
+                        <Icon className="size-4.5" strokeWidth={1.6} />
                       </span>
                       <div>
-                        <h3 className="text-caption text-subtle-foreground">{card.label}</h3>
+                        <h3 className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{card.label}</h3>
                         <p className="mt-1 text-small font-medium">{card.value}</p>
                       </div>
                     </div>
@@ -203,17 +204,17 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
 
       {/* Next project or collection: one card with its cover, so the reader keeps going. */}
       <section aria-labelledby="next-title" className="mx-auto mt-28 w-[calc(100%-2rem)] max-w-content">
-        <p id="next-title" className="flex items-center gap-2.5 text-eyebrow uppercase">
-          <span className="size-1.5 rounded-full bg-brand-ink" aria-hidden="true" />
+        <p id="next-title" className="flex items-center gap-2 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
+          <span className="size-2 rounded-full bg-brand-ink" aria-hidden="true" />
           {nextLabel(next)}
         </p>
         <Reveal className="mt-6">
-          <HoverCard press className="rounded-lg bg-card">
+          <HoverCard press className="rounded-card bg-white shadow-dash-card">
             <Link
               href={`/work/${next.slug}`}
-              className="group grid items-center gap-6 rounded-lg p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring md:grid-cols-[2fr_3fr] md:gap-10"
+              className="group grid items-center gap-6 rounded-card p-2 outline-none focus-visible:ring-3 focus-visible:ring-ring md:grid-cols-[2fr_3fr] md:gap-10"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-dash-panel">
                 {next.image ? (
                   <Image
                     src={next.image.src}
@@ -224,15 +225,15 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
                   />
                 ) : null}
               </div>
-              <div className="flex items-start justify-between gap-6 md:pr-5">
+              <div className="flex items-start justify-between gap-6 p-3 md:pr-5">
                 <div>
-                  <p className="text-caption tracking-wide text-subtle-foreground uppercase">{next.category}</p>
+                  <p className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{next.category}</p>
                   <p className="mt-2 font-heading text-subheading">{next.title}</p>
                   <p className="mt-3 max-w-[28rem] text-small text-muted-foreground">{next.summary}</p>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime transition-[rotate,background-color,color] duration-900 ease-smooth group-hover:rotate-45 group-hover:bg-brand-lime group-hover:text-brand-ink motion-reduce:transition-none"
+                  className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime shadow-dash-ink transition-[rotate,background-color,color] duration-900 ease-smooth group-hover:rotate-45 group-hover:bg-brand-lime group-hover:text-brand-ink motion-reduce:transition-none"
                 >
                   <ArrowUpRight className="size-6" />
                 </span>

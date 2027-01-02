@@ -21,20 +21,21 @@ const socialIcons: Record<SocialPlatform, typeof IconBrandDribbble> = {
 
 const social: SocialLink[] = siteConfig.social;
 
-// White focus ring, for the ink footer.
 const linkStyles =
-  "rounded-sm outline-none transition-[color,box-shadow] duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-white";
+  "rounded-sm outline-none transition-[color,box-shadow] duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring";
 
-/** A small grey uppercase label over each column. */
+/** The dashboard's mono micro label over each column. */
 function ColumnLabel({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="text-caption tracking-wide text-white/50 uppercase">
+    <h2 id={id} className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
       {children}
     </h2>
   );
 }
 
 /**
+ * Frost site (2027-01-02): the footer is a dash-frame window holding a white card, as the dashboard's frame holds its
+ * panels, with mono column labels and ink text. Before it was the dark footer:
  * The dark footer (page redesign, 2026-12-28 16:09), an ink band the full width of the page with its contents in the
  * 1120px column. On the left: the logo, the tagline and a short summary. On the right, three columns: the pages, the
  * services, and the email, social icons and "Start a project". A hairline (white at 10%) runs above the bottom row,
@@ -43,15 +44,17 @@ function ColumnLabel({ id, children }: { id: string; children: React.ReactNode }
  */
 export function SiteFooter() {
   return (
-    <footer data-header-ink className="mt-section w-full bg-ink-band text-white">
-      <Reveal className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-6">
+    <footer className="mt-section w-full px-2 pb-2 sm:px-3 sm:pb-3">
+      <div className="rounded-frame bg-dash-frame p-2 shadow-dash-frame">
+      <div className="rounded-card bg-white shadow-dash-card">
+      <Reveal className="mx-auto w-[calc(100%-2rem)] max-w-content pt-14 pb-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
           <div>
-            <Link href="/" aria-label={`${siteConfig.name} home`} className={`${linkStyles} inline-block text-white`}>
+            <Link href="/" aria-label={`${siteConfig.name} home`} className={`${linkStyles} inline-block text-brand-ink`}>
               <Logo />
             </Link>
-            <p className="mt-6 font-heading text-panel">{siteConfig.tagline}</p>
-            <p className="mt-4 max-w-[22rem] text-small text-white/65">{siteConfig.summary}</p>
+            <p className="mt-6 font-heading text-panel text-brand-ink">{siteConfig.tagline}</p>
+            <p className="mt-4 max-w-[22rem] text-small text-subtle-foreground">{siteConfig.summary}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-[auto_auto_auto] sm:gap-x-16 lg:gap-x-14">
@@ -60,7 +63,7 @@ export function SiteFooter() {
               <ul className="mt-3 flex flex-col gap-2 text-small">
                 {siteConfig.nav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={`${linkStyles} smooth-underline text-small text-white`}>
+                    <Link href={item.href} className={`${linkStyles} smooth-underline text-small text-brand-ink`}>
                       {item.label}
                     </Link>
                   </li>
@@ -70,7 +73,7 @@ export function SiteFooter() {
 
             <section aria-labelledby="footer-services">
               <ColumnLabel id="footer-services">Services</ColumnLabel>
-              <ul className="mt-3 flex flex-col gap-2 text-small">
+              <ul className="mt-3 flex flex-col gap-2 text-small text-muted-foreground">
                 {services.items.map((item) => (
                   <li key={item.title}>{item.title}</li>
                 ))}
@@ -80,13 +83,13 @@ export function SiteFooter() {
             <section aria-labelledby="footer-contact" className="col-span-2 sm:col-span-1">
               {/* "Get in touch" (copy guide, 2026-12-28). */}
               <ColumnLabel id="footer-contact">Get in touch</ColumnLabel>
-              <a href={`mailto:${siteConfig.email}`} className={`${linkStyles} smooth-underline mt-3 inline-block text-small text-white`}>
+              <a href={`mailto:${siteConfig.email}`} className={`${linkStyles} smooth-underline mt-3 inline-block text-small text-brand-ink`}>
                 {siteConfig.email}
               </a>
               <ul aria-label="Social profiles" className="mt-2.5 flex items-center gap-3">
                 {social.map((link) => {
                   const Icon = socialIcons[link.platform];
-                  const icon = <Icon className="size-6" stroke={1.75} aria-hidden="true" />;
+                  const icon = <Icon className="size-5" stroke={1.75} aria-hidden="true" />;
                   return (
                     <li key={link.platform}>
                       {link.href ? (
@@ -95,7 +98,7 @@ export function SiteFooter() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${link.label} (opens in a new tab)`}
-                          className={`${linkStyles} smooth-chip block rounded-full text-white`}
+                          className={`${linkStyles} smooth-chip grid size-9 place-items-center rounded-full bg-dash-panel text-brand-ink`}
                         >
                           {icon}
                         </a>
@@ -105,7 +108,7 @@ export function SiteFooter() {
                           message={`My ${link.label} profile is coming soon.`}
                           aria-label={`${link.label}, coming soon`}
                           title={`${link.label}, coming soon`}
-                          className={`${linkStyles} smooth-chip block rounded-full text-white`}
+                          className={`${linkStyles} smooth-chip grid size-9 place-items-center rounded-full bg-dash-panel text-brand-ink`}
                         >
                           {icon}
                         </ComingSoonButton>
@@ -114,20 +117,22 @@ export function SiteFooter() {
                   );
                 })}
               </ul>
-              <ArrowLink href={siteConfig.cta.href} className="mt-5 focus-visible:ring-white focus-visible:ring-offset-ink-band">
+              <ArrowLink href={siteConfig.cta.href} className="mt-5">
                 {siteConfig.cta.label}
               </ArrowLink>
             </section>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-caption text-white/50 sm:flex-row sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-dash-line pt-6 font-mono text-micro text-subtle-foreground sm:flex-row sm:justify-between">
           <p>
             © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
           <p>{siteConfig.location}</p>
         </div>
       </Reveal>
+      </div>
+      </div>
     </footer>
   );
 }

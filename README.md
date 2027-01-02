@@ -59,14 +59,18 @@ Notes:
 ```
 src/
   app/                 Routes only (layout, pages, global CSS)
+    (site)/            The public pages, inside the header and footer
+    dashboard/         The content dashboard (dev only)
   components/
+    dashboard/         Dashboard frame, editors and overview
     layout/            Header, footer, page wrappers
     motion/            Animation helpers, tokens and GSAP scenes
     sections/          Home page sections
     ui/                shadcn/ui components
-  config/site.ts       Site name, description, navigation, CTA, social links
-  content/             Typed content: projects, services, process steps
-  lib/                 Helpers (cn)
+  config/site.ts       Site name, description, navigation, CTA, social links (from content/data/site.json)
+  content/             Typed content modules: projects, services, process steps
+    data/*.json        The copy itself, edited by the dashboard
+  lib/                 Helpers (cn); lib/dashboard: schemas, validation, file store, save action
   types/               Shared TypeScript types
 public/
   images/home.jpg      Full-page render of the approved home page design (reference)
@@ -81,9 +85,20 @@ docs/
 - **Themes:** light only for now. Dark mode is not approved yet.
 - **Motion:** one smooth curve and soft ink shadows across buttons, cards, links and page changes, at 2× the reference timings, with a subtle cursor drift on the hero slider and the case study. See "Smooth interaction" in the design system.
 
+## Content dashboard
+
+Run `npm run dev` and open [http://localhost:3000/dashboard](http://localhost:3000/dashboard) to edit the site's copy, pictures and settings in the browser.
+
+- **What it edits:** the five files in `src/content/data` (`site`, `home`, `about`, `contact`, `projects`). The `.ts` modules next to them add what JSON cannot hold (icons, links built from other settings) and keep the exports the pages use.
+- **Saving:** Save (or ⌘S / Ctrl S) checks the whole file against its schema (`src/lib/dashboard/schema.ts`) and writes it. The dev server then reloads the page that uses it. If the file changed on disk since you opened it (an edit in the code), the save is refused and asks you to reload.
+- **Going live:** a save changes files in this repo only. Commit and deploy as usual to publish.
+- **Pictures:** the image picker lists `public/images`. To add one, copy the file there and reload.
+- **Dev only:** in a production build every `/dashboard` route is a 404 and every save is refused (`src/lib/dashboard/guard.ts`). There is no login, because it never runs anywhere but this machine.
+- **Adding a field:** add it to the JSON, to the content module that reads it, and to the schema. The schema both draws the form and checks every save.
+
 ## Routes
 
-Routes: `/` (home), `/work` (filterable index), `/work/[slug]` (one case study template, prerendered for every project in `src/content/projects.ts`), `/about` and `/contact`. These are initial designs: facts not supplied yet show as dashed "[Add …]" labels.
+Routes: `/` (home), `/work` (filterable index), `/work/[slug]` (one case study template, prerendered for every project in `src/content/data/projects.json`), `/about` and `/contact`, all in `src/app/(site)`. `/dashboard` is the content dashboard (dev only). These are initial designs: facts not supplied yet show as dashed "[Add …]" labels.
 
 ## Status
 

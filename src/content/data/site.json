@@ -1,0 +1,48 @@
+{
+  "name": "RN Creative",
+  "description": "Portfolio of Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience, designing digital products, websites and visual communications.",
+  "tagline": "Design. Build. Deliver.",
+  "summary": "The personal design practice of Randy Nene, specialising in digital products, UX/UI design and visual communications.",
+  "location": "Metro Manila, Philippines · UTC+8",
+  "copyrightYear": 2026,
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Work",
+      "href": "/work"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "cta": {
+    "label": "Start a project",
+    "href": "/contact"
+  },
+  "email": "randy23nene@gmail.com",
+  "social": [
+    {
+      "platform": "dribbble",
+      "label": "Dribbble",
+      "href": null
+    },
+    {
+      "platform": "behance",
+      "label": "Behance",
+      "href": null
+    },
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "href": null
+    }
+  ]
+}

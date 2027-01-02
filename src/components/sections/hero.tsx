@@ -6,8 +6,6 @@ import { Drift } from "@/components/motion/drift";
 import { HeroMotion } from "@/components/motion/hero-motion";
 import { HeroParallax } from "@/components/motion/hero-parallax";
 
-// Focus ring that shows on the dark band.
-const inkFocus = "focus-visible:ring-white focus-visible:ring-offset-ink-band";
 
 /**
  * Italic word on a lime block, 1.2em tall (116px at 96px, as measured).
@@ -17,7 +15,7 @@ const inkFocus = "focus-visible:ring-white focus-visible:ring-offset-ink-band";
  */
 function Highlight({ children }: { children: React.ReactNode }) {
   return (
-    <em data-hero-highlight data-inspect="Highlight · lime block" className="relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
+    <em data-hero-highlight data-inspect="Highlight · lime block" className="keep-light relative isolate mx-[0.1em] inline-block px-[0.35em] leading-[1.15] text-brand-ink">
       {/* 1.2em tall, a little taller than the 1.15 line, as in the design. */}
       <span data-hero-block aria-hidden="true" className="absolute inset-x-0 -inset-y-[0.025em] -z-10 bg-brand-lime" />
       {children}
@@ -37,7 +35,7 @@ function OutlineTail({ text }: { text: string }) {
         char === "t" ? (
           <span key={index} className="relative">
             {char}
-            <span aria-hidden="true" className="absolute top-[0.443em] left-[0.113em] h-[0.106em] w-[0.111em] border border-white" />
+            <span aria-hidden="true" className="absolute top-[0.443em] left-[0.113em] h-[0.106em] w-[0.111em] border border-brand-ink" />
           </span>
         ) : (
           char
@@ -47,13 +45,13 @@ function OutlineTail({ text }: { text: string }) {
   );
 }
 
-/** Headline, intro and buttons, in white on the dark band. The headline, highlights and intro show in Inspect mode (motion/inspect-overlay.tsx); the buttons do not (removed 2026-12-27). */
+/** Headline, intro and buttons, in ink on the Frost band (2027-01-02; white on the dark band before). The headline, highlights and intro show in Inspect mode (motion/inspect-overlay.tsx); the buttons do not (removed 2026-12-27). */
 function HeroText() {
   const { title } = hero;
 
   return (
-    <div data-hero-lift-text className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-40">
-      <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-white">
+    <div data-hero-lift-text className="band-column pt-16 pb-10 text-center md:pt-40">
+      <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-brand-ink">
         <span className="md:block">
           {title.lead} <Highlight>{title.highlightOne}</Highlight>
         </span>{" "}
@@ -62,15 +60,15 @@ function HeroText() {
         </span>
       </h1>
 
-      <p data-hero-item data-hero-reveal data-inspect="Body" className="relative mx-auto mt-4 max-w-[50rem] text-body text-white/85">
+      <p data-hero-item data-hero-reveal data-inspect="Body" className="relative mx-auto mt-5 max-w-[50rem] text-body text-muted-foreground">
         {hero.intro}
       </p>
 
       <div data-hero-item data-hero-reveal className="relative mt-12 flex flex-wrap items-center justify-center gap-4 md:mt-17">
-        <PillLink href={hero.secondaryCta.href} tone="outline" size="lg" className={inkFocus}>
+        <PillLink href={hero.secondaryCta.href} tone="white" size="lg">
           {hero.secondaryCta.label}
         </PillLink>
-        <ArrowLink href={hero.primaryCta.href} size="lg" className={inkFocus}>
+        <ArrowLink href={hero.primaryCta.href} size="lg">
           {hero.primaryCta.label}
         </ArrowLink>
       </div>
@@ -79,11 +77,10 @@ function HeroText() {
 }
 
 /**
- * Dark hero (home.jpg, redesign 2026-12-27 23:36). An ink band runs from the
- * top of the page, behind the header, down past the buttons and 152px into
- * the slider frame (--hero-overlap, less on small screens). Its grid has 6
- * rows that divide the band evenly (ink-grid). The header turns dark while it is
- * over the band (data-header-ink, layout/header-bar.tsx).
+ * Frost site (2027-01-02): the band is a rounded dash-frame window, 8 to 12px in from the page's edges, as the
+ * dashboard's frame, with a faint frost-grid; the slider sits on a white card with the frame shadow. As in home.jpg
+ * (redesign 2026-12-27 23:36), the band runs from behind the header, past the buttons and 152px into the slider frame
+ * (--hero-overlap, less on small screens), and its grid has 6 rows that divide it evenly.
  */
 export function Hero() {
   return (
@@ -97,11 +94,11 @@ export function Hero() {
         <HeroParallax>
           <div className="relative pb-[calc(2.5rem+var(--hero-overlap))] md:pb-[calc(7.75rem+var(--hero-overlap))]">
             {/* The band starts at the top of the page (the header's 24 or 32px margin plus its 60px), so it also fills the space behind the header. */}
-            <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
               {/* Decorative grid: 175px columns, 6 rows. The wrapper reaches 24px past the band and drifts with
                   the cursor (HeroParallax); the grid itself drifts as the hero scrolls away (HeroMotion). */}
               <div data-hero-grid-drift className="absolute -inset-x-6 -top-6 -bottom-6">
-                <div data-hero-grid className="ink-grid absolute inset-0 [--grid-bleed:1.5rem] [--grid-rows:6]" />
+                <div data-hero-grid className="frost-grid absolute inset-0 [--grid-bleed:1.5rem] [--grid-rows:6]" />
               </div>
             </div>
 
@@ -110,11 +107,11 @@ export function Hero() {
 
           {/* Parallax lift (option D, 2026-12-30): on scroll this column rises faster than the text and its shadow blooms (HeroMotion). */}
           <div data-hero-lift-frame className="relative mx-auto -mt-(--hero-overlap) w-[calc(100%-2rem)] max-w-content text-center">
-            <div aria-hidden="true" data-hero-lift-shadow className="pointer-events-none absolute inset-0 rounded-xl opacity-0 shadow-soft-lg" />
+            <div aria-hidden="true" data-hero-lift-shadow className="pointer-events-none absolute inset-0 rounded-frame opacity-0 shadow-soft-lg" />
             <figure data-hero-item data-hero-reveal className="relative">
               {/* Cursor drift (subtle): the frame drifts with the mouse and the screens drift less, so they seem to sit deeper. */}
               <Drift>
-                <div data-depth="1" className="rounded-xl bg-card p-2 sm:p-3">
+                <div data-depth="1" className="rounded-frame bg-white p-2 shadow-dash-frame">
                   <div data-depth="-0.5">
                     <CompareSlider
                       label={hero.compare.label}

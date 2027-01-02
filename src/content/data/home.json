@@ -1,0 +1,260 @@
+{
+  "hero": {
+    "title": {
+      "lead": "Designing",
+      "highlightOne": "digital",
+      "highlightTwo": "experiences",
+      "tail": "that work."
+    },
+    "intro": "I'm Randy Nene, a multidisciplinary designer with 7 years of UX/UI experience. I design digital products, websites and visual communications, while expanding my skills in front-end development.",
+    "secondaryCta": {
+      "label": "Request my resume",
+      "href": "/contact"
+    },
+    "compare": {
+      "label": "Compare the low and high fidelity designs of the Recova dashboard",
+      "width": 2880,
+      "height": 1674,
+      "before": {
+        "src": "/images/recova-customers-wireframe.svg",
+        "alt": "Recova customers dashboard, low fidelity wireframe",
+        "name": "Low fidelity"
+      },
+      "after": {
+        "src": "/images/recova-customers-light-v2.jpg",
+        "alt": "Recova customers dashboard, high fidelity design",
+        "name": "High fidelity"
+      },
+      "notes": [
+        {
+          "label": "Sidebar navigation",
+          "x": 1.6,
+          "y": 40
+        },
+        {
+          "label": "KPI cards",
+          "x": 14.6,
+          "y": 12
+        },
+        {
+          "label": "Collection chart",
+          "x": 14.6,
+          "y": 31
+        },
+        {
+          "label": "Customer table",
+          "x": 14.6,
+          "y": 52
+        },
+        {
+          "label": "Trust chart",
+          "x": 47,
+          "y": 31
+        },
+        {
+          "label": "Collection schedule",
+          "x": 79.6,
+          "y": 12
+        },
+        {
+          "label": "Activity feed",
+          "x": 79.6,
+          "y": 52
+        }
+      ]
+    }
+  },
+  "works": {
+    "title": "Selected work",
+    "intro": "Explore a selection of my work across digital products, websites and graphic design.",
+    "cta": {
+      "label": "View all projects",
+      "href": "/work"
+    },
+    "covers": [
+      {
+        "title": "Mobile applications",
+        "category": "UX/UI Design",
+        "image": {
+          "src": "/images/Home/Cover/Mobile.jpg",
+          "alt": "Mobile app screens: a profile menu, a face photo upload, a progress dashboard, events and ship reports"
+        },
+        "project": "mobile-apps"
+      },
+      {
+        "title": "Scanner applications",
+        "category": "UX/UI Design",
+        "image": {
+          "src": "/images/Home/Cover/Scanner.jpg",
+          "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
+        },
+        "project": "identity-verification"
+      },
+      {
+        "title": "Web applications",
+        "category": "UX/UI Design",
+        "image": {
+          "src": "/images/Home/Cover/Web-based Systems.jpg",
+          "alt": "Web system dashboards: profile details, visitor statistics, a booking calendar and an employee list"
+        },
+        "project": "web-based-systems"
+      },
+      {
+        "title": "Public website",
+        "category": "UX/UI Design",
+        "image": {
+          "src": "/images/Home/Cover/Website.jpg",
+          "alt": "Website pages: a compliance home page, a football league page, self-service kiosks and match tickets"
+        },
+        "project": "website"
+      },
+      {
+        "title": "Design systems",
+        "category": "UX/UI Design",
+        "image": {
+          "src": "/images/Home/Cover/Design System.jpg",
+          "alt": "Design system sheets: colour scales, icons, avatars, buttons, a date picker, charts and typography"
+        },
+        "project": "design-system"
+      },
+      {
+        "title": "Web development",
+        "category": "Front-end Development",
+        "image": {
+          "src": "/images/Work/Project cover/Web development.jpg",
+          "alt": "The RN Creative website: the home page hero, and the About page in a browser window below it"
+        },
+        "project": "web-development"
+      }
+    ]
+  },
+  "services": {
+    "title": "Design services",
+    "homeTitle": "What I do",
+    "intro": "I work across different design disciplines, helping businesses and product teams develop and improve their digital experiences.",
+    "items": [
+      {
+        "title": "Product Design",
+        "body": "Designing digital products around user needs, business goals and product requirements.",
+        "icon": "Grid2x2Plus"
+      },
+      {
+        "title": "UX/UI Design",
+        "body": "Creating intuitive, visually considered interfaces for websites, mobile apps and web applications.",
+        "icon": "MonitorSmartphone"
+      },
+      {
+        "title": "Graphic Design",
+        "body": "Creating brand assets, marketing materials and visual content for digital and print.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Front-end Development",
+        "body": "Turning designs into responsive websites while expanding my development expertise.",
+        "icon": "CodeXml"
+      }
+    ]
+  },
+  "process": {
+    "title": "From concept to delivery",
+    "titleParts": {
+      "outline": "From concept to",
+      "highlight": "delivery"
+    },
+    "intro": "My approach adapts to each project's needs, from understanding the problem to preparing the final design for development or building a website.",
+    "items": [
+      {
+        "title": "Discover",
+        "body": "Understand the problem, project requirements and business objectives.",
+        "icon": "Search"
+      },
+      {
+        "title": "Research",
+        "body": "Explore user needs, market references and existing product experiences.",
+        "icon": "Telescope"
+      },
+      {
+        "title": "Plan",
+        "body": "Define requirements, organise content and map out key user flows.",
+        "icon": "Map"
+      },
+      {
+        "title": "Design",
+        "body": "Create wireframes, prototypes and detailed interfaces, refining them through feedback.",
+        "icon": "Palette"
+      },
+      {
+        "title": "Develop",
+        "body": "Collaborate with developers or build responsive websites, depending on the project.",
+        "icon": "CodeXml"
+      },
+      {
+        "title": "Deliver",
+        "body": "Finalise the work, review the details and prepare everything for handover or launch.",
+        "icon": "Rocket"
+      }
+    ]
+  },
+  "caseStudy": {
+    "eyebrow": "Featured case study",
+    "intro": "A closer look at the problem, my design process and the decisions behind the final experience.",
+    "title": "Scanner applications",
+    "category": "Product Design · UX/UI Design",
+    "body": "A digital identity verification experience designed to help users verify their identity and access regulated services.",
+    "project": "identity-verification",
+    "image": {
+      "src": "/images/Home/Cover/Scanner.jpg",
+      "alt": "Identity verification screens on handheld scanners: scanning a QR pass, capturing a face photo and a verified pass"
+    }
+  },
+  "contactCta": {
+    "title": {
+      "lead": "Let's work",
+      "rest": "together."
+    },
+    "body": "Whether you need design support for a project or are looking for a designer to join your team, I'd love to hear from you.",
+    "resume": {
+      "label": "Request my resume",
+      "href": "/contact"
+    },
+    "portrait": {
+      "src": "/images/randy-portrait.png",
+      "width": 1319,
+      "height": 1193
+    },
+    "brief": {
+      "services": {
+        "title": "What do you need help with?",
+        "hint": "Select the services you're interested in."
+      },
+      "timeline": {
+        "title": "When would you like to start?",
+        "hint": "A rough idea is fine.",
+        "options": [
+          "As soon as possible",
+          "1 to 3 weeks",
+          "1 to 3 months",
+          "Just exploring"
+        ]
+      },
+      "message": {
+        "title": "Message",
+        "hint": "Tell me a little about the project. This step is optional.",
+        "placeholder": "Enter your message..."
+      },
+      "review": {
+        "title": "Ready to send?",
+        "hint": "Your email app opens with this brief and message, addressed to",
+        "labels": {
+          "services": "Services",
+          "timeline": "Timeline",
+          "message": "Message"
+        },
+        "noMessage": "No message"
+      },
+      "send": "Send an email",
+      "next": "Continue",
+      "back": "Back"
+    }
+  }
+}

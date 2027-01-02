@@ -31,7 +31,7 @@ export function ProjectCard({ project, className, sizes = "(min-width: 690px) 55
   return (
     <motion.article
       whileHover="hover"
-      className={cn("group/card relative aspect-[349/276] w-[min(552px,80vw)] overflow-hidden rounded-lg bg-muted transition-shadow duration-800 ease-smooth hover:shadow-soft-lg", className)}
+      className={cn("group/card relative aspect-[349/276] w-[min(552px,80vw)] overflow-hidden rounded-card bg-dash-panel transition-shadow duration-800 ease-smooth hover:shadow-soft-lg", className)}
     >
       <motion.div
         className="absolute inset-0"
@@ -57,10 +57,10 @@ export function ProjectCard({ project, className, sizes = "(min-width: 690px) 55
         />
       ) : null}
       {caption && project.image ? (
-        <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between gap-3 rounded-md bg-white px-4 py-3 text-brand-ink opacity-0 transition-[opacity,translate] duration-600 ease-smooth group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-visible/link:translate-y-0 group-focus-visible/link:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 motion-reduce:transition-none">
+        <div className="absolute inset-x-2 bottom-2 flex translate-y-3 items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-dash-raised text-brand-ink opacity-0 transition-[opacity,translate] duration-600 ease-smooth group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-visible/link:translate-y-0 group-focus-visible/link:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 motion-reduce:transition-none">
           <div className="min-w-0">
-            <h3 className="truncate text-small font-semibold">{project.title}</h3>
-            <p className="truncate text-caption text-muted-foreground">{project.category}</p>
+            <h3 className="truncate text-small font-medium">{project.title}</h3>
+            <p className="mt-0.5 truncate font-mono text-micro tracking-[0.06em] text-subtle-foreground uppercase">{project.category}</p>
           </div>
           {/* Lime as a colour on ink. */}
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-ink text-brand-lime">
@@ -75,7 +75,7 @@ export function ProjectCard({ project, className, sizes = "(min-width: 690px) 55
             Image needed
           </span>
           <motion.div variants={{ hover: { y: -motionTokens.lift } }} transition={smooth(motionTokens.duration.card)}>
-            <p className="text-eyebrow text-subtle-foreground uppercase">{project.category}</p>
+            <p className="font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{project.category}</p>
             <h3 className="mt-2 text-title">{project.title}</h3>
           </motion.div>
         </div>

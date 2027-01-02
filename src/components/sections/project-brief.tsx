@@ -19,7 +19,7 @@ function Choice({ type, name, label, checked, onChange }: { type: "checkbox" | "
   return (
     <label
       className={cn(
-        "smooth-chip flex h-11 cursor-pointer items-center justify-center rounded-md border px-3 text-center text-small transition-colors duration-600 ease-smooth",
+        "smooth-chip flex h-11 cursor-pointer items-center justify-center rounded-full border px-3 text-center text-small transition-colors duration-600 ease-smooth",
         "has-focus-visible:ring-3 has-focus-visible:ring-white has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-brand-ink",
         checked ? "border-brand-lime bg-brand-lime text-brand-ink" : "border-white/25 text-white hover:border-white/60",
       )}
@@ -77,7 +77,7 @@ export function ProjectBrief({ className }: { className?: string }) {
         e.preventDefault();
         if (canNext && step < STEPS) go(step + 1);
       }}
-      className={cn("flex flex-col overflow-hidden rounded-lg bg-brand-ink p-5 text-white", className)}
+      className={cn("keep-light flex flex-col overflow-hidden rounded-card bg-brand-ink p-5 text-white shadow-dash-ink", className)}
     >
       <p className="text-caption text-white/60">
         Step {step} of {STEPS}
@@ -153,7 +153,7 @@ export function ProjectBrief({ className }: { className?: string }) {
               onChange={(e) => setMessage(e.target.value)}
               maxLength={1000}
               placeholder={brief.message.placeholder}
-              className="mt-5 min-h-32 flex-1 resize-none rounded-md border border-white/25 bg-transparent p-3 text-small text-white placeholder:text-white/40 placeholder:italic outline-none transition-colors duration-600 ease-smooth hover:border-white/60 focus-visible:border-white focus-visible:ring-3 focus-visible:ring-white/30"
+              className="mt-5 min-h-32 flex-1 resize-none rounded-xl border border-white/25 bg-transparent p-3 text-small text-white placeholder:text-white/40 placeholder:italic outline-none transition-colors duration-600 ease-smooth hover:border-white/60 focus-visible:border-white focus-visible:ring-3 focus-visible:ring-white/30"
             />
           ) : null}
 
@@ -170,7 +170,7 @@ export function ProjectBrief({ className }: { className?: string }) {
 
           <div className="mt-auto flex items-center justify-between gap-4 pt-6">
             {step > 1 ? (
-              <button type="button" onClick={() => go(step - 1)} className={cn("group/back inline-flex h-10 items-center gap-2 rounded-md px-2 text-small", focusRing)}>
+              <button type="button" onClick={() => go(step - 1)} className={cn("group/back inline-flex h-10 items-center gap-2 rounded-full px-2 text-small", focusRing)}>
                 <ArrowLeft className="size-4 transition-transform duration-600 ease-smooth group-hover/back:-translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
                 {brief.back}
               </button>
@@ -182,7 +182,7 @@ export function ProjectBrief({ className }: { className?: string }) {
                 type="submit"
                 disabled={!canNext}
                 className={cn(
-                  "group/next inline-flex h-10 items-center gap-2 rounded-md border border-white px-4 text-small transition-[opacity,background-color] duration-600 ease-smooth hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
+                  "group/next inline-flex h-10 items-center gap-2 rounded-full border border-white px-4 text-small transition-[opacity,background-color] duration-600 ease-smooth hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
                   focusRing,
                 )}
               >
@@ -190,7 +190,7 @@ export function ProjectBrief({ className }: { className?: string }) {
                 <ArrowRight className="size-4 transition-transform duration-600 ease-smooth group-hover/next:translate-x-0.5 group-disabled/next:translate-x-0 motion-reduce:transition-none" aria-hidden="true" />
               </button>
             ) : (
-              <a href={mailto} className={cn("smooth-btn smooth-sheen inline-flex h-11 items-center rounded-md bg-primary px-6 text-small font-semibold text-primary-foreground", focusRing)}>
+              <a href={mailto} className={cn("smooth-btn smooth-sheen inline-flex h-11 items-center rounded-full bg-primary px-6 text-small font-medium text-primary-foreground", focusRing)}>
                 {brief.send}
               </a>
             )}

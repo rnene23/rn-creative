@@ -1,0 +1,132 @@
+{
+  "title": {
+    "design": "Designer first",
+    "highlight": "building",
+    "build": "what I design."
+  },
+  "bio": {
+    "design": "I'm Randy Nene, a multidisciplinary designer based in the Philippines, with 7 years of experience in UX/UI design. I've worked with startups and international teams across different industries.",
+    "build": "I'm also developing my front-end skills to better understand how digital products are built and to turn my own website designs into working experiences."
+  },
+  "services": {
+    "title": "My expertise",
+    "intro": "My experience brings together product thinking, visual design and hands-on design delivery.",
+    "bodies": [
+      "I work with stakeholders and product teams to turn business requirements and user needs into digital product experiences.",
+      "I design user flows, wireframes, prototypes, interfaces and design systems for web and mobile products.",
+      "I support businesses and marketing teams with brand assets, campaign materials and visual communications.",
+      "I'm expanding my skills in responsive web development to bring my designs into functional websites."
+    ]
+  },
+  "process": {
+    "title": "How I work",
+    "intro": "I collaborate with stakeholders, product teams and developers throughout the design process, from early concepts to final delivery.",
+    "bodies": [
+      "Work with stakeholders to understand the problem, requirements and expected outcomes.",
+      "Review existing experiences, user needs and relevant industry patterns to inform design decisions.",
+      "Organise requirements, define user journeys and establish the direction of the design.",
+      "Develop concepts, wireframes, prototypes and high-fidelity designs, refining them through feedback.",
+      "Work with developers during implementation or build the website when it falls within my development scope.",
+      "Review the final details, prepare design documentation and support handover or launch."
+    ]
+  },
+  "experience": {
+    "title": "Work experience",
+    "intro": "My professional journey across full-time roles and contract projects.",
+    "from": 2018,
+    "to": 2026,
+    "jobs": [
+      {
+        "company": "Vipeso, Inc.",
+        "role": "UX/UI Designer",
+        "start": 2018,
+        "end": 2019,
+        "kind": "full-time"
+      },
+      {
+        "company": "Cloud Development Resources",
+        "role": "UX/UI Designer / Front-end Developer",
+        "start": 2019,
+        "end": 2021,
+        "kind": "contract"
+      },
+      {
+        "company": "Cloud Employee",
+        "role": "UX/UI Designer",
+        "start": 2021,
+        "end": null,
+        "kind": "full-time"
+      },
+      {
+        "company": "Diversified Robotics",
+        "role": "Senior UX/UI Designer",
+        "start": 2023,
+        "end": 2023,
+        "kind": "contract"
+      },
+      {
+        "company": "Financial Training Australia",
+        "role": "UX/UI Designer",
+        "start": 2023,
+        "end": null,
+        "kind": "contract"
+      }
+    ]
+  },
+  "tools": {
+    "title": {
+      "solid": "Tools &",
+      "outline": "technologies"
+    },
+    "intro": "The tools I use for design, development and day-to-day collaboration.",
+    "groups": [
+      {
+        "title": "Design",
+        "icon": "PenTool",
+        "body": "Interface design, prototyping, design systems and visual communications.",
+        "items": [
+          "Figma",
+          "Adobe XD",
+          "Photoshop",
+          "Illustrator",
+          "Balsamiq",
+          "Canva"
+        ]
+      },
+      {
+        "title": "Development",
+        "icon": "CodeXml",
+        "body": "Tools and technologies I use while building responsive websites and expanding my front-end skills.",
+        "items": [
+          "HTML",
+          "CSS",
+          "Tailwind CSS",
+          "Git",
+          "GitHub"
+        ]
+      },
+      {
+        "title": "AI-assisted workflow",
+        "icon": "Sparkles",
+        "body": "Supporting research, design exploration, prototyping and development.",
+        "items": [
+          "ChatGPT",
+          "Claude",
+          "Claude Code",
+          "Codex",
+          "Impeccable AI"
+        ]
+      },
+      {
+        "title": "Other tools",
+        "icon": "Shapes",
+        "body": "Additional tools for project collaboration and development.",
+        "items": [
+          "Jira",
+          "OutSystems",
+          "WordPress"
+        ]
+      }
+    ]
+  }
+}

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Google_Sans, Inter } from "next/font/google";
+import { Google_Sans, Google_Sans_Code, Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { InspectOverlay } from "@/components/motion/inspect-overlay";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { ComingSoonProvider } from "@/components/ui/coming-soon";
 import "./globals.css";
 
 // Headings and display text. Next has no fallback metrics for Google Sans,
@@ -18,6 +15,16 @@ const googleSans = Google_Sans({
   variable: "--font-google-sans",
   adjustFontFallback: false,
   fallback: ["system-ui", "arial"],
+});
+
+// The dashboard's system voice: breadcrumbs, labels, column headers, IDs and numbers (2027-01-02).
+const googleSansCode = Google_Sans_Code({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-google-sans-code",
+  // No fallback metrics for it either, as for Google Sans.
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "monospace"],
 });
 
 // Body text and UI.
@@ -67,11 +74,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // Smooth scrolling is for in-page links; this tells Next to turn it off during page changes.
       data-scroll-behavior="smooth"
-      className={cn(googleSans.variable, inter.variable, "font-sans antialiased")}
+      // The theme script adds .dark before React loads (lib/theme.ts), so the class differs from the server HTML.
+      suppressHydrationWarning
+      className={cn(googleSans.variable, googleSansCode.variable, inter.variable, "font-sans antialiased")}
     >
       <head>
         {/* Inline in the head, so it runs as the HTML is read, on every load and reload. */}
         <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-svh flex-col">
         <a
@@ -80,16 +90,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <ComingSoonProvider>
-            <SiteHeader />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
-            <InspectOverlay />
-          </ComingSoonProvider>
-        </MotionProvider>
+        {/* The site's header and footer are added by app/(site)/layout.tsx; the dashboard has its own frame. */}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

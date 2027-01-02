@@ -138,7 +138,7 @@ export function CompareSlider({
     <div
       ref={frameRef}
       style={{ aspectRatio: `${width} / ${height}` }}
-      className="relative cursor-ew-resize touch-pan-y overflow-hidden rounded-md bg-brand-ink select-none"
+      className="keep-light relative cursor-ew-resize touch-pan-y overflow-hidden rounded-card bg-brand-ink select-none"
       onPointerDown={(event) => {
         takeOver();
         dragging.current = true;
