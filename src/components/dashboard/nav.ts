@@ -1,4 +1,4 @@
-import { FolderKanban, House, LayoutGrid, Mail, Settings2, UserRound, type LucideIcon } from "lucide-react";
+import { FolderKanban, House, Inbox, LayoutGrid, Mail, Settings2, UserRound, type LucideIcon } from "lucide-react";
 
 export type DashNavItem = { id: string; label: string; href: string; icon: LucideIcon; group: "workspace" | "pages" };
 
@@ -6,6 +6,7 @@ export type DashNavItem = { id: string; label: string; href: string; icon: Lucid
 export const dashNav: DashNavItem[] = [
   { id: "overview", label: "Overview", href: "/dashboard", icon: LayoutGrid, group: "workspace" },
   { id: "projects", label: "Projects", href: "/dashboard/projects", icon: FolderKanban, group: "workspace" },
+  { id: "inbox", label: "Inbox", href: "/dashboard/inbox", icon: Inbox, group: "workspace" },
   { id: "home", label: "Home", href: "/dashboard/home", icon: House, group: "pages" },
   { id: "about", label: "About", href: "/dashboard/about", icon: UserRound, group: "pages" },
   { id: "contact", label: "Contact", href: "/dashboard/contact", icon: Mail, group: "pages" },

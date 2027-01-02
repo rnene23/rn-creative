@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 
 export type SidebarData = {
   projects: number;
+  /** Unread inbox messages; null when the inbox cannot be read (no secret key). */
+  unread: number | null;
   todos: number;
   notes: number;
   showWorkDetails: boolean;
@@ -55,6 +57,7 @@ export function Sidebar({ data }: { data: SidebarData }) {
   const counts: Record<string, { count?: number; lime?: boolean }> = {
     overview: { count: data?.todos, lime: Boolean(data?.todos) },
     projects: { count: data?.projects },
+    inbox: { count: data?.unread || undefined, lime: Boolean(data?.unread) },
   };
 
   return (

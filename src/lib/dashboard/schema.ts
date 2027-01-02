@@ -121,7 +121,7 @@ const site: DocumentSpec = {
           blank: { label: "", href: "/" },
           fields: [text("label", "Label"), text("href", "Link", { mono: true })],
         },
-        link("cta", "Main button", { wide: true, hint: "The lime button in the header, and the clients card on Contact." }),
+        link("cta", "Main button", { wide: true, hint: "The ink button in the header, menu, footer and project pages, and the For clients card on Contact. The link /contact#start-a-project opens the Start a project form." }),
       ],
     },
     {
@@ -309,9 +309,16 @@ const home: DocumentSpec = {
             {
               kind: "group",
               key: "message",
-              label: "Step 3 · Message",
+              label: "Step 3 · Your details",
               wide: true,
-              fields: [text("title", "Title"), text("hint", "Hint"), text("placeholder", "Placeholder", { wide: true })],
+              fields: [
+                text("title", "Title"),
+                text("hint", "Hint"),
+                { kind: "group", key: "name", label: "Name field", wide: true, fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+                { kind: "group", key: "email", label: "Email field", wide: true, fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+                text("messageLabel", "Message label"),
+                text("placeholder", "Message placeholder"),
+              ],
             },
             {
               kind: "group",
@@ -322,12 +329,32 @@ const home: DocumentSpec = {
                 text("title", "Title"),
                 text("noMessage", "No message"),
                 area("hint", "Hint"),
-                { kind: "group", key: "labels", label: "Labels", wide: true, fields: [text("services", "Services"), text("timeline", "Timeline"), text("message", "Message")] },
+                {
+                  kind: "group",
+                  key: "labels",
+                  label: "Labels",
+                  wide: true,
+                  fields: [text("name", "Name"), text("email", "Email"), text("services", "Services"), text("timeline", "Timeline"), text("message", "Message")],
+                },
               ],
             },
             text("send", "Send button"),
             text("next", "Next button"),
             text("back", "Back button"),
+            {
+              kind: "group",
+              key: "status",
+              label: "Sending states",
+              wide: true,
+              hint: "Shown after Send. On an error the answers stay and the fallback link opens the visitor's email app.",
+              fields: [
+                text("sending", "Sending button"),
+                text("fallback", "Fallback link"),
+                text("successTitle", "Success title", { wide: true }),
+                area("successBody", "Success text"),
+                area("error", "Error text"),
+              ],
+            },
           ],
         },
       ],
@@ -430,12 +457,27 @@ const about: DocumentSpec = {
   ],
 };
 
+/** A form's sending, success and error copy. */
+const status = (key: string): Field => ({
+  kind: "group",
+  key,
+  label: "Messages",
+  wide: true,
+  fields: [
+    text("sending", "Sending"),
+    text("successTitle", "Success title"),
+    area("successBody", "Success text"),
+    area("error", "Error"),
+    text("fallback", "Email link"),
+  ],
+});
+
 // ---------------------------------------------------------------- contact.json
 
 const contact: DocumentSpec = {
   key: "contact",
   title: "Contact",
-  description: "Intro, location and the three contact cards",
+  description: "Intro, location, the three contact cards and the two forms",
   href: "/contact",
   sections: [
     {
@@ -466,7 +508,7 @@ const contact: DocumentSpec = {
     {
       id: "cards",
       title: "Cards",
-      description: "Email links go to the public email in Settings.",
+      description: "For clients opens the Start a project form and For employers the Request my resume form (their copy is in Forms). The email card links to the public email in Settings.",
       fields: [
         {
           kind: "group",
@@ -476,7 +518,7 @@ const contact: DocumentSpec = {
           fields: [
             text("title", "Title"),
             area("body", "Text"),
-            { kind: "group", key: "cta", label: "Button", wide: true, fields: [text("label", "Label"), text("subject", "Email subject")] },
+            { kind: "group", key: "cta", label: "Button", wide: true, fields: [text("label", "Label"), text("subject", "Email subject", { hint: "Of the resume form's email link, and shown as its suggested subject." })] },
           ],
         },
         {
@@ -484,8 +526,8 @@ const contact: DocumentSpec = {
           key: "clients",
           label: "For clients",
           wide: true,
-          hint: "The button label is the main button in Settings.",
-          fields: [text("title", "Title"), text("subject", "Email subject"), area("body", "Text")],
+          hint: "The button label is the main button in Settings. Its email subject is in Forms, Start a project.",
+          fields: [text("title", "Title"), area("body", "Text")],
         },
         {
           kind: "group",
@@ -493,6 +535,60 @@ const contact: DocumentSpec = {
           label: "Email me directly",
           wide: true,
           fields: [text("title", "Title"), text("ctaLabel", "Button"), area("body", "Text")],
+        },
+      ],
+    },
+    {
+      id: "forms",
+      title: "Forms",
+      description: "The Start a project and Request my resume dialogs. Both save to Supabase and offer an email link if sending fails.",
+      fields: [
+        {
+          kind: "group",
+          key: "forms.project",
+          label: "Start a project",
+          wide: true,
+          fields: [
+            text("eyebrow", "Eyebrow"),
+            text("title", "Title"),
+            area("intro", "Intro"),
+            { kind: "group", key: "modes", label: "Switch", wide: true, fields: [text("quick", "Quick message"), text("steps", "Step by step")] },
+            { kind: "group", key: "name", label: "Name field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            { kind: "group", key: "email", label: "Email field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            {
+              kind: "group",
+              key: "type",
+              label: "Project type",
+              wide: true,
+              fields: [text("label", "Label"), text("placeholder", "Placeholder"), text("error", "When none is chosen"), { kind: "strings", key: "options", label: "Options", itemLabel: "option", wide: true }],
+            },
+            { kind: "group", key: "message", label: "Message field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            text("note", "Note under the message"),
+            text("send", "Send button"),
+            text("subject", "Email subject", { hint: "For the email link offered when sending fails." }),
+            status("status"),
+          ],
+        },
+        {
+          kind: "group",
+          key: "forms.resume",
+          label: "Request my resume",
+          wide: true,
+          hint: "The email subject is the one on the For employers button.",
+          fields: [
+            text("eyebrow", "Eyebrow"),
+            text("title", "Title"),
+            area("intro", "Intro"),
+            { kind: "group", key: "name", label: "Name field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            { kind: "group", key: "company", label: "Company field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            { kind: "group", key: "email", label: "Email field", fields: [text("label", "Label"), text("placeholder", "Placeholder")] },
+            text("send", "Send button"),
+            text("preferEmail", "Email box title"),
+            text("copy", "Copy button (screen readers)"),
+            text("copied", "Copied message"),
+            text("subjectNote", "Subject label"),
+            status("status"),
+          ],
         },
       ],
     },

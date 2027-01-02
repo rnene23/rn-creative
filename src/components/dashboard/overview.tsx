@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, CircleCheck, CornerDownLeft, Eye, EyeOff, FileText, GripVertical, Layers, Shapes } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleCheck, CornerDownLeft, Eye, EyeOff, FileText, GripVertical, Inbox, Layers, Shapes } from "lucide-react";
 import Link from "next/link";
 import { Banner, Card, CardHeader, CardLink, DashLink, Dot, InkKbd, MarkStrip, MonoLabel, PageHeader, StatusPill } from "@/components/dashboard/ui";
 import type { DashboardStats, SectionFill } from "@/lib/dashboard/stats";
+import type { InboxResult } from "@/lib/inbox";
 import { cn } from "@/lib/utils";
 
 const kindIcon = { "case-study": FileText, collection: Layers, work: Shapes } as const;
@@ -78,7 +79,63 @@ function FillChart({ sections }: { sections: SectionFill[] }) {
   );
 }
 
-export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
+const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+/** Today: the time; earlier: the day and month. */
+const sentAt = (iso: string) => {
+  const date = new Date(iso);
+  return date.toDateString() === new Date().toDateString() ? timeFormat.format(date) : dayFormat.format(date);
+};
+
+const inboxKind = { project: "Quick message", brief: "Project brief", resume: "Resume request" } as const;
+
+/** New enquiries (2027-01-03): the unread count and the latest three messages, each opening in the inbox. */
+function InboxCard({ inbox }: { inbox: InboxResult }) {
+  const unread = inbox.ok ? inbox.messages.filter((m) => !m.readAt).length : 0;
+  const latest = inbox.ok ? inbox.messages.slice(0, 3) : [];
+  return (
+    <Card className="mb-4">
+      <CardHeader
+        title="New enquiries"
+        count={inbox.ok ? unread : undefined}
+        countLime={unread > 0}
+        description={inbox.ok ? `${inbox.messages.length} in the inbox from the site's forms.` : undefined}
+        action={
+          <CardLink href="/dashboard/inbox">
+            Inbox
+            <ArrowRight className="size-3.5" />
+          </CardLink>
+        }
+      />
+      {!inbox.ok ? (
+        <Banner icon={<Inbox />}>{inbox.reason === "no-key" ? "Add SUPABASE_SECRET_KEY to .env.local to read the messages here." : inbox.message}</Banner>
+      ) : latest.length === 0 ? (
+        <p className="rounded-xl bg-dash-panel p-6 text-center text-ui text-muted-foreground">No messages yet.</p>
+      ) : (
+        <ul className="grid gap-2 md:grid-cols-3">
+          {latest.map((m) => (
+            <li key={m.id}>
+              <Link href={`/dashboard/inbox?m=${m.id}`} className="flex h-full flex-col gap-1 rounded-xl bg-dash-panel p-3.5 outline-none hover:bg-dash-inset focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="flex items-center gap-2">
+                  {m.readAt ? null : <Dot tone="ink" />}
+                  <span className={cn("min-w-0 flex-1 truncate text-ui text-brand-ink", !m.readAt && "font-semibold")}>{m.name}</span>
+                  <span className="font-mono text-micro text-subtle-foreground" suppressHydrationWarning>
+                    {sentAt(m.createdAt)}
+                  </span>
+                </span>
+                <span className="truncate text-micro text-muted-foreground">
+                  {inboxKind[m.kind]}
+                  {m.message ? ` · ${m.message}` : ""}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+export function Overview({ stats, now, inbox }: { stats: DashboardStats; now: Date; inbox: InboxResult }) {
   const total = stats.fields.filled + stats.fields.empty;
   const pct = total ? Math.round((stats.fields.filled / total) * 100) : 0;
   const [first, ...rest] = stats.todos;
@@ -177,6 +234,8 @@ export function Overview({ stats, now }: { stats: DashboardStats; now: Date }) {
             : `The ${stats.projects.length} project detail pages are hidden. The work cards open the Work page until you publish them.`}
         </Banner>
       </Card>
+
+      <InboxCard inbox={inbox} />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Card>

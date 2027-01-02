@@ -21,7 +21,8 @@ export const contact = {
   clients: {
     title: data.clients.title,
     body: data.clients.body,
-    cta: { label: siteConfig.cta.label, href: mailto(data.clients.subject) },
+    // The button opens the Start a project form (components/pages/contact-forms.tsx); it has no email link of its own.
+    cta: { label: siteConfig.cta.label },
   },
   email: {
     title: data.email.title,
@@ -29,5 +30,10 @@ export const contact = {
     address: siteConfig.email,
     href: mailto(),
     cta: { label: data.email.ctaLabel, href: mailto() },
+  },
+  // The Start a project and Request my resume dialogs (2027-01-02). The resume email uses the employers button's subject.
+  forms: {
+    project: data.forms.project,
+    resume: { ...data.forms.resume, subject: data.employers.cta.subject },
   },
 };

@@ -83,3 +83,25 @@ export function ArrowLink({ className, tone, size, arrow = "circle", icon: Icon 
     </Link>
   );
 }
+
+type ArrowButtonProps = Omit<React.ComponentProps<"button">, "children"> &
+  VariantProps<typeof arrowLinkVariants> & { icon?: LucideIcon; children: React.ReactNode };
+
+/** The ArrowLink look on a button (2027-01-02): the Contact cards' triggers for the Start a project and resume dialogs. */
+export function ArrowButton({ className, tone, size, icon: Icon = ArrowRight, type = "button", children, ...props }: ArrowButtonProps) {
+  return (
+    <button type={type} className={cn(arrowLinkVariants({ tone, size }), "cursor-pointer", className)} {...props}>
+      <RollLabel>{children}</RollLabel>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "grid place-items-center rounded-full transition-colors duration-600 ease-smooth",
+          circleTone[tone ?? "lime"],
+          circleSize[size ?? "sm"],
+        )}
+      >
+        <Icon className={cn("size-4", arrowMove)} />
+      </span>
+    </button>
+  );
+}

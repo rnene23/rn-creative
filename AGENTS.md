@@ -27,7 +27,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ### Off limits for now
 
 - Do not reuse or change any code from the separate RN Designs project.
-- Do not add Supabase, authentication, analytics or email services.
+- Supabase is approved (2027-01-02) for the site's forms only: the home project brief and the Contact dialogs (Start a project, Request my resume, `components/pages/contact-forms.tsx`). They send through the server action `submitContact` (`src/lib/contact-submit.ts`), which inserts into the `contact_messages` table (see `supabase/migrations`; `kind` tells them apart) with the publishable key. The dashboard inbox (approved 2027-01-03, `/dashboard/inbox`, `src/lib/inbox.ts`) reads, marks read and deletes those rows on the server with `SUPABASE_SECRET_KEY` from `.env.local`, under `npm run dev` only; never expose that key (no `NEXT_PUBLIC_` name, not set on Vercel). Do not use Supabase for anything else.
+- Do not add authentication, analytics or email services. One exception (approved 2027-01-03): email through the owner's own Gmail over SMTP (`nodemailer`, `src/lib/mail.ts`, `GMAIL_APP_PASSWORD`, server only) for two things: a notification to the owner when a site form is sent (live site too; the password is a server-only Vercel variable), and replies from the dashboard inbox (under `npm run dev` only; saved in `contact_replies`). Send nothing else by email.
 - Animation uses GSAP and Motion only (approved 2026-12-26). Do not add other animation libraries. See "Motion" in `docs/design-system.md`.
 - Dark mode ("Graphite", requested 2027-01-02) is the `.dark` block in `globals.css`, switched by the theme toggles. Build colours with the tokens so both themes work; see "Dark mode" in `docs/design-system.md`.
 

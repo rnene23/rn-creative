@@ -46,12 +46,14 @@ All versions are pinned exactly in `package.json`.
 | Scroll and timeline animation | gsap, @gsap/react | 3.15.1, 2.1.2 |
 | Component animation | motion | 15.0.3 |
 | Linting | ESLint with eslint-config-next | 9.39.5 |
+| Project brief storage | @supabase/supabase-js, supabase (CLI, dev) | 2.121.0, 3.8.0 |
 
 Notes:
 
 - **ESLint stays on 9.** `eslint-config-next` 16.5.3 includes plugins (react, jsx-a11y, import) that do not support ESLint 10 yet. Move to 10 once they do.
 - **TypeScript stays below 6.1.** `typescript-eslint` 8.77 supports TypeScript up to 6.0.x.
 - **`cacheComponents` and `partialPrefetching` are on** in `next.config.ts`. The Next.js docs say both become the default in the next major version.
+- **Supabase is for the project brief only** (approved 2027-01-02). `sections/project-brief.tsx` inserts each brief into `contact_messages` with the client in `src/lib/supabase.ts`. The columns and access rules are in `supabase/migrations`. Visitors may only insert, so the code never reads the table back. It needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, and in the Vercel Preview and Production settings. Without them, Send shows the error state and offers the email link.
 - **Class merging uses shadcn's `cn` package.** It replaces clsx + tailwind-merge. Import it from `@/lib/utils`.
 
 ## Project structure

@@ -90,7 +90,7 @@ export const caseStudy = {
 /**
  * "Have a project in mind?" (Home.jpg and the form reference, 2026-12-28 16:09): the title, copy and buttons on a
  * white card, beside a four-step brief on ink. The step hints are placeholder text in the design, so they are written
- * here. TODO: confirm them. The brief opens the visitor's email app (no email service is approved).
+ * here. TODO: confirm them. The brief saves to Supabase (contact_messages, approved 2027-01-02), with the email app as the fallback.
  */
 export const contactCta = {
   ...data.contactCta,
