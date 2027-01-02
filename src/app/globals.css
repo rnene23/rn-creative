@@ -681,3 +681,18 @@
   background-position: center;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
 }
+
+/*
+ * The content column inside a Frost band (2027-01-02): the window is 8 to 12px in from the page's edges, so the usual
+ * 16px column left text about 4px from the window's edge on small and mid screens. This column keeps 24px (32px from
+ * 640px) of page margin, about 16 to 20px inside the window, and the 1120px content width on wide screens. The header
+ * uses it too, so its logo and CTA sit inside the window.
+ */
+@utility band-column {
+  margin-inline: auto;
+  width: calc(100% - 3rem);
+  max-width: var(--container-content);
+  @media (width >= 40rem) {
+    width: calc(100% - 4rem);
+  }
+}

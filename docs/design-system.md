@@ -249,6 +249,8 @@ The public pages take on the dashboard's Frost look (public/images/Dashboard), f
 - **Surfaces.** The page is `bg-dash-panel`. The bands that were ink (home hero, Work, Contact, project pages) are
   rounded `bg-dash-frame` windows, 8 to 12px in from the edges, with a faint `frost-grid` (`--frost-line`). The About
   hero keeps its design/build split inside the same window. The footer is a frame holding a white card.
+- **Band column.** Content inside a band (and the header) uses `band-column`: 24px of page margin, 32px from 640px,
+  so it sits 16 to 20px inside the window on small and mid screens, and the 1120px content width on wide ones.
 - **Cards.** White, `rounded-card` (20px), `shadow-dash-card`, no borders. Icons sit on a 44px `rounded-tile`: grey
   (`bg-dash-panel`) with an ink icon, or ink with a lime icon for the one highlighted card.
 - **Header.** A clear bar with floating parts: the nav is a segmented control (`bg-dash-panel/95` track, white raised

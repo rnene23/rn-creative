@@ -19,8 +19,9 @@ const titleParts = [
 export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="mt-section scroll-mt-28">
-      {/* One line from lg up, as in the design: about 1,100px at 96px in the 1120px column. */}
-      <SectionHeading id="process-title" title={titleParts} intro={process.intro} className="lg:whitespace-nowrap" />
+      {/* The title on one line from lg up, as in the design: about 1,100px at 96px in the 1120px column. Only the title:
+          on the wrapper the intro inherited it and ran past the window between 1024 and ~1130px (fixed 2027-01-02). */}
+      <SectionHeading id="process-title" title={titleParts} intro={process.intro} className="lg:[&_h2]:whitespace-nowrap" />
       <StaggerList as="ol" className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {process.items.map((item) => (
           <StaggerItem key={item.title}>

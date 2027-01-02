@@ -18,7 +18,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full [view-transition-name:site-header]">
       <HeaderBar className="relative h-header">
-        <div className="mx-auto grid h-full w-[calc(100%-2rem)] max-w-content grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <div className="band-column grid h-full grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"
             aria-label={`${siteConfig.name} home`}

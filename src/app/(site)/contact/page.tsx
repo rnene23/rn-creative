@@ -30,7 +30,7 @@ export default function ContactPage() {
           <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
-        <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-32 text-center md:pt-23.25 md:pb-45">
+        <PageIntro className="band-column pt-16 pb-32 text-center md:pt-23.25 md:pb-45">
           <h1 id="contact-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             <span className="md:block">
               Let&apos;s{" "}

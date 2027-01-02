@@ -119,7 +119,7 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
           <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
-        <div className="mx-auto w-[calc(100%-2rem)] max-w-content pt-8">
+        <div className="band-column pt-8">
           <Link
             href="/work"
             className="group inline-flex items-center gap-2 rounded-sm text-small font-medium text-subtle-foreground transition-[color,box-shadow] duration-600 ease-smooth outline-none hover:text-brand-ink focus-visible:ring-3 focus-visible:ring-ring"
@@ -128,7 +128,7 @@ async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) 
             All work
           </Link>
         </div>
-        <PageIntro className="mx-auto flex w-[calc(100%-2rem)] max-w-content flex-col items-center pt-12 pb-44 text-center md:pt-16 md:pb-72">
+        <PageIntro className="band-column flex flex-col items-center pt-12 pb-44 text-center md:pt-16 md:pb-72">
           <p data-intro-item data-intro-reveal className="flex items-center gap-2 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
             <span className="size-2 rounded-full bg-brand-lime ring-[1.5px] ring-brand-ink" aria-hidden="true" />
             {project.eyebrow}

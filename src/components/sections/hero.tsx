@@ -50,7 +50,7 @@ function HeroText() {
   const { title } = hero;
 
   return (
-    <div data-hero-lift-text className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-10 text-center md:pt-40">
+    <div data-hero-lift-text className="band-column pt-16 pb-10 text-center md:pt-40">
       <h1 id="hero-title" data-hero-title data-hero-reveal data-inspect="Heading" className="relative text-display text-brand-ink">
         <span className="md:block">
           {title.lead} <Highlight>{title.highlightOne}</Highlight>

@@ -26,7 +26,7 @@ export default function WorkPage() {
           <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
-        <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-30 text-center md:pt-27.75 md:pb-43">
+        <PageIntro className="band-column pt-16 pb-30 text-center md:pt-27.75 md:pb-43">
           <h1 id="work-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             {/* "The work behind the design." (copy guide v2.0) in the Work.jpg treatment: a lime block on one word, the second line in outline. */}
             <span className="md:block">
