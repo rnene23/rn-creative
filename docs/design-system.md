@@ -116,7 +116,7 @@ The feel is modelled on tritally.com.au: one curve, soft ink shadows and slow, c
 
 - **One curve:** `cubic-bezier(.2,.7,.2,1)`. CSS: `ease-smooth` (`--ease-smooth`). Motion: `motionTokens.ease` or `smooth(duration, delay)`. GSAP: the `"smooth"` CustomEase (`motionTokens.gsapEase`), registered in `motion/gsap.ts`.
 - **Durations** (`motionTokens.duration`): press 0.2s, button 0.6s, card 0.8s, settle 1s, reveal 1.6s, intro 1.8s. Stagger 0.16s, rise 28px, card lift 4px.
-- **Outline text:** `text-outline` draws words as a thin stroke in the text colour with no fill, in semibold with a 1px hairline ("that work.", "Creative services", "From idea to", "project in mind?"). It works with the ghost fill typing.
+- **Outline text:** `text-outline` draws words as a thin stroke in the text colour with no fill, in medium weight with a 1.5px stroke, the same on every outline title (2027-01-02; page titles were 1px before) ("that work.", "Creative services", "From idea to", "project in mind?"). It works with the ghost fill typing.
 - **Shadows** are soft layered ink, never lime: `shadow-soft-lg` (cards, scrolled header), `shadow-btn-hover`, `shadow-chip`, `shadow-halo` (slider handle).
 - **CSS utilities** in `globals.css`:
   - `smooth-btn`: lifts 2px and the shadow blooms (0.6s). `smooth-sheen`: a light sweep across lime buttons (1.8s).

@@ -25,7 +25,7 @@ export function SectionHeading({ id, title, intro, align = "left", outline = fal
         className,
       )}
     >
-      <h2 id={id} className={cn("text-section", outline && "text-outline [--outline-width:1.5px]")}>
+      <h2 id={id} className={cn("text-section", outline && "text-outline")}>
         <GhostType text={title} />
       </h2>
       {intro ? (

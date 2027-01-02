@@ -9,7 +9,7 @@ import { StaggerItem, StaggerList } from "@/components/motion/reveal";
  * The title stays on one line from lg up. Six cards, 3 x 2, with outline icon tiles.
  */
 const titleParts = [
-  { text: process.titleParts.outline, className: "text-outline [--outline-width:1.5px]" },
+  { text: process.titleParts.outline, className: "text-outline" },
   {
     text: process.titleParts.highlight,
     className: "relative isolate inline-block bg-brand-lime px-[0.16em] leading-[1.15] text-brand-ink italic",

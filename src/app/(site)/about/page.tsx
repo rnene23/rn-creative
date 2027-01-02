@@ -223,7 +223,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="about-process" className={cn(column, "mt-24 md:mt-30")}>
         <Reveal>
-          <h2 id="about-process" className="text-right text-section text-outline [--outline-width:1.5px]">
+          <h2 id="about-process" className="text-right text-section text-outline">
             <GhostType text={process.title} />
           </h2>
           <p className="mt-5 ml-auto max-w-[36rem] text-right text-body text-muted-foreground">{process.intro}</p>
@@ -251,7 +251,7 @@ export default function AboutPage() {
             <GhostType
               text={[
                 { text: tools.title.solid },
-                { text: tools.title.outline, className: "text-outline italic [--outline-width:1.5px]" },
+                { text: tools.title.outline, className: "text-outline italic" },
               ]}
             />
           </h2>

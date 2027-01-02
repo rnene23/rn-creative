@@ -683,14 +683,14 @@
  */
 /*
  * Outline text (home redesign, 2026-12-28 03:14): a thin stroke in the text colour and no fill, as in "that work." and "Creative services".
- * Semibold with a 1px hairline, as measured in the design (an 11px t stem at 96px). The stroke follows
+ * Medium weight with a 1.5px stroke (first a 1px hairline, as measured in the design; one weight since 2027-01-02). The stroke follows
  * currentColor, so the ghost fill typing (ghost-type.tsx) tints and then draws the outline.
  */
 @utility text-outline {
   font-weight: 500;
   -webkit-text-fill-color: transparent;
-  /* 1px by default; the home section titles set --outline-width to 1.5px (asked for 2026-12-28). */
-  -webkit-text-stroke: var(--outline-width, 1px) currentColor;
+  /* 1.5px for every outline title (2027-01-02, the user asked for one weight: the page titles were a thinner 1px). */
+  -webkit-text-stroke: var(--outline-width, 1.5px) currentColor;
 }
 
 /* The light page grid (Home.jpg, 2026-12-28 04:21: behind the case study): 175px columns centred on the
