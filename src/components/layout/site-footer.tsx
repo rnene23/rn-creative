@@ -1,3 +1,4 @@
+import { emailMeUrl, gmailLinkProps } from "@/lib/gmail";
 import Link from "next/link";
 import { ComingSoonButton } from "@/components/ui/coming-soon";
 import {
@@ -83,7 +84,7 @@ export function SiteFooter() {
             <section aria-labelledby="footer-contact" className="col-span-2 sm:col-span-1">
               {/* "Get in touch" (copy guide, 2026-12-28). */}
               <ColumnLabel id="footer-contact">Get in touch</ColumnLabel>
-              <a href={`mailto:${siteConfig.email}`} className={`${linkStyles} smooth-underline mt-3 inline-block text-small text-brand-ink`}>
+              <a href={emailMeUrl()} {...gmailLinkProps} className={`${linkStyles} smooth-underline mt-3 inline-block text-small text-brand-ink`}>
                 {siteConfig.email}
               </a>
               <ul aria-label="Social profiles" className="mt-2.5 flex items-center gap-3">

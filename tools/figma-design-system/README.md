@@ -11,7 +11,21 @@ without the Figma MCP's call limit.
 3. Menu → **Plugins → Development → Import plugin from manifest…** and pick `tools/figma-design-system/manifest.json`.
 4. Menu → **Plugins → Development → RN Creative Design System**. It takes a few seconds and reports what it built.
 
-It refuses to run in a file that already has content or the design system, so it never overwrites work.
+In a blank file it builds everything. In a file it built before, it **updates** it instead: it adds only what's new
+(icons, text styles, and the pages or sections of new components and patterns) and leaves the existing components,
+their instances and your edits alone. Run it again after the code gains components. It refuses any other file that
+has content, so it never overwrites work.
+
+### Update a file built earlier
+
+1. Open the design system file in the Figma desktop app.
+2. Menu → **Plugins → Development → RN Creative Design System** (import the manifest again if Figma asks).
+3. It reports what it added, or "Already up to date". If a step fails, it removes only what it added.
+
+Added on 2027-01-03: Form button, Form field, Select menu, Reply composer, Segmented control, Message row, Reply,
+Confirm, Sent, Dialog and the Inbox preview pattern; 8 icons (reply, send, external-link, mail-open, copy, inbox,
+arrow-left, triangle-alert); 5 text styles (UI/Semibold, Body/Small medium, Body/Caption, Site/Title, Site/Panel
+title). The update also lets `status/bad` colour text, for the forms' error lines.
 
 ## What it builds
 
@@ -19,10 +33,10 @@ Organised like a design system, not a UI kit:
 
 - **Cover** and **Getting started**: how the file maps to the code, the themes and the rules.
 - **Foundations**: Colour, Typography, Spacing and radius, Elevation and Icons.
-- **Components**, grouped as Actions, Forms, Navigation, Data display, Status and labels, Feedback and Layout: 33
-  components from `src/components/dashboard`. Each has a documentation frame with its code source, variants, a
+- **Components**, grouped as Actions, Forms, Navigation, Data display, Status and labels, Feedback and Layout: 43
+  components from `src/components/dashboard` and the site's Contact dialogs (`src/components/pages/contact-forms.tsx`). Each has a documentation frame with its code source, variants, a
   properties table read from the component, do and don't, and examples in light and dark.
-- **Patterns**: the dashboard preview, put together from the components.
+- **Patterns**: the dashboard preview and the inbox preview, put together from the components.
 
 **Pages or Sections.** The plugin first tries one page per foundation and component, under separator pages
 (`——— Forms`). If the file allows only 3 pages (the Starter plan, drafts included), it uses the same frames as Sections

@@ -3,11 +3,11 @@
 import { useCallback, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { siteConfig } from "@/config/site";
 import { contactCta } from "@/content/home";
 import { motionTokens, smooth } from "@/components/motion/tokens";
 import { formStyles, type FormStyles, type FormTone } from "@/components/forms/form-styles";
 import { submitContact } from "@/lib/contact-submit";
+import { emailMeUrl, gmailLinkProps } from "@/lib/gmail";
 import { cn } from "@/lib/utils";
 
 const { brief } = contactCta;
@@ -45,7 +45,7 @@ function Choice({ s, type, name, label, checked, onChange }: { s: FormStyles; ty
  *
  * Send calls the server action submitContact (lib/contact-submit.ts, 2027-01-03), which saves the brief in the
  * Supabase table contact_messages and emails the owner. A ref stops double sends; a hidden field (rn_trap) catches
- * bots, which the server answers with success and nothing else. On an error the answers stay and the old mailto link is
+ * bots, which the server answers with success and nothing else. On an error the answers stay and the Gmail email link is
  * offered. The client is imported on Send, so a missing key or a network failure lands in the error state, not a crash.
  *
  * Each step slides in (Motion; only a fade with reduced motion), and focus moves to its title.
@@ -116,7 +116,7 @@ export function ProjectBrief({ className, tone = "ink" }: { className?: string; 
     "",
     message.trim() || brief.review.noMessage,
   ].join("\n");
-  const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = emailMeUrl(subject, body);
 
   const current = [brief.services, brief.timeline, brief.message, brief.review][step - 1];
   const isSending = status === "sending";
@@ -294,7 +294,7 @@ export function ProjectBrief({ className, tone = "ink" }: { className?: string; 
                 {status === "error" ? (
                   <p role="alert" className={cn("mt-4 text-small", s.text)}>
                     {brief.status.error}{" "}
-                    <a href={mailto} className={cn("rounded-sm underline underline-offset-3", s.focus)}>
+                    <a href={mailto} {...gmailLinkProps} className={cn("rounded-sm underline underline-offset-3", s.focus)}>
                       {brief.status.fallback}
                     </a>
                   </p>

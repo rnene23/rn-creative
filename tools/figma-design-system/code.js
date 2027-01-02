@@ -38,7 +38,15 @@ const ICONS = {
   "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>",
   "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
   "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>",
-  "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>"
+  "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
+  "reply": "<path d=\"M20 18v-2a4 4 0 0 0-4-4H4\"/><path d=\"m9 17-5-5 5-5\"/>",
+  "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\"/><path d=\"M20.7 3.3 9.34 14.66\"/>",
+  "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
+  "mail-open": "<path d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z\"/><path d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\"/>",
+  "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>",
+  "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>",
+  "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>",
+  "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>"
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -118,7 +126,7 @@ const SEMANTIC = [
   ["line/border", "frost/border", "graphite/border", ["STROKE_COLOR"], "--border", "Outline buttons, card links"],
   ["surface/ink-raised-keep", "ink/900", "ink/900", FILL, "--ink-raised", "Raised ink inside areas that stay ink in both themes (keep-light): the rail's current place"],
   ["text/on-ink-keep", "white", "white", ["TEXT_FILL", "STROKE_COLOR", "SHAPE_FILL"], "--paper", "Text and icons inside areas that stay ink in both themes: the rail, the chart tooltip"],
-  ["status/bad", "red/500", "red/500", [...FILL, "STROKE_COLOR"], "--signal-red", "Failure and missing: a dot, a single bar or an alert icon, never a fill"],
+  ["status/bad", "red/500", "red/500", [...FILL, "STROKE_COLOR", "TEXT_FILL"], "--signal-red", "Failure and missing: a dot, a single bar, an alert icon or a form's error line, never a fill"],
 ];
 
 const SPACING = [["spacing/0-5", 2, "0.5"], ["spacing/1", 4, "1"], ["spacing/1-5", 6, "1.5"], ["spacing/2", 8, "2"], ["spacing/2-5", 10, "2.5"],
@@ -203,6 +211,12 @@ const TEXT_STYLES = [
   ["key", "Mono/Key", "mono", 500, 11, 130, 0, false, "Kbd: font-mono text-micro font-medium tracking-normal"],
   ["badge", "Mono/Badge", "mono", 500, 11, 130, 6, false, "CountBadge: font-mono text-micro font-medium"],
   ["value", "Mono/Value", "mono", 400, 13, 135, 0, false, "Mono inputs: font-mono text-ui"],
+  // Added 2027-01-03: the inbox and the Contact dialogs.
+  ["uiBold", "UI/Semibold", "body", 600, 13, 135, 0, false, "text-ui font-semibold (unread names in the inbox)"],
+  ["smallMedium", "Body/Small medium", "body", 500, 14, 125, 0, false, "text-small font-medium (form buttons, the chosen option)"],
+  ["caption", "Body/Caption", "body", 400, 12, 140, 0, false, "text-caption (form errors and notes)"],
+  ["siteTitle", "Site/Title", "heading", 500, 24, 125, 0, false, "font-heading text-title (the Sent state)"],
+  ["panel", "Site/Panel title", "heading", 500, 30, 120, -1, false, "font-heading text-panel (dialog titles)"],
   ["display", "Docs/Display", "heading", 500, 56, 110, -3, false, "Documentation only"],
   ["docHeading", "Docs/Heading", "heading", 500, 24, 125, -1, false, "Documentation only"],
 ];
@@ -1724,10 +1738,463 @@ const DOCS = [
     dont: ["Don't use it as a button."],
     examples: async () => ["sparkles", "eye-off", "layers", "shapes"].map((n) => { const t = inst("Ink tile", null, { Icon: IC[n].id }); tint(t, "surface/lime"); return t; }) },
 ];
+// ---------------------------------------------------------------------------------------------------------------------
+// Added 2027-01-03: the dashboard inbox (src/components/dashboard/inbox/inbox-view.tsx) and the Contact dialogs'
+// form parts (src/components/pages/contact-forms.tsx, src/components/forms/form-styles.ts card tone,
+// src/components/ui/dialog.tsx, select.tsx). A file built before then gets them with the plugin's update mode.
+// ---------------------------------------------------------------------------------------------------------------------
+
+async function buildSegment(page) {
+  const variants = [];
+  for (const state of ["On", "Off"]) {
+    const on = state === "On";
+    const c = component(`State=${state}`, "HORIZONTAL", { gap: 4, px: 6, align: "CENTER", justify: "CENTER", h: 32 });
+    round(c, "full");
+    if (on) { fill(c, "surface/paper"); await effect(c, "raised"); }
+    add(c, await text("All", "ui", on ? "text/primary" : "text/caption"), await text("12", "path", "text/caption", "Count"));
+    page.appendChild(c);
+    variants.push(c);
+  }
+  const set = combine("Segment", variants, page, 2, "One option of a segmented control (inbox filters, the Contact dialog's Quick message / Step by step). On is the raised white pill, which slides between options in code.");
+  addTextProp(set, "Label", "All");
+  addBoolProp(set, "Show count", true, "Count");
+  addTextProp(set, "Count", "12", "Count");
+}
+
+async function buildSegmentedControl(page) {
+  await buildSegment(page);
+  const c = component("Segmented control", "HORIZONTAL", { px: 4, py: 4, align: "CENTER", w: 330 });
+  round(c, "full");
+  fill(c, "surface/inset", 0.85);
+  await effect(c, "track");
+  const options = [["On", "All", "12"], ["Off", "Unread", "3"], ["Off", "Projects", "8"], ["Off", "Resume", "4"]];
+  for (const [state, label, count] of options) {
+    const s = inst("Segment", `State=${state}`, { Label: label, Count: count });
+    s.name = label;
+    c.appendChild(s);
+    s.layoutSizingHorizontal = "FILL";
+    s.isExposedInstance = true;
+  }
+  page.appendChild(c);
+  c.description = "The inbox filters (inbox-view.tsx) and the Start a project dialog's two modes: a grey track (dash-inset/85, the track shadow) with equal options. Set each option's State, Label and Count.";
+  SETS["Segmented control"] = c;
+}
+
+async function buildMessageRow(page) {
+  const variants = [];
+  for (const state of ["Default", "Current"]) {
+    for (const status of ["Unread", "Read"]) {
+      const unread = status === "Unread";
+      const c = component(`State=${state}, Status=${status}`, "VERTICAL", { gap: 2, px: 12, py: 10, w: 330 });
+      c.layoutSizingVertical = "HUG";
+      round(c, "xl");
+      if (state === "Current") fill(c, "surface/panel");
+      const top = frame("Top", "HORIZONTAL", { gap: 10, align: "CENTER" });
+      const mark = unread ? dotShape("Ink", 8) : frame("Dot", null, { w: 8, h: 8 });
+      mark.name = "Dot";
+      const name = await text("Alex Morgan", unread ? "uiBold" : "ui", "text/primary", "Name");
+      const meta = frame("Meta", "HORIZONTAL", { gap: 6, align: "CENTER" });
+      const replied = icon("reply", "text/caption", 12);
+      replied.name = "Replied";
+      add(meta, replied, await text("09:41", "path", "text/caption", "Time"));
+      add(top, mark, name, meta);
+      name.layoutSizingHorizontal = "FILL";
+      name.textAutoResize = "HEIGHT";
+      const bottom = frame("Bottom", "HORIZONTAL", { pl: 18 });
+      const preview = await text("New project · Northwind · A dashboard for our sales team", "micro", "text/body", "Preview");
+      bottom.appendChild(preview);
+      add(c, top, bottom);
+      top.layoutSizingHorizontal = "FILL";
+      bottom.layoutSizingHorizontal = "FILL";
+      fillWidth(preview);
+      // One line, cut with an ellipsis, as the code's truncate.
+      for (const t of [name, preview]) { t.textTruncation = "ENDING"; t.maxLines = 1; }
+      page.appendChild(c);
+      variants.push(c);
+    }
+  }
+  const set = combine("Message row", variants, page, 2,
+    "A message in the inbox list (inbox-view.tsx): an ink dot and a semibold name when unread, the time in mono, a reply icon once you've replied, then the form, the company and a preview. Current sits on dash-panel.");
+  addTextProp(set, "Name", "Alex Morgan", "Name");
+  addTextProp(set, "Time", "09:41", "Time");
+  addTextProp(set, "Preview", "New project · Northwind · A dashboard for our sales team", "Preview");
+  addBoolProp(set, "Replied", false, "Replied");
+}
+
+async function buildReply(page) {
+  const variants = [];
+  for (const method of ["Email", "Gmail"]) {
+    const c = component(`Method=${method}`, "VERTICAL", { gap: 8, px: 16, py: 16, w: 420 });
+    c.layoutSizingVertical = "HUG";
+    round(c, "xl");
+    stroke(c, "line/border", 1, "INSIDE");
+    const head = frame("Head", "HORIZONTAL", { gap: 8, align: "CENTER", justify: "SPACE_BETWEEN" });
+    const how = frame("Method", "HORIZONTAL", { gap: 6, align: "CENTER" });
+    add(how, icon(method === "Email" ? "send" : "external-link", "text/caption", 12), await text(method === "Email" ? "Sent from the inbox" : "Opened in Gmail", "label", "text/caption", "Method"));
+    add(head, how, await text("3 Jan 2027, 09:41", "path", "text/caption", "Date"));
+    const body = await text("Hi Alex,\n\nThanks for the brief. I'm free from February; shall we talk on Thursday?", "small", "text/primary", "Body");
+    add(c, head, body);
+    head.layoutSizingHorizontal = "FILL";
+    fillWidth(body);
+    page.appendChild(c);
+    variants.push(c);
+  }
+  const set = combine("Reply", variants, page, 2, "A reply you sent, under the message (inbox-view.tsx, contact_replies): outlined, indented 24px in the thread, with how it went out and when.");
+  addTextProp(set, "Date", "3 Jan 2027, 09:41", "Date");
+  addTextProp(set, "Body", "Hi Alex,\n\nThanks for the brief. I'm free from February; shall we talk on Thursday?", "Body");
+}
+
+async function buildReplyComposer(page) {
+  const c = component("Reply composer", "VERTICAL", { gap: 8, px: 12, py: 12, w: 560 });
+  c.layoutSizingVertical = "HUG";
+  round(c, "xl");
+  fill(c, "surface/panel");
+  const head = frame("Head", "HORIZONTAL", { gap: 8, px: 4, align: "CENTER", justify: "SPACE_BETWEEN" });
+  const label = inst("Mono label", null, { Label: "Reply" });
+  add(head, label, await text("To alex@company.com · Re: New project", "micro", "text/caption", "To"));
+  const box = frame("Field", "VERTICAL", { px: 12, py: 12, h: 136 });
+  round(box, "lg");
+  fill(box, "surface/paper");
+  await effect(box, "raised");
+  const body = await text("Hi Alex,\n\nThanks for the brief. I'm free from February; shall we talk on Thursday?", "small", "text/primary", "Body");
+  box.appendChild(body);
+  const note = await text("Their message is quoted under your reply.", "micro", "text/caption", "Note");
+  const actions = frame("Actions", "HORIZONTAL", { gap: 8, align: "CENTER" });
+  const spacer = frame("Spacer", null, { w: 8, h: 8 });
+  add(actions, btn("Ink", "Send", "send"), btn("White", "Open in Gmail", "external-link"), spacer, await text("Email app", "uiReg", "text/body", "Email app"));
+  spacer.layoutGrow = 1;
+  add(c, head, box, note, actions);
+  for (const n of [head, box, actions]) n.layoutSizingHorizontal = "FILL";
+  fillWidth(body);
+  fillWidth(note);
+  page.appendChild(c);
+  c.description = "Reply under a message (inbox-view.tsx): the box starts with \"Hi <first name>,\". Send (Ctrl Enter) emails it from your Gmail; Open in Gmail fills in a Gmail draft; both save it as a Reply. Email app opens the mail app and saves nothing. Send is disabled until GMAIL_APP_PASSWORD is set.";
+  addTextProp(c, "To", "To alex@company.com · Re: New project", "To");
+  addTextProp(c, "Body", "Hi Alex,\n\nThanks for the brief. I'm free from February; shall we talk on Thursday?", "Body");
+  addBoolProp(c, "Show note", true, "Note");
+  SETS["Reply composer"] = c;
+}
+
+async function buildFormField(page) {
+  const variants = [];
+  const values = { Text: "Alex Morgan", Select: "Select a project type", Textarea: "Goals, timeline, budget range..." };
+  for (const state of ["Default", "Focus", "Error"]) {
+    for (const type of ["Text", "Select", "Textarea"]) {
+      if (state === "Error" && type !== "Select") continue;
+      const area = type === "Textarea";
+      const c = component(`Type=${type}, State=${state}`, "VERTICAL", { gap: 6, w: 440 });
+      c.layoutSizingVertical = "HUG";
+      const label = await text(type === "Select" ? "Project type" : area ? "Message" : "Name", "ui", "text/primary", "Label");
+      const control = frame("Control", "HORIZONTAL", { gap: 8, px: 14, py: area ? 14 : undefined, align: area ? "MIN" : "CENTER", h: area ? 128 : 44 });
+      round(control, "xl");
+      fill(control, "surface/inset");
+      if (state === "Focus") stroke(control, "surface/ink", 3, "OUTSIDE", 0.25);
+      if (state === "Error") stroke(control, "status/bad", 1, "INSIDE");
+      const value = await text(state === "Focus" && type === "Text" ? "Alex Morgan" : values[type], "small", state === "Focus" && type === "Text" ? "text/primary" : "text/caption", "Value");
+      control.appendChild(value);
+      if (type === "Select") control.appendChild(icon("chevron-down", "text/body"));
+      add(c, label, control);
+      control.layoutSizingHorizontal = "FILL";
+      value.layoutSizingHorizontal = "FILL";
+      value.textAutoResize = "HEIGHT";
+      if (state === "Error") { const err = await text("Choose a project type.", "caption", "status/bad", "Error"); c.appendChild(err); fillWidth(err); }
+      page.appendChild(c);
+      variants.push(c);
+    }
+  }
+  const set = combine("Form field", variants, page, 2,
+    "The Contact dialogs' fields (form-styles.ts, card tone): a label over a 44px grey inset field with 16px corners; the message box is 128px. The placeholder is the example person, Alex Morgan. Focus shows the focus ring; a missing project type shows the error under it.");
+  addTextProp(set, "Label", "Name", "Label");
+  addTextProp(set, "Value", "Alex Morgan", "Value");
+}
+
+async function buildSelectMenu(page) {
+  const variants = [];
+  for (const state of ["Default", "Hover", "Selected"]) {
+    const c = component(`State=${state}`, "HORIZONTAL", { gap: 8, pl: 12, pr: 12, align: "CENTER", w: 300, h: 40 });
+    round(c, "lg");
+    if (state === "Hover") fill(c, "surface/panel");
+    const label = await text("UX/UI design", state === "Selected" ? "smallMedium" : "small", "text/primary");
+    const check = icon("check", "text/primary");
+    check.name = "Check";
+    check.visible = state === "Selected";
+    add(c, label, check);
+    fillWidth(label);
+    page.appendChild(c);
+    variants.push(c);
+  }
+  const set = combine("Select option", variants, page, 3, "One option in the select list (ui/select.tsx): 40px, the hovered option on dash-panel, a check and medium weight on the chosen one.");
+  addTextProp(set, "Label", "UX/UI design");
+
+  const menu = component("Select menu", "VERTICAL", { px: 6, py: 6, w: 312 });
+  menu.layoutSizingVertical = "HUG";
+  round(menu, "xl");
+  fill(menu, "surface/paper");
+  await effect(menu, "dialog");
+  const options = ["UX/UI design", "Brand and graphic design", "Front-end development", "Design and development", "Something else"];
+  options.forEach((label, i) => {
+    const o = inst("Select option", `State=${i === 0 ? "Selected" : i === 1 ? "Hover" : "Default"}`, { Label: label });
+    o.name = label;
+    menu.appendChild(o);
+    o.layoutSizingHorizontal = "FILL";
+    o.isExposedInstance = true;
+  });
+  page.appendChild(menu);
+  menu.description = "The open select list (Start a project · Project type): it drops 4px below the Form field at the trigger's width, a white card with the dialog shadow.";
+  SETS["Select menu"] = menu;
+}
+
+async function buildFormButton(page) {
+  const variants = [];
+  for (const tone of ["Send", "Continue"]) {
+    for (const state of ["Default", "Sending"]) {
+      if (tone === "Continue" && state === "Sending") continue;
+      const send = tone === "Send";
+      const c = component(`Tone=${tone}, State=${state}`, "HORIZONTAL", { gap: 8, pl: 24, pr: 20, align: "CENTER", h: 44 });
+      round(c, "full");
+      fill(c, send ? "surface/ink" : "surface/paper");
+      await effect(c, send ? "ink" : "raised");
+      if (state === "Sending") c.opacity = 0.7;
+      const color = send ? "text/on-ink" : "text/primary";
+      add(c, await text(state === "Sending" ? "Sending..." : send ? "Send message" : "Continue", "smallMedium", color), icon("arrow-right", color));
+      page.appendChild(c);
+      variants.push(c);
+    }
+  }
+  const set = combine("Form button", variants, page, 3,
+    "The Contact dialogs' buttons (form-styles.ts card tone, ArrowButton in ui/arrow-link.tsx): a 44px pill. Send is ink (never lime); Continue, between the brief's steps, is the raised white pill. While sending it fades to 70% and keeps focus.");
+  addTextProp(set, "Label", "Send message");
+  addSwapProp(set, "Icon", "arrow-right");
+}
+
+async function buildConfirm(page) {
+  const c = component("Confirm", "HORIZONTAL", { gap: 8, pt: 16, align: "CENTER", w: 560 });
+  c.strokes = [paint("line/divider")];
+  c.strokeAlign = "INSIDE";
+  c.strokeTopWeight = 1;
+  c.strokeLeftWeight = 0;
+  c.strokeRightWeight = 0;
+  c.strokeBottomWeight = 0;
+  const message = await text("Delete this message and your replies for good?", "uiReg", "text/primary", "Message");
+  add(c, message, btn("Ghost", "Cancel"), btn("Ink", "Delete", "trash-2"));
+  message.layoutSizingHorizontal = "FILL";
+  message.textAutoResize = "HEIGHT";
+  page.appendChild(c);
+  c.description = "An inline confirm in place of the action's row (the inbox's Delete): the question, Cancel as a ghost button and the action in ink. No popup.";
+  addTextProp(c, "Message", "Delete this message and your replies for good?", "Message");
+  SETS.Confirm = c;
+}
+
+async function buildSent(page) {
+  const c = component("Sent", "VERTICAL", { gap: 20, w: 440 });
+  c.layoutSizingVertical = "HUG";
+  const mark = frame("Mark", "HORIZONTAL", { align: "CENTER", justify: "CENTER", w: 44, h: 44 });
+  round(mark, "full");
+  fill(mark, "surface/ink-keep");
+  mark.appendChild(icon("check", "surface/lime", 20));
+  const words = frame("Words", "VERTICAL", { gap: 6 });
+  const title = await text("Thank you, your message is in.", "siteTitle", "text/primary", "Title");
+  const body = await text("I will get back to you by email soon.", "small", "text/body", "Body");
+  add(words, title, body);
+  add(c, mark, words);
+  words.layoutSizingHorizontal = "FILL";
+  fillWidth(title);
+  fillWidth(body);
+  page.appendChild(c);
+  c.description = "The Contact dialogs' success state (Sent, contact-forms.tsx): an ink circle with a lime check (lime as a colour on ink), then the title and one line. It replaces the form.";
+  addTextProp(c, "Title", "Thank you, your message is in.", "Title");
+  addTextProp(c, "Body", "I will get back to you by email soon.", "Body");
+  SETS.Sent = c;
+}
+
+async function buildDialog(page) {
+  const c = component("Dialog", "VERTICAL", { gap: 20, px: 20, py: 20, w: 480 });
+  c.layoutSizingVertical = "HUG";
+  round(c, "frame");
+  fill(c, "surface/paper");
+  await effect(c, "dialog");
+  const head = frame("Head", "VERTICAL", { gap: 10, pr: 40 });
+  const eyebrow = frame("Eyebrow", "HORIZONTAL", { gap: 8, align: "CENTER" });
+  add(eyebrow, inst("Dot", "Tone=Ok"), await text("Let's work together", "label", "text/caption", "Eyebrow"));
+  const title = await text("Start a project", "panel", "text/primary", "Title");
+  const intro = await text("Have a project in mind? Share a few details and I'll get back to you as soon as possible.", "small", "text/body", "Intro");
+  add(head, eyebrow, title, intro);
+  const content = frame("Content", "VERTICAL", { gap: 16 });
+  for (const [label, value] of [["Name", "Alex Morgan"], ["Email", "alex@company.com"]]) {
+    const f = inst("Form field", "Type=Text, State=Default", { Label: label, Value: value });
+    content.appendChild(f);
+    f.layoutSizingHorizontal = "FILL";
+  }
+  const send = inst("Form button", "Tone=Send, State=Default");
+  content.appendChild(send);
+  add(c, head, content);
+  // Exposed once they're inside the component.
+  for (const n of content.children) n.isExposedInstance = true;
+  head.layoutSizingHorizontal = "FILL";
+  content.layoutSizingHorizontal = "FILL";
+  fillWidth(title);
+  fillWidth(intro);
+  // No auto layout: it's placed absolutely, so its 18px icon is centred by hand.
+  const close = frame("Close", null, { w: 40, h: 40 });
+  round(close, "full");
+  fill(close, "surface/panel");
+  const x = icon("x", "text/primary", 18);
+  close.appendChild(x);
+  x.x = 11;
+  x.y = 11;
+  c.appendChild(close);
+  close.layoutPositioning = "ABSOLUTE";
+  close.x = 480 - 12 - 40;
+  close.y = 12;
+  page.appendChild(c);
+  c.description = "The Contact dialogs (contact-forms.tsx, ui/dialog.tsx): 480px wide, 20px padding, 28px corners, white (paper in the dark theme) with the dialog shadow over a scrim. The eyebrow's dot, the title, one intro line and a 40px close button; then the form. It follows the theme: no ink panel, no lime button.";
+  addTextProp(c, "Eyebrow", "Let's work together", "Eyebrow");
+  addTextProp(c, "Title", "Start a project", "Title");
+  addTextProp(c, "Intro", "Have a project in mind? Share a few details and I'll get back to you as soon as possible.", "Intro");
+  SETS.Dialog = c;
+}
+
+function messageRow(spec, values) {
+  const r = inst("Message row", spec, values);
+  return r;
+}
+
+const NEW_DOCS = [
+  { name: "Form button", group: "Actions", sets: ["Form button"], code: "SendButton, Continue · src/components/pages/contact-forms.tsx, sections/project-brief.tsx (card tone)", build: buildFormButton,
+    description: "The 44px buttons of the site's Contact dialogs. Send is ink with an arrow; Continue, between the brief's steps, is the raised white pill.",
+    do: ["Keep one Send per form, at the end.", "Say what it sends: Send message, Send brief, Send request."],
+    dont: ["Don't use a lime button in the dialogs; they follow the theme.", "Don't disable Send while it sends; fade it and ignore extra presses."],
+    examples: async () => [inst("Form button", "Tone=Send, State=Default"), inst("Form button", "Tone=Send, State=Sending"), inst("Form button", "Tone=Continue, State=Default")] },
+  { name: "Form field", group: "Forms", sets: ["Form field"], code: "Field · src/components/pages/contact-forms.tsx · formStyles.card.field · src/components/forms/form-styles.ts", build: buildFormField,
+    description: "A label over a 44px grey inset field, as in the Start a project and Request my resume dialogs. Every placeholder uses the same example person: Alex Morgan, alex@company.com.",
+    do: ["Use the same example person in every placeholder.", "Say what's wrong under the field, and move focus to it."],
+    dont: ["Don't put the label inside the field as a placeholder.", "Don't use the native select; use the Select menu."],
+    examples: async () => [vstack("Quick message", [inst("Form field", "Type=Text, State=Default"), inst("Form field", "Type=Text, State=Default", { Label: "Email", Value: "alex@company.com" }), inst("Form field", "Type=Select, State=Error"), inst("Form field", "Type=Textarea, State=Default")], 16, 440)], vertical: true },
+  { name: "Select menu", group: "Forms", sets: ["Select option", "Select menu"], code: "Select, SelectContent, SelectItem · src/components/ui/select.tsx (shadcn) · contact-forms.tsx", build: buildSelectMenu,
+    description: "The project type list: it opens 4px under its Form field at the field's width, a white card with the dialog shadow. The hovered option is grey; the chosen one has a check.",
+    do: ["Keep the list short and end with a way out (Something else)."],
+    dont: ["Don't let the list be wider than its field."],
+    examples: async () => [vstack("Open", [inst("Form field", "Type=Select, State=Focus"), inst("Select menu")], 4, 440)], vertical: true },
+  { name: "Reply composer", group: "Forms", sets: ["Reply composer"], code: "ReplyComposer · src/components/dashboard/inbox/inbox-view.tsx · src/lib/inbox-actions.ts", build: buildReplyComposer,
+    description: "Write a reply under a message. Send emails it from your Gmail; Open in Gmail fills in a Gmail draft; both save it under the message. Email app opens the mail app and saves nothing.",
+    do: ["Start with \"Hi <first name>,\" and quote their message under the reply.", "Say where it went after sending (Sent to …, in your Gmail Sent folder)."],
+    dont: ["Don't enable Send without GMAIL_APP_PASSWORD; say how to set it up."],
+    examples: async () => [inst("Reply composer")], vertical: true },
+  { name: "Segmented control", group: "Navigation", sets: ["Segment", "Segmented control"], code: "Inbox filters · inbox-view.tsx · ProjectForms modes · contact-forms.tsx", build: buildSegmentedControl,
+    description: "A grey track of equal options; the current one is the raised white pill. The inbox filters show a count per option.",
+    do: ["Use it for two to four views of the same list or form.", "Show counts when they help choose."],
+    dont: ["Don't use it to move between pages; use Tabs or the sidebar."],
+    examples: async () => {
+      const two = frame("Modes", "HORIZONTAL", { px: 4, py: 4, w: 440 });
+      round(two, "full");
+      fill(two, "surface/inset", 0.85);
+      await effect(two, "track");
+      for (const [state, label] of [["On", "Quick message"], ["Off", "Step by step"]]) {
+        const s = inst("Segment", `State=${state}`, { Label: label, "Show count": false });
+        two.appendChild(s);
+        s.layoutSizingHorizontal = "FILL";
+      }
+      return [inst("Segmented control"), two];
+    }, vertical: true },
+  { name: "Message row", group: "Data display", sets: ["Message row"], code: "Inbox list · src/components/dashboard/inbox/inbox-view.tsx", build: buildMessageRow,
+    description: "A form message in the inbox list: unread has an ink dot and a semibold name, replied shows a reply icon by the time, and the preview names the form first.",
+    do: ["Name the form first in the preview (New project, Project brief, Resume request).", "Keep one Current row."],
+    dont: ["Don't mark unread with colour alone; the name turns semibold too."],
+    examples: async () => {
+      const list = frame("Inbox list", "VERTICAL", { gap: 2, px: 12, py: 12, w: 354 });
+      round(list, "card");
+      fill(list, "surface/paper");
+      list.layoutSizingVertical = "HUG";
+      const rows = [
+        messageRow("State=Current, Status=Unread", {}),
+        messageRow("State=Default, Status=Unread", { Name: "Sam Lee", Time: "Yesterday", Preview: "Project brief · Product Design, UX/UI Design" }),
+        messageRow("State=Default, Status=Read", { Name: "Jordan Park", Time: "2 Jan", Preview: "Resume request · ABC Group · Wants your latest resume", Replied: true }),
+      ];
+      for (const r of rows) { list.appendChild(r); r.layoutSizingHorizontal = "FILL"; }
+      return [list];
+    } },
+  { name: "Reply", group: "Data display", sets: ["Reply"], code: "Your replies · inbox-view.tsx · table contact_replies", build: buildReply,
+    description: "A reply you sent, shown under the message, oldest first: outlined, indented, with how it went out and when.",
+    do: ["Say how it went out: Sent from the inbox, or Opened in Gmail."],
+    dont: ["Don't fill replies; the outline keeps them apart from their message."],
+    examples: async () => [vstack("Thread", [inst("Reply", "Method=Email"), inst("Reply", "Method=Gmail", { Body: "Hi Alex,\n\nMy resume is attached." })], 8, 420)], vertical: true },
+  { name: "Confirm", group: "Feedback", sets: ["Confirm"], code: "Delete confirm · src/components/dashboard/inbox/inbox-view.tsx", build: buildConfirm,
+    description: "Asks before something that can't be undone, in place of the action's row: the question, Cancel and the action.",
+    do: ["Say exactly what goes (this message and your replies).", "Put the action last, in ink."],
+    dont: ["Don't open a popup for it.", "Don't use it for changes that can be undone."],
+    examples: async () => [inst("Confirm")] },
+  { name: "Sent", group: "Feedback", sets: ["Sent"], code: "Sent · src/components/pages/contact-forms.tsx", build: buildSent,
+    description: "What a form turns into once it's sent: an ink circle with a lime check, the title and one line.",
+    do: ["Say what happens next (I will get back to you by email soon)."],
+    dont: ["Don't close the dialog by itself; people read it first."],
+    examples: async () => [inst("Sent"), inst("Sent", null, { Title: "Thank you, your request is in.", Body: "I will send my resume to your email soon." })], vertical: true },
+  { name: "Dialog", group: "Layout", sets: ["Dialog"], code: "InkDialog (name kept) · src/components/pages/contact-forms.tsx · src/components/ui/dialog.tsx (shadcn)", build: buildDialog,
+    description: "The site's Contact dialogs (Start a project, Request my resume): 480px, 20px padding, 28px corners, white in Frost and paper in Graphite, over a scrim. The first field takes focus, not the close button.",
+    do: ["Keep the intro to one sentence.", "Offer email as the other way to reach you."],
+    dont: ["Don't close it on a click outside; only Close and Esc close it, so answers aren't lost.", "Don't use an ink panel or lime buttons; it follows the theme."],
+    examples: async () => [inst("Dialog"), inst("Dialog", null, { Eyebrow: "For employers", Title: "Request my resume", Intro: "Leave your details and I'll send my latest resume to your email." })], vertical: true },
+];
+DOCS.push(...NEW_DOCS);
+const NEW_BUILD_ORDER = ["Form button", "Form field", "Select menu", "Segmented control", "Message row", "Reply", "Reply composer", "Confirm", "Sent", "Dialog"];
+
+// The inbox, put together from the components (Patterns · Inbox preview).
+async function buildInboxPreview() {
+  const doc = await docShell("Patterns", "Inbox preview", "The dashboard inbox (/dashboard/inbox): the messages the site's forms saved, with filters, a search, the open message, your replies and the reply box.", "src/app/dashboard/inbox/page.tsx · src/components/dashboard/inbox/inbox-view.tsx");
+  const app = frame("Inbox", "HORIZONTAL", { gap: 16, px: 16, py: 16, align: "MIN" });
+  round(app, "frame");
+  fill(app, "surface/frame");
+  const list = frame("Messages", "VERTICAL", { gap: 12, px: 12, py: 12, w: 354 });
+  round(list, "card");
+  fill(list, "surface/paper");
+  await effect(list, "card");
+  list.layoutSizingVertical = "HUG";
+  const search = inst("Input", "Type=Text, State=Default", { Value: "Search name, email or text" });
+  const rows = frame("Rows", "VERTICAL", { gap: 2 });
+  for (const [spec, v] of [["State=Current, Status=Unread", {}], ["State=Default, Status=Unread", { Name: "Sam Lee", Time: "Yesterday", Preview: "Project brief · Product Design, UX/UI Design" }], ["State=Default, Status=Read", { Name: "Jordan Park", Time: "2 Jan", Preview: "Resume request · ABC Group · Wants your latest resume", Replied: true }]]) {
+    const r = messageRow(spec, v);
+    rows.appendChild(r);
+    r.layoutSizingHorizontal = "FILL";
+  }
+  add(list, inst("Segmented control"), search, rows);
+  for (const n of list.children) n.layoutSizingHorizontal = "FILL";
+
+  const detail = frame("Message", "VERTICAL", { gap: 20, px: 24, py: 24, w: 620 });
+  round(detail, "card");
+  fill(detail, "surface/paper");
+  await effect(detail, "card");
+  detail.layoutSizingVertical = "HUG";
+  const pills = hstack("Tags", [inst("Status pill", "Tone=Ok", { Label: "New project" }), inst("Status pill", "Tone=Idle", { Label: "Replied" })], 8);
+  const who = frame("Who", "VERTICAL", { gap: 4 });
+  add(who, await text("Alex Morgan", "title", "text/primary", "Name"), await text("alex@company.com", "value", "text/primary", "Email"));
+  const actions = hstack("Actions", [btn("Ink", "Reply", "reply"), btn("White", "Mark unread", "mail")], 8);
+  const message = frame("Message text", "VERTICAL", { px: 16, py: 16 });
+  round(message, "xl");
+  fill(message, "surface/panel");
+  const words = await text("We're a small sales team and need a dashboard our reps will actually open. Could you help from February?", "small", "text/primary", "Text");
+  message.appendChild(words);
+  // Replies sit 24px in from their message (ml-6).
+  const thread = frame("Your replies", "VERTICAL", { pl: 24 });
+  const reply = inst("Reply", "Method=Email");
+  thread.appendChild(reply);
+  const composer = inst("Reply composer");
+  add(detail, pills, who, actions, message, thread, composer);
+  for (const n of [message, thread, composer]) n.layoutSizingHorizontal = "FILL";
+  reply.layoutSizingHorizontal = "FILL";
+  fillWidth(words);
+  add(app, list, detail);
+  await block(doc, "Light · Frost", null, [app]);
+  const dark = app.clone();
+  dark.name = "Inbox · Dark";
+  await block(doc, "Dark · Graphite", null, [dark]);
+  await toDark(dark);
+  return doc;
+}
+
 const DOC = Object.fromEntries(DOCS.map((d) => [d.name, d]));
 const BUILD_ORDER = ["Dot", "Mono label", "Kbd", "Count badge", "Status pill", "Button", "Icon button", "Add button", "Theme toggle", "Input", "Field",
   "Placeholder field", "Image field", "List item input", "Switch", "Option chip", "Tab", "Nav row", "Search field", "Rail", "Command menu", "Mark strip",
   "Fill chart", "Stat", "Table", "List", "Ink tile", "Card", "Page header", "Banner", "Alert", "Notice", "Skeleton"];
+BUILD_ORDER.push(...NEW_BUILD_ORDER);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Foundations.
@@ -2001,7 +2468,7 @@ const sep = (name) => `——— ${name}`;
 function pagePlan() {
   const plan = ["Cover", "Getting started", sep("Foundations"), ...FOUNDATION_DOCS];
   for (const g of GROUPS) plan.push(sep(g), ...DOCS.filter((d) => d.group === g).map((d) => d.name));
-  plan.push(sep("Patterns"), "Dashboard preview");
+  plan.push(sep("Patterns"), "Dashboard preview", "Inbox preview");
   return plan;
 }
 
@@ -2036,7 +2503,7 @@ function hostOf(name) {
   if (HOST.mode === "pages") return { page: HOST.pages[name] };
   if (name === "Cover" || name === "Getting started") return { page: HOST.pages.Cover, column: name === "Cover" ? 0 : 1 };
   if (FOUNDATION_DOCS.includes(name)) return { page: HOST.pages.Foundations, column: FOUNDATION_DOCS.indexOf(name) % 3 };
-  if (name === "Dashboard preview") return { page: HOST.pages.Components, column: GROUPS.length };
+  if (name === "Dashboard preview" || name === "Inbox preview") return { page: HOST.pages.Components, column: GROUPS.length };
   return { page: HOST.pages.Components, column: GROUPS.indexOf(DOC[name].group) };
 }
 
@@ -2095,10 +2562,262 @@ async function undo(firstPage) {
   for (const c of CREATED.collections) c.remove();
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Update mode (2027-01-03). In a file this plugin built, it reads the existing variables, styles, icons and components,
+// then adds only what's missing: new icons (into the Icons grid), new text styles, and the pages or sections of new
+// components and patterns. Existing components, instances and edits are left as they are. A failed update removes
+// only what it added.
+// ---------------------------------------------------------------------------------------------------------------------
+
+const ADDED = { nodes: [], pages: [], styles: [], scopes: [], pending: null };
+
+// Remember a page's layers before a step, so a step that fails halfway can be undone too.
+function beginStep(page) {
+  ADDED.pending = { page, before: new Set(page.children.map((n) => n.id)) };
+}
+function endStep() {
+  const { page, before } = ADDED.pending;
+  for (const n of page.children) if (!before.has(n.id)) ADDED.nodes.push(n);
+  ADDED.pending = null;
+}
+
+async function loadExisting() {
+  await figma.loadAllPagesAsync();
+  const collections = await figma.variables.getLocalVariableCollectionsAsync();
+  const byName = Object.fromEntries(collections.map((c) => [c.name, c]));
+  const need = ["Primitives", "Color · Light (Frost)", "Color · Dark (Graphite)", "Spacing", "Radius"];
+  const missing = need.filter((n) => !byName[n]);
+  if (missing.length) throw new Error(`The file is missing the variable collection(s) ${missing.join(", ")}. Run the plugin in a new, blank file instead.`);
+  const vars = await figma.variables.getLocalVariablesAsync();
+  for (const v of vars) {
+    const c = collections.find((x) => x.id === v.variableCollectionId);
+    if (!c) continue;
+    if (c.name === "Primitives") V.prim[v.name] = v;
+    if (c.name === "Color · Light (Frost)") { V.light[v.name] = v; V.lightName[v.id] = v.name; }
+    if (c.name === "Color · Dark (Graphite)") V.dark[v.name] = v;
+    if (c.name === "Spacing") V.space[v.valuesByMode[c.modes[0].modeId]] = v;
+    if (c.name === "Radius") V.radius[v.name.replace("radius/", "")] = v;
+  }
+  for (const row of SEMANTIC) if (!V.light[row[0]] || !V.dark[row[0]]) throw new Error(`The colour variable ${row[0]} is missing.`);
+  // 2027-01-03: the forms' error lines are red text, so status/bad may now colour text too.
+  for (const theme of ["light", "dark"]) {
+    const v = V[theme]["status/bad"];
+    if (!v.scopes.includes("TEXT_FILL") && !v.scopes.includes("ALL_SCOPES")) { ADDED.scopes.push([v, v.scopes]); v.scopes = [...v.scopes, "TEXT_FILL"]; }
+  }
+
+  const textStyles = await figma.getLocalTextStylesAsync();
+  for (const [key, name, role, weight, size, lh, ls, upper, css] of TEXT_STYLES) {
+    let s = textStyles.find((x) => x.name === name);
+    if (!s) {
+      s = figma.createTextStyle();
+      ADDED.styles.push(s);
+      s.name = name;
+      s.fontName = fontName(role, weight);
+      s.fontSize = size;
+      s.lineHeight = { unit: "PERCENT", value: lh };
+      s.letterSpacing = { unit: "PERCENT", value: ls };
+      if (upper) s.textCase = "UPPER";
+      s.description = css;
+    }
+    TS[key] = s;
+  }
+
+  const effectStyles = await figma.getLocalEffectStylesAsync();
+  for (const [key] of SHADOWS) {
+    const title = key[0].toUpperCase() + key.slice(1);
+    const l = effectStyles.find((x) => x.name === `Shadow/${title}`);
+    const d = effectStyles.find((x) => x.name === `Shadow · Dark/${title}`);
+    if (!l || !d) throw new Error(`The shadow style Shadow/${title} is missing.`);
+    ES.light[key] = l;
+    ES.dark[key] = d;
+    ES.darkById[l.id] = d.id;
+  }
+
+  const comps = figma.root.findAllWithCriteria({ types: ["COMPONENT", "COMPONENT_SET"] });
+  for (const c of comps) {
+    if (c.type === "COMPONENT" && c.name.startsWith("Icon/")) IC[c.name.slice(5)] = c;
+    else if (c.type === "COMPONENT_SET" || (c.parent && c.parent.type !== "COMPONENT_SET")) if (!SETS[c.name]) SETS[c.name] = c;
+  }
+
+  const pages = Object.fromEntries(figma.root.children.map((p) => [p.name, p]));
+  if (pages.Components && pages.Foundations && !pages["Getting started"]) {
+    HOST.mode = "sections";
+    HOST.pages = { Cover: pages.Cover || figma.root.children[0], Foundations: pages.Foundations, Components: pages.Components };
+  } else {
+    HOST.mode = "pages";
+    HOST.pages = pages;
+  }
+}
+
+// Which documents the file has already.
+function existingDocs() {
+  if (HOST.mode === "pages") return new Set(figma.root.children.map((p) => p.name));
+  return new Set(figma.root.findAllWithCriteria({ types: ["SECTION"] }).map((s) => s.name));
+}
+
+// New icons: components on the Icons page (or section), each in a cell of the Icon grid like the others.
+async function addMissingIcons() {
+  const missing = Object.keys(ICONS).filter((n) => !IC[n]);
+  if (!missing.length) return [];
+  const page = await goTo("Icons");
+  const grid = page.findOne((n) => n.type === "FRAME" && n.name === "Icon grid");
+  const before = new Set(Object.keys(IC));
+  const all = ICONS;
+  for (const name of missing) {
+    const svgInner = all[name];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${svgInner}</svg>`;
+    const imported = figma.createNodeFromSvg(svg);
+    const c = figma.createComponent();
+    c.name = `Icon/${name}`;
+    c.fills = [];
+    c.resize(24, 24);
+    for (const child of [...imported.children]) c.appendChild(child);
+    imported.remove();
+    for (const child of c.findAll(() => true)) if ("constraints" in child) child.constraints = { horizontal: "SCALE", vertical: "SCALE" };
+    c.rescale(16 / 24);
+    tint(c, "text/primary");
+    c.description = `Lucide "${name}" (lucide-react), 16px, stroke 1.75. Swap it into any component's Icon property.`;
+    IC[name] = c;
+    if (grid) {
+      const cellFrame = frame(name, "VERTICAL", { gap: 10, px: 12, py: 16, align: "CENTER", w: 136 });
+      round(cellFrame, "lg");
+      fill(cellFrame, "surface/paper");
+      cellFrame.appendChild(c);
+      cellFrame.appendChild(await text(name, "path", "text/caption", "Name"));
+      cellFrame.layoutSizingVertical = "HUG";
+      grid.appendChild(cellFrame);
+      ADDED.nodes.push(cellFrame);
+    } else {
+      page.appendChild(c);
+      ADDED.nodes.push(c);
+    }
+  }
+  return missing.filter((n) => !before.has(n));
+}
+
+// A new page goes at the end of its group (before the next separator page).
+function addPage(name, group) {
+  const p = figma.createPage();
+  ADDED.pages.push(p);
+  p.name = name;
+  const list = figma.root.children;
+  const start = list.findIndex((x) => x.name === sep(group));
+  let at = list.length - 1;
+  if (start >= 0) {
+    at = list.findIndex((x, i) => i > start && x.name.startsWith("——— "));
+    if (at < 0) at = list.length - 1;
+  }
+  figma.root.insertChild(at, p);
+  HOST.pages[name] = p;
+  return p;
+}
+
+// Sections mode: start each column below the sections already in it.
+function readColumns() {
+  for (const page of [HOST.pages.Components, HOST.pages.Foundations]) {
+    if (!page) continue;
+    const cols = (HOST.columns[page.id] = {});
+    for (const s of page.children) {
+      if (s.type !== "SECTION") continue;
+      const col = Math.round(s.x / COL_W);
+      cols[col] = Math.max(cols[col] || 0, s.y + s.height + 120);
+    }
+  }
+}
+
+// The cover's facts say how many components and icons there are.
+function refreshCover() {
+  const page = HOST.pages.Cover;
+  const cover = page && page.findOne((n) => n.type === "FRAME" && n.name === "Cover");
+  const facts = cover && cover.findOne((n) => n.type === "FRAME" && n.name === "Facts");
+  if (!facts || !SETS["Status pill"]) return;
+  for (const pill of facts.children) {
+    if (pill.type !== "INSTANCE") continue;
+    const label = pill.findOne((n) => n.type === "TEXT");
+    if (!label) continue;
+    if (/components$/.test(label.characters)) props(SETS["Status pill"], pill, { Label: `${DOCS.length} components` });
+    if (/icons$/.test(label.characters)) props(SETS["Status pill"], pill, { Label: `${Object.keys(IC).length} icons` });
+  }
+}
+
+async function undoUpdate() {
+  if (ADDED.pending) {
+    const { page, before } = ADDED.pending;
+    for (const n of [...page.children]) if (!before.has(n.id)) n.remove();
+  }
+  await figma.setCurrentPageAsync(figma.root.children[0]);
+  for (const n of ADDED.nodes) if (!n.removed) n.remove();
+  for (const p of ADDED.pages) if (!p.removed) p.remove();
+  for (const s of ADDED.styles) s.remove();
+  for (const [v, scopes] of ADDED.scopes) v.scopes = scopes;
+}
+
+async function update() {
+  figma.notify("Updating the RN Creative design system…", { timeout: 8000 });
+  const added = [];
+  try {
+    step("fonts");
+    await pickFonts();
+    await loadFonts();
+    step("reading the file");
+    await loadExisting();
+    if (HOST.mode === "sections") readColumns();
+    step("icons");
+    const newIcons = await addMissingIcons();
+    const have = existingDocs();
+    for (const name of BUILD_ORDER) {
+      if (have.has(name)) continue;
+      step(`component: ${name}`);
+      const entry = DOC[name];
+      const page = HOST.mode === "pages" ? addPage(name, entry.group) : await goTo(name);
+      if (figma.currentPage !== page) await figma.setCurrentPageAsync(page);
+      beginStep(page);
+      await entry.build(page);
+      const doc = await componentDoc(entry);
+      place(name, doc);
+      endStep();
+      added.push(name);
+    }
+    if (!have.has("Inbox preview")) {
+      step("inbox preview");
+      const page = HOST.mode === "pages" ? addPage("Inbox preview", "Patterns") : await goTo("Inbox preview");
+      if (figma.currentPage !== page) await figma.setCurrentPageAsync(page);
+      beginStep(page);
+      place("Inbox preview", await buildInboxPreview());
+      endStep();
+      added.push("Inbox preview");
+    }
+    step("cover");
+    refreshCover();
+
+    if (!added.length && !newIcons.length && !ADDED.styles.length) {
+      report("Already up to date", "This file has every component, icon and style the plugin knows. Nothing was changed.", false);
+      return;
+    }
+    const first = added[0] && (HOST.mode === "pages" ? HOST.pages[added[0]] : hostOf(added[0]).page);
+    if (first) {
+      if (figma.currentPage !== first) await figma.setCurrentPageAsync(first);
+      figma.viewport.scrollAndZoomIntoView(first.children.filter((n) => HOST.mode === "pages" || n.name === added[0]));
+    }
+    report("Design system updated",
+      `Added ${added.length} ${HOST.mode === "pages" ? "page(s)" : "section(s)"}: ${added.join(", ") || "none"}.\n` +
+      `Icons added: ${newIcons.join(", ") || "none"}. Text styles added: ${ADDED.styles.map((s) => s.name).join(", ") || "none"}.\n\n` +
+      `Existing components and your edits were not changed. Close this window when you're done.`, false);
+  } catch (error) {
+    console.error(error);
+    const message = error && error.message ? error.message : String(error);
+    let undone = "What it added was removed; the rest of the file is as it was.";
+    try { await undoUpdate(); } catch (e) { undone = "Removing what it added failed too (" + (e && e.message) + ")."; }
+    report("Update stopped", `At step: ${STEP}\nError: ${message}\n\n${undone}\n\nCopy this message to Claude.`, true);
+  }
+}
+
 async function main() {
   const firstPage = figma.root.children[0];
   await figma.setCurrentPageAsync(firstPage);
   const collections = await figma.variables.getLocalVariableCollectionsAsync();
+  // A file this plugin built: add what is new instead of refusing.
+  if (collections.some((c) => c.name === "Color · Light (Frost)")) return update();
   if (collections.length > 0 || figma.root.children.length > 1 || firstPage.children.length > 0) {
     report("This file isn't blank",
       "The plugin builds into a new, blank design file, so it never overwrites work. Create one (File → New design file), then run the plugin there.\n\n" +
@@ -2138,6 +2857,9 @@ async function main() {
     step("dashboard preview");
     await goTo("Dashboard preview");
     place("Dashboard preview", await buildPreview());
+    step("inbox preview");
+    await goTo("Inbox preview");
+    place("Inbox preview", await buildInboxPreview());
     step("getting started");
     await goTo("Getting started");
     place("Getting started", await gettingStartedDoc(HOST.mode));

@@ -13,7 +13,7 @@ import { dashboardEnabled } from "@/lib/dashboard/guard";
 export const messageKinds = ["project", "brief", "resume"] as const;
 export type MessageKind = (typeof messageKinds)[number];
 
-export type InboxReply = { id: string; body: string; method: "email" | "gmail"; createdAt: string };
+export type InboxReply = { id: string; body: string; method: "email" | "gmail"; createdAt: string; /** File names sent with it. */ attachments: string[] };
 
 export type InboxMessage = {
   id: string;
@@ -45,7 +45,7 @@ type Row = {
   message: string | null;
   created_at: string;
   read_at: string | null;
-  contact_replies: { id: string; body: string; method: string; created_at: string }[] | null;
+  contact_replies: { id: string; body: string; method: string; created_at: string; attachments?: string[] | null }[] | null;
 };
 
 const LIMIT = 500;
@@ -76,7 +76,7 @@ export const getInbox = cache(async (): Promise<InboxResult> => {
   try {
     const { data, error } = await client
       .from("contact_messages")
-      .select("id, kind, name, email, company, services, timeline, message, created_at, read_at, contact_replies(id, body, method, created_at)")
+      .select("id, kind, name, email, company, services, timeline, message, created_at, read_at, contact_replies(*)")
       .order("created_at", { ascending: false })
       .limit(LIMIT)
       .returns<Row[]>();
@@ -95,7 +95,7 @@ export const getInbox = cache(async (): Promise<InboxResult> => {
         createdAt: row.created_at,
         readAt: row.read_at,
         replies: (row.contact_replies ?? [])
-          .map((reply) => ({ id: reply.id, body: reply.body, method: reply.method === "email" ? ("email" as const) : ("gmail" as const), createdAt: reply.created_at }))
+          .map((reply) => ({ id: reply.id, body: reply.body, method: reply.method === "email" ? ("email" as const) : ("gmail" as const), createdAt: reply.created_at, attachments: reply.attachments ?? [] }))
           .sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
       })),
     };

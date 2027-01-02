@@ -30,12 +30,38 @@ export function replyText(m: Replyable, body: string) {
   return `${body.trim()}${quote}`;
 }
 
-/** A Gmail compose window in the browser, filled in. */
-export function gmailComposeUrl(to: string, subject: string, body: string) {
-  const q = (value: string) => encodeURIComponent(value);
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(subject)}&body=${q(body)}`;
-}
+/** A Gmail compose window in the browser, filled in (lib/gmail.ts). */
+export { gmailComposeUrl } from "@/lib/gmail";
 
 export function mailtoUrl(to: string, subject: string, body: string) {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/*
+ * Attachments on a reply (2027-01-03). They go with Send only (a Gmail draft link cannot carry files). Gmail takes up
+ * to 25 MB per message after encoding, which grows files by about a third, so the files may add up to 18 MB. The server
+ * action's body limit (next.config.ts, dev only) leaves room for that. Gmail refuses the blocked types outright.
+ */
+export const ATTACH_MAX_FILES = 10;
+export const ATTACH_MAX_BYTES = 18 * 1024 * 1024;
+const blockedTypes = new Set(
+  "ade adp apk appx appxbundle bat cab chm cmd com cpl dll dmg ex_ exe hta ins isp iso jar js jse lib lnk mde msc msi msix msixbundle msp mst nsh pif ps1 scr sct shb sys vb vbe vbs vxd wsc wsf wsh".split(" "),
+);
+
+export function fileSize(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** Why these files cannot go with a reply, or null when they can. */
+export function attachmentProblem(files: { name: string; size: number }[]) {
+  if (files.length > ATTACH_MAX_FILES) return `Attach up to ${ATTACH_MAX_FILES} files.`;
+  const blocked = files.find((file) => blockedTypes.has(file.name.split(".").pop()?.toLowerCase() ?? ""));
+  if (blocked) return `Gmail does not allow files like ${blocked.name}. Send a link instead.`;
+  const empty = files.find((file) => file.size === 0);
+  if (empty) return `${empty.name} is empty.`;
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  if (total > ATTACH_MAX_BYTES) return `The files come to ${fileSize(total)}; Gmail takes up to ${fileSize(ATTACH_MAX_BYTES)}. Send a link for large files.`;
+  return null;
 }
