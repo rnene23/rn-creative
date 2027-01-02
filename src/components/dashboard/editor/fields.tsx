@@ -231,7 +231,7 @@ function IconPicker({ id, value, onChange }: { id: string; value: string; onChan
         <ChevronDown className="size-4 text-subtle-foreground" />
       </button>
       {open ? (
-        <div role="listbox" aria-label="Icons" className="absolute top-10 left-0 z-20 grid w-72 grid-cols-6 gap-1 rounded-xl bg-white p-2 shadow-soft-lg">
+        <div role="listbox" aria-label="Icons" className="absolute top-10 left-0 z-20 grid w-[min(18rem,100%)] grid-cols-[repeat(auto-fill,2.5rem)] justify-between gap-1 rounded-xl bg-white p-2 shadow-soft-lg">
           {iconOptions.map((name) => {
             return (
               <button
@@ -308,10 +308,10 @@ function StringsInput({ id, field, value, onChange }: { id: string; field: Extra
           ) : (
             <input aria-label={`${field.label} ${index + 1}`} value={item} onChange={(event) => onChange(value.map((entry, entryIndex) => (entryIndex === index ? event.target.value : entry)))} className={cn(inputClass, "h-9")} />
           )}
-          <button type="button" aria-label="Move up" disabled={index === 0} onClick={() => onChange(move(value, index, index - 1))} className={iconButton}>
+          <button type="button" aria-label={`Move item ${index + 1} up`} disabled={index === 0} onClick={() => onChange(move(value, index, index - 1))} className={iconButton}>
             <ArrowUp className="size-4" />
           </button>
-          <button type="button" aria-label="Move down" disabled={index === value.length - 1} onClick={() => onChange(move(value, index, index + 1))} className={iconButton}>
+          <button type="button" aria-label={`Move item ${index + 1} down`} disabled={index === value.length - 1} onClick={() => onChange(move(value, index, index + 1))} className={iconButton}>
             <ArrowDown className="size-4" />
           </button>
           <button type="button" aria-label={`Remove ${itemLabel} ${index + 1}`} onClick={() => onChange(value.filter((_, entryIndex) => entryIndex !== index))} className={iconButton}>
@@ -414,19 +414,20 @@ export function ListControl({ field, value, onChange, images, onClear, clearLabe
         </span>
       </div>
       {field.hint ? <p className="mb-2 text-micro text-subtle-foreground">{field.hint}</p> : null}
-      <ol className="divide-y divide-dash-line rounded-xl ring-1 ring-dash-line">
+      {/* In a narrow card a row puts its title on its own line and the buttons under it (2027-01-02: titles cut to ~7 letters). */}
+      <ol className="@container divide-y divide-dash-line rounded-xl ring-1 ring-dash-line">
         {items.length === 0 ? <li className="px-4 py-5 text-center text-ui text-subtle-foreground">No {field.itemLabel}s yet.</li> : null}
         {items.map((item, index) => {
           const title = isObject(item) ? item[field.titleKey] : undefined;
           const expanded = open === index;
           return (
             <li key={index} className={cn(expanded && "bg-white")}>
-              <div className="flex items-center gap-2 px-3 py-2">
+              <div className="flex flex-wrap items-center justify-end gap-x-2 px-3 py-2">
                 <button
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setOpen(expanded ? null : index)}
-                  className="flex min-w-0 flex-1 items-center gap-3 rounded-md py-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-md py-1 text-left @max-sm:basis-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <MonoLabel className="w-6 shrink-0">{String(index + 1).padStart(2, "0")}</MonoLabel>
                   <span className={cn("min-w-0 flex-1 truncate text-ui font-medium", title ? "text-brand-ink" : "text-subtle-foreground")}>{typeof title === "string" && title ? title : `Untitled ${field.itemLabel}`}</span>
@@ -434,10 +435,10 @@ export function ListControl({ field, value, onChange, images, onClear, clearLabe
                 </button>
                 {field.fixed ? null : (
                   <>
-                    <button type="button" aria-label="Move up" disabled={index === 0} onClick={() => onChange(move(items, index, index - 1))} className={iconButton}>
+                    <button type="button" aria-label={`Move ${field.itemLabel} ${index + 1} up`} disabled={index === 0} onClick={() => onChange(move(items, index, index - 1))} className={iconButton}>
                       <ArrowUp className="size-4" />
                     </button>
-                    <button type="button" aria-label="Move down" disabled={index === items.length - 1} onClick={() => onChange(move(items, index, index + 1))} className={iconButton}>
+                    <button type="button" aria-label={`Move ${field.itemLabel} ${index + 1} down`} disabled={index === items.length - 1} onClick={() => onChange(move(items, index, index + 1))} className={iconButton}>
                       <ArrowDown className="size-4" />
                     </button>
                     <button

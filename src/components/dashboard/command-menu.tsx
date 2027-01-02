@@ -1,10 +1,13 @@
 "use client";
 
-import { CornerDownLeft, Search } from "lucide-react";
+import { CornerDownLeft, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd, MonoLabel } from "@/components/dashboard/ui";
+import { confirmLeave } from "@/components/dashboard/unsaved";
 import { cn } from "@/lib/utils";
+
+export const openSearchEvent = "dashboard:search";
 
 export type CommandItem = { id: string; label: string; group: string; href: string; hint?: string };
 
@@ -25,8 +28,14 @@ export function CommandMenu({ open, onOpenChange, items }: { open: boolean; onOp
         onOpenChange(true);
       }
     };
+    // The phone and tablet bar has no sidebar search box: its search button asks through this event.
+    const onAsk = () => onOpenChange(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(openSearchEvent, onAsk);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(openSearchEvent, onAsk);
+    };
   }, [onOpenChange]);
 
   useEffect(() => {
@@ -47,6 +56,7 @@ export function CommandMenu({ open, onOpenChange, items }: { open: boolean; onOp
   const go = (item: CommandItem | undefined) => {
     if (!item) return;
     onOpenChange(false);
+    if (!confirmLeave()) return;
     router.push(item.href);
   };
 
@@ -79,12 +89,19 @@ export function CommandMenu({ open, onOpenChange, items }: { open: boolean; onOp
               go(results[index]);
             }
           }}
-          placeholder="Search pages, sections and projects"
+          placeholder="Search pages and projects"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
           aria-controls="command-results"
           aria-activedescendant={results[index] ? `command-${results[index].id}` : undefined}
           className="h-12 flex-1 bg-transparent text-body outline-none placeholder:text-subtle-foreground"
         />
-        <Kbd>Esc</Kbd>
+        {/* A real close button (2027-01-02): touch screens have no Esc key. */}
+        <button type="button" aria-label="Close" onClick={() => onOpenChange(false)} className="grid shrink-0 place-items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Kbd className="max-sm:hidden">Esc</Kbd>
+          <X className="size-5 text-muted-foreground sm:hidden" />
+        </button>
       </div>
       <ul id="command-results" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
         {results.length === 0 ? <li className="px-3 py-6 text-center text-ui text-subtle-foreground">Nothing matches “{query}”.</li> : null}

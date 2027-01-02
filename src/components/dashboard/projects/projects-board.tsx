@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 import { move, same } from "@/components/dashboard/editor/path";
 import { Banner, Card, DashButton, MarkStrip, MonoLabel, PageHeader, StatusPill } from "@/components/dashboard/ui";
 import { projectServices, type ProjectKind } from "@/content/options";
+import { useUnsavedGuard } from "@/components/dashboard/unsaved";
 import { saveDocument, type SaveResult } from "@/lib/dashboard/actions";
 import { blankProject } from "@/lib/dashboard/schema";
 import type { ProjectRow } from "@/lib/dashboard/stats";
@@ -36,6 +37,7 @@ export function ProjectsBoard({ initial, hash: initialHash, rows, service }: { i
   const [result, setResult] = useState<SaveResult | null>(null);
   const [pending, startTransition] = useTransition();
   const dirty = !same(saved, draft);
+  useUnsavedGuard("projects-order", dirty);
 
   const save = (value: StoredProjects, then?: () => void) =>
     startTransition(async () => {

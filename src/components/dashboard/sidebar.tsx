@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CommandMenu, type CommandItem } from "@/components/dashboard/command-menu";
+import { ModKey } from "@/components/dashboard/mod-key";
 import { activeNav, dashNav, type DashNavItem } from "@/components/dashboard/nav";
 import { CountBadge, Dot, Kbd, MonoLabel } from "@/components/dashboard/ui";
 import { cn } from "@/lib/utils";
@@ -57,6 +58,7 @@ export function Sidebar({ data }: { data: SidebarData }) {
   };
 
   return (
+    <>
     <aside className="hidden w-60 shrink-0 flex-col gap-5 overflow-y-auto rounded-card bg-dash-panel p-3 lg:flex">
       <Link href="/" target="_blank" className="flex items-center gap-3 rounded-md p-1.5 outline-none hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-ring">
         <span className="grid size-9 shrink-0 place-items-center rounded-md bg-brand-ink shadow-dash-ink">
@@ -77,7 +79,7 @@ export function Sidebar({ data }: { data: SidebarData }) {
       >
         <Search className="size-4" strokeWidth={1.75} />
         <span className="flex-1">Search</span>
-        <Kbd>⌘K</Kbd>
+        <Kbd><ModKey />K</Kbd>
       </button>
 
       <nav aria-label="Workspace" className="flex flex-col gap-0.5">
@@ -157,8 +159,10 @@ export function Sidebar({ data }: { data: SidebarData }) {
         </span>
       </div>
 
-      <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} items={data?.commands ?? []} />
     </aside>
+    {/* Outside the aside: below lg the aside is display:none, and a dialog in it opened unseen and blocked the page. */}
+    <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} items={data?.commands ?? []} />
+    </>
   );
 }
 

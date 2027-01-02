@@ -50,7 +50,7 @@ export function ProjectEditor({ initial, hash, index, images, tab, published }: 
           }}
         >
           <Trash2 className="size-4" />
-          Delete
+          <span className="max-sm:sr-only">Delete</span>
         </DashButton>
       )}
     />

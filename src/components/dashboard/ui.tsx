@@ -83,7 +83,8 @@ export function CountBadge({ children, lime, className }: { children: ReactNode;
   );
 }
 
-const pill = "inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-ui font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-dash-panel disabled:pointer-events-none disabled:opacity-45";
+// relative: a label hidden on phones (sr-only, so absolute) stays inside its button instead of widening the page.
+const pill = "relative inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-ui font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-dash-panel disabled:pointer-events-none disabled:opacity-45";
 const buttonTones = {
   ink: "smooth-chip bg-brand-ink text-white shadow-dash-ink hover:bg-ink-raised",
   white: "smooth-chip bg-white text-brand-ink shadow-dash-raised",

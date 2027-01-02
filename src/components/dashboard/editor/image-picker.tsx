@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Search } from "lucide-react";
+import { Check, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd, MonoLabel } from "@/components/dashboard/ui";
 import { cn } from "@/lib/utils";
@@ -34,12 +34,14 @@ export function ImagePicker({ open, onOpenChange, images, value, onPick }: { ope
       onClick={(event) => event.target === dialog.current && onOpenChange(false)}
       className="m-auto w-[min(56rem,calc(100%-2rem))] rounded-card bg-white p-0 text-brand-ink shadow-soft-lg backdrop:bg-brand-ink/25 backdrop:backdrop-blur-[2px]"
     >
-      <div className="flex items-center gap-3 border-b border-dash-line px-5 py-3">
-        <h2 className="font-heading text-body font-semibold">Choose an image</h2>
-        <MonoLabel>{images.length} in public/images</MonoLabel>
-        <span className="ml-auto">
-          <Kbd>Esc</Kbd>
-        </span>
+      <div className="flex items-center gap-x-3 border-b border-dash-line px-5 py-3">
+        <h2 className="font-heading text-body font-semibold whitespace-nowrap">Choose an image</h2>
+        <MonoLabel className="truncate max-sm:hidden">{images.length} in public/images</MonoLabel>
+        {/* A real close button (2027-01-02): touch screens have no Esc key. */}
+        <button type="button" aria-label="Close" onClick={() => onOpenChange(false)} className="ml-auto grid shrink-0 place-items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Kbd className="max-sm:hidden">Esc</Kbd>
+          <X className="size-5 text-muted-foreground sm:hidden" />
+        </button>
       </div>
       <div className="flex flex-wrap items-center gap-2 px-5 pt-4">
         <label className="flex h-9 min-w-48 flex-1 items-center gap-2 rounded-md bg-dash-inset px-3 focus-within:ring-2 focus-within:ring-ring">

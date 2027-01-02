@@ -6,6 +6,8 @@ import { FieldControl } from "@/components/dashboard/editor/fields";
 import type { ImageFile } from "@/components/dashboard/editor/image-picker";
 import { getAt, same, setAt, toPath, type Path } from "@/components/dashboard/editor/path";
 import { Banner, Card, CardHeader, DashButton, Dot, InkKbd, MonoLabel, PageHeader, StatusPill } from "@/components/dashboard/ui";
+import { ModKey } from "@/components/dashboard/mod-key";
+import { useUnsavedGuard } from "@/components/dashboard/unsaved";
 import { saveDocument, type SaveResult } from "@/lib/dashboard/actions";
 import type { DocumentKey, Field, Section } from "@/lib/dashboard/schema";
 import { cn } from "@/lib/utils";
@@ -102,12 +104,7 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
     return () => window.removeEventListener("keydown", onKey);
   }, [save]);
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  useUnsavedGuard(`editor:${docKey}`, dirty);
 
   const chooseTab = (id: string) => {
     setTab(id);
@@ -150,11 +147,11 @@ export function DocumentEditor({ docKey, initial, hash: initialHash, sections, b
             ) : null}
             <DashButton tone="ghost" disabled={!dirty || pending} onClick={() => setDraft(saved)}>
               <RotateCcw className="size-4" />
-              Revert
+              <span className="max-sm:sr-only">Revert</span>
             </DashButton>
             <DashButton tone="ink" disabled={!dirty || pending} onClick={save} className="pr-2 max-sm:order-first max-sm:basis-full max-sm:justify-center max-sm:pr-4">
               {pending ? "Saving…" : "Save changes"}
-              <InkKbd className="max-sm:hidden">⌘S</InkKbd>
+              <InkKbd className="max-sm:hidden"><ModKey />S</InkKbd>
             </DashButton>
           </>
         }
