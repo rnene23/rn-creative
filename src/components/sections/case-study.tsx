@@ -19,7 +19,7 @@ export function CaseStudy() {
       <CaseStudyScene className="mx-auto mt-12 grid w-[calc(100%-2rem)] max-w-content items-center gap-8 md:grid-cols-[544fr_523fr] md:gap-13">
         {/* Cursor drift (subtle): the media drifts with the mouse. */}
         <Drift>
-          <div data-scene-media data-depth="1" className="relative aspect-[544/429] overflow-hidden rounded-lg bg-muted">
+          <div data-scene-media data-depth="1" className="relative aspect-[544/429] overflow-hidden rounded-card bg-white shadow-dash-card ring-8 ring-white">
             {caseStudy.image ? (
               <div data-scene-zoom className="absolute inset-0">
                 <Image
@@ -43,7 +43,7 @@ export function CaseStudy() {
         </Drift>
 
         <div>
-          <p data-scene-item className="mb-3 text-caption tracking-wide text-subtle-foreground uppercase">
+          <p data-scene-item className="mb-3 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
             {caseStudy.category}
           </p>
           <h3 data-scene-item className="max-w-[32rem] font-heading text-feature">

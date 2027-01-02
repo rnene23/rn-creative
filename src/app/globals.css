@@ -33,45 +33,45 @@
     /* Redesign (2026-12-27 23:36): 96px, cap height measured 68px. */
     --text-display: clamp(2.75rem, 1.45rem + 5.57vw, 6rem); /* 44px to 96px */
     --text-display--line-height: 1.15; /* 110px line pitch at 96px */
-    --text-display--letter-spacing: -0.02em; /* ~ */
-    --text-display--font-weight: 700; /* measured: stroke width matches bold */
+    --text-display--letter-spacing: -0.035em;
+    --text-display--font-weight: 500; /* Frost site (2027-01-02): medium, as the dashboard titles; was 700 */
 
     --text-hero: clamp(2.5rem, 1.45rem + 2.98vw, 4.5rem); /* 40px to 72px: the About hero's "building what I design." (redesign, cap height 51px) */
     --text-hero--line-height: 1.45; /* 104px at 72px, the lime block's height */
     --text-hero--letter-spacing: -0.02em;
-    --text-hero--font-weight: 700;
+    --text-hero--font-weight: 500;
 
     --text-heading: clamp(2.25rem, 1.73rem + 2.21vw, 3.5rem); /* 36px to 56px */
     --text-heading--line-height: 1.15; /* ~ */
-    --text-heading--letter-spacing: -0.02em; /* ~ */
-    --text-heading--font-weight: 700; /* measured: stroke width matches bold */
+    --text-heading--letter-spacing: -0.03em;
+    --text-heading--font-weight: 500;
 
     /* Big section titles ("My works", "Design services", process, "Have a project in mind?"), 96px in the redesign (cap height 68px). */
     --text-section: clamp(2.5rem, 1.27rem + 5.25vw, 6rem); /* 40px to 96px */
     --text-section--line-height: 1.2; /* ~ */
-    --text-section--letter-spacing: -0.02em; /* ~ */
-    --text-section--font-weight: 700;
+    --text-section--letter-spacing: -0.035em;
+    --text-section--font-weight: 500;
 
     --text-subheading: clamp(2rem, 1.59rem + 1.77vw, 3rem); /* 32px to 48px */
     --text-subheading--line-height: 1.25; /* 60px at 48px */
     --text-subheading--letter-spacing: -0.01em; /* ~ */
-    --text-subheading--font-weight: 700; /* measured: stroke width matches bold */
+    --text-subheading--font-weight: 500;
 
     /* The home case study title, 36px to 64px (Home.jpg, 2026-12-28 03:14: 45px cap height, 80px line pitch). */
     --text-feature: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
     --text-feature--line-height: 1.25;
     --text-feature--letter-spacing: -0.01em; /* ~ */
-    --text-feature--font-weight: 600; /* ~ lighter than the section titles */
+    --text-feature--font-weight: 500;
 
     /* Contact page: the location card title, 30px at every width (Contact.jpg, 20:30). */
     --text-panel: 1.875rem;
     --text-panel--line-height: 1.2; /* 36px */
     --text-panel--letter-spacing: -0.01em; /* ~ */
-    --text-panel--font-weight: 600; /* ~ */
+    --text-panel--font-weight: 500;
 
     --text-title: 1.5rem; /* 24px card titles */
     --text-title--line-height: 1.25;
-    --text-title--font-weight: 600; /* measured: stroke width matches semibold */
+    --text-title--font-weight: 500;
 
     --text-body: 1rem; /* 16px */
     --text-body--line-height: 1.5; /* 24px */
@@ -120,6 +120,7 @@
     --color-dash-panel: var(--dash-panel);
     --color-dash-inset: var(--dash-inset);
     --color-dash-line: var(--dash-line);
+    --color-frost-line: var(--frost-line);
     --color-signal-red: var(--signal-red);
     --color-brand-lime: var(--brand-lime);
     --color-brand-ink: var(--brand-ink);
@@ -205,6 +206,7 @@
     --dash-panel: #ebecef; /* the sidebar and main panels */
     --dash-inset: #e0e1e6; /* search, filters, tracks, waiting cards */
     --dash-line: #ececef; /* row separators on white cards */
+    --frost-line: #e6e7eb; /* the public site's band grid, on dash-frame (Frost site, 2027-01-02) */
     --signal-red: #e0533d; /* failure and missing: dots and single bars only, never a fill */
     --accent: #e8e8e8; /* ~ hover background */
     --accent-foreground: #151515;
@@ -640,7 +642,7 @@
  * currentColor, so the ghost fill typing (ghost-type.tsx) tints and then draws the outline.
  */
 @utility text-outline {
-  font-weight: 600;
+  font-weight: 500;
   -webkit-text-fill-color: transparent;
   /* 1px by default; the home section titles set --outline-width to 1.5px (asked for 2026-12-28). */
   -webkit-text-stroke: var(--outline-width, 1px) currentColor;
@@ -664,4 +666,17 @@
   background-size: 175px calc((100% - 2 * var(--grid-bleed, 0px)) / var(--grid-rows, 4));
   /* Centred tiles put the lines 87.5px either side of the middle, and half a row in from the top and bottom. */
   background-position: center;
+}
+
+/*
+ * Frost site (2027-01-02, after the dashboard): the bands that were ink are rounded dash-frame windows with a faint
+ * grid in --frost-line (175px columns, as ink-grid) that fades out towards the edges.
+ */
+@utility frost-grid {
+  background-image:
+    linear-gradient(to right, var(--frost-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--frost-line) 1px, transparent 1px);
+  background-size: 175px calc((100% - 2 * var(--grid-bleed, 0px)) / var(--grid-rows, 4));
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
 }

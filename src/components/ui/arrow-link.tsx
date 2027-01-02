@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 import { RollLabel } from "@/components/ui/roll-label";
 
 /**
- * Button link with an arrow circle: 10px corners (redesign, 2026-12-27 23:36).
+ * Button link with an arrow circle. Frost site (2027-01-02, after the dashboard): a full pill; ink is the primary, with
+ * the dashboard's ink shadow and a lime circle (lime as a colour on ink), and every tone is ink on light surfaces.
+ * Earlier: 10px corners (redesign, 2026-12-27 23:36).
  * - lime (default): lime pill, ink circle ("Start a project").
  * - ink: ink button, lime circle ("Request my resume" on the contact page).
  * - header: follows the header's tone (2026-12-28): ink with a lime circle on
@@ -16,33 +18,32 @@ import { RollLabel } from "@/components/ui/roll-label";
  * arrow circle turns white as the arrow nudges forward. The lime pill also gets a light sheen.
  */
 const arrowLinkVariants = cva(
-  "group/arrow smooth-btn inline-flex shrink-0 items-center rounded-md font-semibold whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/arrow smooth-btn inline-flex shrink-0 items-center rounded-full font-medium whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       tone: {
-        lime: "smooth-sheen bg-primary text-primary-foreground",
-        ink: "bg-brand-ink text-white",
-        header:
-          "smooth-sheen bg-brand-ink text-white before:opacity-0 group-data-[tone=ink]/header:bg-primary group-data-[tone=ink]/header:text-primary-foreground group-data-[tone=ink]/header:before:opacity-100",
+        lime: "bg-brand-ink text-white shadow-dash-ink hover:bg-ink-raised",
+        ink: "bg-brand-ink text-white shadow-dash-ink hover:bg-ink-raised",
+        // A faint light ring, so it still reads over the ink half of the About hero.
+        header: "bg-brand-ink text-white shadow-dash-ink ring-1 ring-white/15 hover:bg-ink-raised",
       },
       size: {
-        sm: "h-10 gap-2.5 pr-2 pl-4.5 text-small",
-        md: "h-11 gap-2.5 pr-2.5 pl-5 text-small",
-        lg: "h-12 gap-2.5 pr-3 pl-5 text-small",
+        sm: "h-10 gap-2.5 pr-1.5 pl-4.5 text-small",
+        md: "h-11 gap-2.5 pr-2 pl-5 text-small",
+        lg: "h-12 gap-3 pr-2 pl-5.5 text-small",
       },
     },
     defaultVariants: { tone: "lime", size: "sm" },
   },
 );
 
-const circleSize = { sm: "size-6.5", md: "size-6.5", lg: "size-6.5" } as const;
+const circleSize = { sm: "size-7", md: "size-7", lg: "size-8" } as const;
 
 // On the ink pill, lime is a colour on ink: a lime circle with an ink arrow.
 const circleTone = {
-  lime: "bg-brand-ink text-brand-lime group-hover/arrow:bg-white group-hover/arrow:text-brand-ink",
+  lime: "bg-brand-lime text-brand-ink group-hover/arrow:bg-white",
   ink: "bg-brand-lime text-brand-ink group-hover/arrow:bg-white",
-  header:
-    "bg-brand-lime text-brand-ink group-hover/arrow:bg-white group-data-[tone=ink]/header:bg-brand-ink group-data-[tone=ink]/header:text-brand-lime group-data-[tone=ink]/header:group-hover/arrow:bg-white group-data-[tone=ink]/header:group-hover/arrow:text-brand-ink",
+  header: "bg-brand-lime text-brand-ink group-hover/arrow:bg-white",
 } as const;
 
 const arrowMove =

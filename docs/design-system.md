@@ -241,3 +241,19 @@ Below lg the sidebar is hidden and the places scroll across the top of the panel
 
 **Every number is real.** The overview, sidebar and rail read the content files (`src/lib/dashboard/stats.ts`): field counts, covers, close-ups, empty profile links, TODO notes in the content modules. No sample data, and no analytics.
 
+
+## Frost site (branch `frost-site`, 2027-01-02)
+
+The public pages take on the dashboard's Frost look (public/images/Dashboard), for review before it replaces the ink design.
+
+- **Surfaces.** The page is `bg-dash-panel`. The bands that were ink (home hero, Work, Contact, project pages) are
+  rounded `bg-dash-frame` windows, 8 to 12px in from the edges, with a faint `frost-grid` (`--frost-line`). The About
+  hero keeps its design/build split inside the same window. The footer is a frame holding a white card.
+- **Cards.** White, `rounded-card` (20px), `shadow-dash-card`, no borders. Icons sit on a 44px `rounded-tile`: grey
+  (`bg-dash-panel`) with an ink icon, or ink with a lime icon for the one highlighted card.
+- **Header.** A clear bar with floating parts: the nav is a segmented control (`bg-dash-panel/95` track, white raised
+  pill on the current page, gliding with Motion), a white round theme toggle and the ink CTA.
+- **Buttons.** Full pills. Ink with `shadow-dash-ink` and a lime arrow circle is the primary; white with
+  `shadow-dash-raised` is the secondary. Lime stays a fill with ink text: the title highlights and small marks.
+- **Type.** Headings are medium (500) with tighter tracking; eyebrows, categories, labels and facts use the mono
+  micro label (Google Sans Code, uppercase, 0.08em). Lime dots on light get an ink ring.

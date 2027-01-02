@@ -116,7 +116,7 @@ function GridView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: num
           <ItemAction
             item={item}
             onOpen={() => onOpen(index)}
-            className="smooth-card smooth-press group flex h-full w-full flex-col rounded-lg bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+            className="smooth-card smooth-press group flex h-full w-full flex-col rounded-card bg-white p-2 pb-4 shadow-dash-card outline-none focus-visible:ring-3 focus-visible:ring-ring"
           >
             <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-muted">
               <span className="absolute inset-0 block transition-transform duration-1600 ease-smooth group-hover:scale-105 motion-reduce:transition-none">
@@ -142,7 +142,7 @@ function GridView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: num
 
 function ListView({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: number) => void }) {
   return (
-    <ul className="overflow-hidden rounded-lg bg-card">
+    <ul className="overflow-hidden rounded-card bg-white shadow-dash-card">
       {items.map((item, index) => (
         <motion.li
           key={item.title}
@@ -308,7 +308,7 @@ export function ProjectGallery({ items, heading, headingId }: { items: GalleryIt
           </p>
         </div>
         <LayoutGroup id="gallery-view">
-          <div role="group" aria-label="Show as" className="flex rounded-lg bg-card p-1.5">
+          <div role="group" aria-label="Show as" className="flex rounded-full bg-dash-inset/85 p-1 shadow-[inset_0_1px_2px_rgb(21_21_21/0.06)]">
             {views.map(({ id, label, Icon }) => {
               const active = id === view;
               return (
@@ -318,11 +318,11 @@ export function ProjectGallery({ items, heading, headingId }: { items: GalleryIt
                   aria-pressed={active}
                   onClick={() => setView(id)}
                   className={cn(
-                    "relative flex h-9 items-center gap-2 rounded-sm px-4 text-small outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
-                    active ? "text-white" : "text-foreground hover:bg-muted",
+                    "relative flex h-8 items-center gap-2 rounded-full px-4 text-ui font-medium outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
+                    active ? "text-brand-ink" : "text-subtle-foreground hover:text-brand-ink",
                   )}
                 >
-                  {active ? <motion.span layoutId="gallery-view" transition={smooth(duration.settle)} className="absolute inset-0 rounded-sm bg-brand-ink" /> : null}
+                  {active ? <motion.span layoutId="gallery-view" transition={smooth(duration.settle)} className="absolute inset-0 rounded-full bg-white shadow-dash-raised" /> : null}
                   <Icon className="relative size-4" aria-hidden="true" />
                   <span className="relative">{label}</span>
                 </button>

@@ -209,10 +209,12 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
   const rows = details.map((row) => ({ label: row.label, value: row.value ?? (time || "–") }));
 
   return (
-    <section aria-labelledby="location-title" className="grid gap-4 rounded-xl bg-card p-4 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
+    <section aria-labelledby="location-title" className="grid gap-4 rounded-frame bg-white p-3 shadow-dash-card md:grid-cols-[22rem_minmax(0,1fr)] md:gap-0">
       <div className="flex flex-col items-start p-3 md:pr-6">
-        {/* A 44px ink line icon with no tile (page redesign, 2026-12-28 16:09). */}
-        <MapPin className="size-11 text-brand-ink" strokeWidth={1.2} aria-hidden="true" />
+        {/* Frost site (2027-01-02): the icon on a grey 44px tile, as the other cards. */}
+        <span className="grid size-11 place-items-center rounded-tile bg-dash-panel text-brand-ink">
+          <MapPin className="size-5.5" strokeWidth={1.6} aria-hidden="true" />
+        </span>
         <h2 id="location-title" className="mt-7 font-heading text-panel text-balance">
           {title}
         </h2>
@@ -220,15 +222,15 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
         <dl className="mt-5 grid md:mb-6 grid-cols-[6rem_minmax(0,1fr)] gap-y-1.5 text-small leading-5">
           {rows.map((row) => (
             <div key={row.label} className="contents">
-              <dt className="text-muted-foreground">{row.label}</dt>
-              <dd>{row.value}</dd>
+              <dt className="font-mono text-micro leading-5 tracking-[0.08em] text-subtle-foreground uppercase">{row.label}</dt>
+              <dd className="font-mono text-ui leading-5">{row.value}</dd>
             </div>
           ))}
         </dl>
         <button
           type="button"
           onClick={() => flyTo(MANILA, motionTokens.duration.reveal)}
-          className="smooth-btn mt-8 inline-flex h-10 items-center gap-2.5 rounded-md border border-border bg-card pr-4 pl-4 text-small font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card md:mt-auto"
+          className="smooth-btn mt-8 inline-flex h-10 items-center gap-2.5 rounded-full bg-white pr-4 pl-4 text-small font-medium shadow-dash-raised text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card md:mt-auto"
         >
           <ZoomIn className="size-5" aria-hidden="true" />
           {fly}
@@ -236,7 +238,7 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
       </div>
 
       {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. */}
-      <div className="relative h-80 overflow-hidden rounded-lg bg-brand-ink md:h-93.5">
+      <div className="relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-93.5">
         <div
           ref={panel}
           role="group"

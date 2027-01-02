@@ -12,8 +12,9 @@ type PageHeaderProps = {
 export function PageHeader({ id, eyebrow, title, intro, children }: PageHeaderProps) {
   return (
     <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 md:pt-24">
-      <p data-intro-item data-intro-reveal className="flex items-center gap-2.5 text-eyebrow uppercase">
-        <span className="size-1.5 rounded-full bg-brand-lime" aria-hidden="true" />
+      <p data-intro-item data-intro-reveal className="flex items-center gap-2 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">
+        {/* Lime dot with an ink ring: lime alone is invisible on light (dashboard rule). */}
+        <span className="size-2 rounded-full bg-brand-lime ring-[1.5px] ring-brand-ink" aria-hidden="true" />
         {eyebrow}
       </p>
       <h1 id={id} data-intro-title data-intro-reveal className="mt-6 max-w-[56rem] text-heading">

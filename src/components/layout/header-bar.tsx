@@ -23,7 +23,7 @@ export function HeaderBar({ children, className }: { children: React.ReactNode; 
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   // Pages that open on a dark band (home hero, the Work, Contact and About headers) start with the dark bar, so the first paint matches.
-  const [onInk, setOnInk] = useState(pathname === "/" || pathname === "/work" || pathname === "/contact" || pathname === "/about");
+  const [onInk, setOnInk] = useState(false);
 
   // Dark while the bar's middle line is inside a band.
   const measure = useCallback(() => {
@@ -64,7 +64,8 @@ export function HeaderBar({ children, className }: { children: React.ReactNode; 
       data-scrolled={scrolled || undefined}
       data-tone={onInk ? "ink" : undefined}
       className={cn(
-        "group/header bg-white/92 transition-[background-color,box-shadow] duration-1000 ease-smooth data-scrolled:shadow-soft-lg data-[tone=ink]:bg-ink-raised/96",
+        // Frost site (2027-01-02): the bar itself is clear; its capsules carry the surfaces, and a soft panel wash fades in on scroll.
+        "group/header bg-transparent transition-[background-color] duration-1000 ease-smooth data-scrolled:bg-dash-panel/70",
         className,
       )}
     >

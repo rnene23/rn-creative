@@ -17,12 +17,12 @@ export function WorksMosaic({ projects }: { projects: HomeCover[] }) {
           <Link
             href={project.href}
             aria-label={`${project.title}, ${project.category}`}
-            className="group/link block rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="group/link block rounded-card bg-white p-2 shadow-dash-card outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ProjectCard
               project={project}
               caption
-              className="aspect-[4/3] w-full rounded-xl"
+              className="aspect-[4/3] w-full rounded-[0.875rem]"
               sizes="(min-width: 1024px) 373px, (min-width: 640px) 50vw, 100vw"
             />
           </Link>

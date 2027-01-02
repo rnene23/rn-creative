@@ -26,13 +26,13 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <div className="relative isolate">
-        {/* The band starts at the top of the page (the header's margin plus its 60px), so it also fills the space behind the header. */}
-        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
-          <div className="ink-grid absolute inset-0 [--grid-rows:4]" />
+        {/* Frost site (2027-01-02): the band is a rounded dash-frame window, reaching up behind the clear header. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
+          <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
         <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-32 text-center md:pt-23.25 md:pb-45">
-          <h1 id="contact-title" data-intro-title data-intro-reveal className="text-display text-white">
+          <h1 id="contact-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             <span className="md:block">
               Let&apos;s{" "}
               {/* A 1.2em block on a 1.15 line, as on the Work page. Ink text: lime is only ever a background. */}
@@ -44,7 +44,7 @@ export default function ContactPage() {
             </span>{" "}
             <span className="md:block">that works</span>
           </h1>
-          <p data-intro-item data-intro-reveal className="mx-auto mt-5 max-w-[42rem] text-body text-white md:mt-1.5">
+          <p data-intro-item data-intro-reveal className="mx-auto mt-5 max-w-[42rem] text-body text-muted-foreground md:mt-1.5">
             {contact.intro.map((line, i) => (
               <span key={line} className="sm:block">
                 {i > 0 && " "}
@@ -113,12 +113,12 @@ type ContactCardProps = {
   children: React.ReactNode;
 };
 
-/** White card: a 44px ink line icon with no tile (page redesign, 2026-12-28 16:09), title, copy and a button at the bottom; 20px padding. */
+/** White card (Frost site, 2027-01-02: 20px corners, the dashboard card shadow, the icon on a grey 44px tile), title, copy and a button at the bottom; 20px padding. */
 function ContactCard({ icon: Icon, title, body, children }: ContactCardProps) {
   return (
-    <HoverCard className="flex h-full flex-col items-start rounded-lg bg-card p-5 md:min-h-62">
-      <HoverTile className="size-11 origin-center text-brand-ink">
-        <Icon className="size-11" strokeWidth={1.2} aria-hidden="true" />
+    <HoverCard className="flex h-full flex-col items-start rounded-card bg-white p-6 shadow-dash-card md:min-h-62">
+      <HoverTile className="grid size-11 origin-center place-items-center rounded-tile bg-dash-panel text-brand-ink">
+        <Icon className="size-5.5" strokeWidth={1.6} aria-hidden="true" />
       </HoverTile>
       <h2 className="mt-6 text-title">{title}</h2>
       <p className="mt-2 text-small text-muted-foreground">{body}</p>

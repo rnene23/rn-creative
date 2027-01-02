@@ -18,9 +18,9 @@ const ALL = "All work";
 function CardText({ project }: { project: Project }) {
   return (
     <>
-      <p className="mt-6 text-caption tracking-wide text-subtle-foreground uppercase">{project.services.join(" · ")}</p>
-      <h2 className="mt-2 text-title">{project.title}</h2>
-      <p className="mt-3 text-small text-muted-foreground">{project.summary}</p>
+      <p className="mt-5 px-3 font-mono text-micro tracking-[0.08em] text-subtle-foreground uppercase">{project.services.join(" · ")}</p>
+      <h2 className="mt-2 px-3 text-title text-brand-ink">{project.title}</h2>
+      <p className="mt-2.5 px-3 text-small leading-5 text-muted-foreground">{project.summary}</p>
     </>
   );
 }
@@ -29,7 +29,7 @@ function CardText({ project }: { project: Project }) {
 function CardImage({ project, zoom }: { project: Project; zoom: boolean }) {
   if (!project.image) {
     return (
-      <div className="relative aspect-[318/251] overflow-hidden rounded-md bg-muted">
+      <div className="relative aspect-[318/251] overflow-hidden rounded-[0.875rem] bg-dash-panel">
         <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-caption text-subtle-foreground">
           <ImageIcon className="size-3.5" aria-hidden="true" />
           Image needed
@@ -38,7 +38,7 @@ function CardImage({ project, zoom }: { project: Project; zoom: boolean }) {
     );
   }
   return (
-    <div className="relative aspect-[318/251] overflow-hidden rounded-md bg-muted">
+    <div className="relative aspect-[318/251] overflow-hidden rounded-[0.875rem] bg-dash-panel">
       <motion.div className="absolute inset-0" variants={zoom ? { hover: { scale: 1.05 } } : undefined} transition={smooth(duration.reveal)}>
         <FadeImage
           src={project.image.src}
@@ -59,7 +59,7 @@ function ButtonFace({ project }: { project: Project }) {
       <RollLabel>{project.cta}</RollLabel>
       <span
         aria-hidden="true"
-        className="grid size-6.5 place-items-center rounded-full bg-brand-lime text-brand-ink transition-colors duration-600 ease-smooth group-hover:bg-white group-focus-visible:bg-white"
+        className="grid size-7 place-items-center rounded-full bg-brand-lime text-brand-ink transition-colors duration-600 ease-smooth group-hover:bg-white group-focus-visible:bg-white"
       >
         <ArrowRight className="size-4 transition-transform duration-600 ease-smooth group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none" />
       </span>
@@ -67,7 +67,7 @@ function ButtonFace({ project }: { project: Project }) {
   );
 }
 
-const buttonStyles = "smooth-btn inline-flex h-12 items-center gap-2.5 rounded-md bg-brand-ink pr-3 pl-5 text-small font-semibold text-white";
+const buttonStyles = "smooth-btn inline-flex h-10 items-center gap-2.5 rounded-full bg-brand-ink pr-1.5 pl-4.5 text-small font-medium text-white shadow-dash-ink";
 
 /**
  * The ink "View projects" button with a lime arrow circle (Work.jpg, 2026-12-28 18:05). On card hover the circle
@@ -76,7 +76,7 @@ const buttonStyles = "smooth-btn inline-flex h-12 items-center gap-2.5 rounded-m
  */
 function CardButton({ project, live }: { project: Project; live: boolean }) {
   return (
-    <span className="mt-auto pt-5">
+    <span className="mt-auto px-3 pt-5">
       {live ? (
         <span className={buttonStyles}>
           <ButtonFace project={project} />
@@ -103,7 +103,7 @@ function WorkCard({ project }: { project: Project }) {
   // While the detail pages are hidden (content/projects.ts), the card is not a link: the button shows the "In build" pop-up; the card has no lift or zoom.
   if (!showWorkDetails) {
     return (
-      <div className="group flex h-full flex-col rounded-lg bg-card p-5">
+      <div className="group flex h-full flex-col rounded-card bg-white p-2 pb-5 shadow-dash-card">
         <CardImage project={project} zoom={false} />
         <CardText project={project} />
         <CardButton project={project} live={false} />
@@ -114,7 +114,7 @@ function WorkCard({ project }: { project: Project }) {
     <motion.div whileHover="hover" className="h-full">
       <Link
         href={projectHref(project.slug)}
-        className="smooth-card smooth-press group flex h-full flex-col rounded-lg bg-card p-5 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="smooth-card smooth-press group flex h-full flex-col rounded-card bg-white p-2 pb-5 shadow-dash-card outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         <CardImage project={project} zoom />
         <CardText project={project} />
@@ -147,7 +147,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
       <LayoutGroup>
         {/* Scrolls sideways on narrow screens rather than wrapping out of the pill. */}
         <div className="flex justify-center">
-          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-lg bg-card p-1.5">
+          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-full bg-dash-inset/85 p-1 shadow-[inset_0_1px_2px_rgb(21_21_21/0.06)] backdrop-blur-md">
             {filters.map((name) => {
               const active = name === filter;
               const count = projects.filter((project) => matches(project, name)).length;
@@ -158,15 +158,16 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
                   aria-pressed={active}
                   onClick={() => setFilter(name)}
                   className={cn(
-                    "relative h-9 shrink-0 rounded-tab px-5 text-small whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
-                    active ? "text-white" : "text-foreground hover:bg-muted",
+                    "relative h-9 shrink-0 rounded-full px-4.5 text-ui font-medium whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
+                    active ? "text-brand-ink" : "text-subtle-foreground hover:text-brand-ink",
                   )}
                 >
                   {active ? (
-                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-0 rounded-tab bg-brand-ink" />
+                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-0 rounded-full bg-white shadow-dash-raised" />
                   ) : null}
-                  <span className="relative">
-                    {name} ({count})
+                  <span className="relative flex items-center gap-1">
+                    {name}
+                    <sup className="font-mono text-micro text-subtle-foreground">{count}</sup>
                   </span>
                 </button>
               );
@@ -196,7 +197,7 @@ export function WorkGrid({ projects, services }: { projects: Project[]; services
             <button
               type="button"
               onClick={() => setFilter(ALL)}
-              className="smooth-btn mt-6 inline-flex h-12 items-center rounded-md bg-brand-ink px-5 text-small font-semibold text-white outline-none focus-visible:ring-3 focus-visible:ring-ring"
+              className="smooth-btn mt-6 inline-flex h-10 items-center rounded-full bg-brand-ink px-5 text-small font-medium text-white shadow-dash-ink outline-none focus-visible:ring-3 focus-visible:ring-ring"
             >
               <RollLabel>View all work</RollLabel>
             </button>

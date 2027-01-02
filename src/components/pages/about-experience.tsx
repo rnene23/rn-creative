@@ -46,7 +46,8 @@ function Badge({ number, current }: { number: number; current: boolean }) {
     <span
       className={cn(
         "flex size-5 shrink-0 items-center justify-center rounded-full text-caption font-semibold",
-        current ? "bg-brand-ink text-brand-lime" : "bg-brand-lime text-brand-ink",
+        "font-mono",
+        current ? "bg-brand-ink text-brand-lime" : "bg-white text-brand-ink shadow-dash-raised",
       )}
     >
       {number}
@@ -57,7 +58,7 @@ function Badge({ number, current }: { number: number; current: boolean }) {
 /**
  * Work experience, option D "Overlap lanes" (chosen 2026-12-28): a year axis
  * with a line per year and a lane for each set of jobs that run at the same
- * time. Current jobs are lime, past ones are lime outlines, and each bar wipes
+ * time. Frost site (2027-01-02): current jobs are lime fills, past ones grey pills, on a white card, and each bar wipes
  * open from its start year. The numbered cards below hold the details and are
  * what screen readers get; the chart only repeats them, so it is hidden from
  * them. Below md the chart is too narrow for its years, so only the cards show.
@@ -67,26 +68,26 @@ export function AboutExperience() {
     <>
       <Reveal>
         {/* Redesign (2026-12-27 23:36): a 96px italic title in faint grey (white at 18%, #3e3e3e as measured), chosen by the user on 2026-12-28 although it reads faintly. */}
-        <h2 id="about-experience" className="text-section text-white/18 italic">
+        <h2 id="about-experience" className="text-section text-brand-ink">
           <GhostType text={experience.title} />
         </h2>
-        <p className="mt-4 max-w-[36rem] text-body text-white/70">{experience.intro}</p>
+        <p className="mt-4 max-w-[36rem] text-body text-muted-foreground">{experience.intro}</p>
       </Reveal>
 
       <Reveal className="relative mt-10 max-md:hidden">
         <div aria-hidden="true">
           <div className="pointer-events-none absolute inset-0 grid" style={yearGrid}>
             {years.map((year) => (
-              <span key={year} className="border-l border-white/10 last:border-r" />
+              <span key={year} className="border-l border-dash-line last:border-r" />
             ))}
           </div>
 
           <div
-            className="relative grid pb-3 text-center text-small font-semibold text-white/40"
+            className="relative grid pb-3 text-center font-mono text-micro tracking-[0.08em] text-subtle-foreground"
             style={yearGrid}
           >
             {years.map((year) => (
-              <span key={year} className={cn(year === experience.to && "text-white")}>
+              <span key={year} className={cn(year === experience.to && "text-brand-ink")}>
                 {year}
               </span>
             ))}
@@ -103,11 +104,11 @@ export function AboutExperience() {
                   key={job.company}
                   order={order}
                   className={cn(
-                    "mx-1 flex min-w-0 items-center gap-2 rounded-md px-2.5 text-small font-semibold",
+                    "mx-1 flex min-w-0 items-center gap-2 rounded-full px-1.5 text-ui font-medium",
                     span === 1 && "justify-center",
                     isCurrent(job)
                       ? "bg-brand-lime text-brand-ink"
-                      : "border-[1.5px] border-brand-lime text-white",
+                      : "bg-dash-inset text-brand-ink",
                   )}
                   style={{
                     gridRow: lane + 1,
@@ -130,19 +131,19 @@ export function AboutExperience() {
         {experience.jobs.map((job, index) => (
           <StaggerItem
             key={job.company}
-            className="flex flex-col gap-1.5 rounded-tile bg-ink-raised p-4"
+            className="flex flex-col gap-1.5 rounded-xl bg-dash-panel p-4"
           >
             <p
               className={cn(
-                "text-caption font-semibold",
-                isCurrent(job) ? "text-brand-lime" : "text-white/55",
+                "flex items-center gap-1.5 font-mono text-micro tracking-[0.06em] text-subtle-foreground uppercase",
               )}
             >
+              {isCurrent(job) ? <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-lime ring-[1.5px] ring-brand-ink" /> : null}
               {index + 1} · {yearSpan(job)}
               {isCurrent(job) ? " · Current" : null}
             </p>
-            <p className="text-body font-semibold">{job.company}</p>
-            <p className="text-small text-white/60">{job.role}</p>
+            <p className="text-body font-medium text-brand-ink">{job.company}</p>
+            <p className="text-small text-muted-foreground">{job.role}</p>
           </StaggerItem>
         ))}
       </StaggerList>

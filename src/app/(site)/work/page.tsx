@@ -24,13 +24,13 @@ export default function WorkPage() {
   return (
     <PageTransition>
       <div className="relative isolate">
-        {/* The band starts at the top of the page (the header's margin plus its 60px), so it also fills the space behind the header. */}
-        <div aria-hidden="true" data-header-ink className="pointer-events-none absolute inset-x-0 -top-header bottom-0 -z-10 overflow-hidden bg-ink-band">
-          <div className="ink-grid absolute inset-0 [--grid-rows:4]" />
+        {/* Frost site (2027-01-02): the band is a rounded dash-frame window, reaching up behind the clear header. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
+          <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
         </div>
 
         <PageIntro className="mx-auto w-[calc(100%-2rem)] max-w-content pt-16 pb-30 text-center md:pt-27.75 md:pb-43">
-          <h1 id="work-title" data-intro-title data-intro-reveal className="text-display text-white">
+          <h1 id="work-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             {/* "The work behind the design." (copy guide v2.0) in the Work.jpg treatment: a lime block on one word, the second line in outline. */}
             <span className="md:block">
               The{" "}
@@ -44,7 +44,7 @@ export default function WorkPage() {
             {/* Outline, as the home hero's "that work." (page redesign, 2026-12-28 16:09). */}
             <span className="text-outline md:block">the design.</span>
           </h1>
-          <p data-intro-item data-intro-reveal className="mx-auto mt-6 max-w-[42rem] text-body text-white/85">
+          <p data-intro-item data-intro-reveal className="mx-auto mt-6 max-w-[42rem] text-body text-muted-foreground">
             Explore my work across digital products, websites and graphic design, including how I approach design problems.
           </p>
         </PageIntro>
