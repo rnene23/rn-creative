@@ -142,8 +142,8 @@ Shared values are in `src/components/motion/tokens.ts`. Use them instead of new 
 | Hero inspect mode | Hovering a hero part marked `data-inspect` (headline, highlights, intro, both buttons, slider) selects it as in a design tool: an ink box with corner handles, its name and style ("Primary button · 48px pill · Inter 600, 14"), its size in lime, and the spacing to its nearest neighbours. Read live from the page. Mouse and trackpad only; the box jumps instead of gliding with reduced motion. Chosen 2026-12-27 (option K); the version on every button was reverted the same day | Canvas + GSAP ticker | `motion/inspect-overlay.tsx` (mounted once in `app/layout.tsx`) |
 | Page headers (Work, case study, About, Contact) | Title words rise out of a mask and untilt (4°); eyebrow, intro and meta rise after it | GSAP (SplitText) | `motion/page-intro.tsx`, `pages/page-header.tsx` |
 | Section titles (ghost fill) | Each section title (home, About, case study sections, the contact panel) sits in a faint tint of its own colour and fills letter by letter behind a caret once 60% of it is in view, 45-100ms a letter at the preview's pace (not doubled); the caret blinks 1.4s, then goes. Reduced motion or no script: filled at once. Page hero titles keep their own intro. Chosen 2026-12-28 (option G) | React + CSS (`[data-ghost-letter]` in globals.css) | `motion/ghost-type.tsx` |
-| Work filter | The ink pill slides to the chosen chip; cards leave, enter and rearrange with layout animation | Motion (`layoutId`, `layout`, `AnimatePresence`) | `pages/work-grid.tsx` |
-| Work cards | Lift with a soft shadow, press on click, picture zoom. Filter chips lift; the ink pill glides (1s) | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
+| Work grid | Cards rise in one by one on page load (the filter was removed, 2027-01-02) | Motion | `pages/work-grid.tsx` |
+| Work cards | Lift with a soft shadow, press on click, picture zoom | CSS (`smooth-card`), Motion | `pages/work-grid.tsx` |
 | Case study progress | Ink bar along the top fills as you read | Motion (`useScroll`, `useSpring`) | `motion/reading-progress.tsx` |
 | Case study cover | Inset wipe and zoom as it scrolls in (same scene as the home case study) | GSAP (ScrollTrigger) | `CaseStudyScene` |
 | Case study sections | Titles stick on the left while the content reveals on the right | CSS sticky + Motion | `app/(site)/work/[slug]/page.tsx` |
@@ -206,7 +206,7 @@ From `public/images/Home.jpg`, `Work.jpg`, `About.jpg`, `Contact.jpg` and `Have 
 
 - **All pages:** the header's contents sit in the content column. The footer is the new ink footer (see Components). The light `page-grid` shows behind the lower home sections (process and contact), the Work cards, the About tools and the Contact cards; no longer behind the home case study.
 - **Home:** the covers run above the outline names strip (1.5px outline now, as the section titles). "Creative services" is solid again; "Case study" is in outline. "Have a project in mind?" is a white card (`rounded-2xl`, 18px padding): the title (`text-hero`, two lines), copy and buttons ("Request my resume" in the new `outline-ink` pill) on the left, and the four-step project brief on ink (400 x 400px, `rounded-lg`) on the right. The brief: Step n of 4 with four bars; What do you need? (the four services, one or more); When would you like to start? (As soon as possible, 1 to 3 weeks, 1 to 3 months, Just exploring); Message (optional); Ready to send? (a summary). Next stays off until a choice is made; "Send an email" opens the visitor's email app with the brief filled in (no email service). The lime R and the portrait are gone from the home page; `LogoMark` is no longer used.
-- **Work:** "real problems" is in white outline; the filter bar sits inside the band, 34px above its bottom edge (Work.jpg, 16:37), with the cards 120px below the band.
+- **Work:** "real problems" is in white outline; the filter bar sits inside the band, 34px above its bottom edge (Work.jpg, 16:37), with the cards 120px below the band. (The band and the filter bar were removed on 2027-01-02.)
 - **About:** "Designer first" is in outline and both bios are italic. What I do has an intro and the home page's four cards (Front-end on ink); `ServicesPanel` was removed. "How I work" is in outline, right-aligned, with an intro; its cards show a 40px line icon with no tile. "Tech" solid and "stacked" in italic outline, with an intro; the ink Design card's chips have lime labels, and the white cards' ink tiles have white icons. Design tools reordered: Figma, Adobe XD, Adobe Photoshop, Adobe Illustrator, Balsamiq, Canva.
 - **Contact:** "build something" is an ink outline on the lime block. The cards and the location card show a 44px line icon with no tile.
 - Kept against the screens: the pause button, the written copy where the screens show placeholder text (section intros, brief hints), and "Contact" as the footer's third label (the screen repeats "Pages").
@@ -216,7 +216,7 @@ From `public/images/Home.jpg`, `Work.jpg`, `About.jpg`, `Contact.jpg` and `Have 
 The text on every page follows `public/images/RN Creative - Website Copy and Implementation Guide.md`. The hero headlines were kept as they were, at the user's request. Layout changes that came with it:
 
 - Home: a "View all projects" link under the works mosaic, and a discipline line over the case study title. The brief's Next button reads "Continue".
-- Work: each card shows its discipline tags, title, product type, summary and a "View project" link. The filters are All work, UX/UI Design, Graphic Design and Front-End Development (2026-12-29), all shown even when a filter has no work yet. The six current projects stay (the user's call); the guide's proposed list is not used.
+- Work: each card shows its discipline tags, title, product type, summary and a "View project" link. The filters (All work, UX/UI Design, Graphic Design and Front-End Development, 2026-12-29) were removed on 2027-01-02: every project shows at once, and the services remain as the cards' tags. The six current projects stay (the user's call); the guide's proposed list is not used.
 - About: My expertise and How I work have their own card text (Home's icons and titles). Work experience has an intro and a "Request my resume" link. Tools & technologies has four groups, the last one "Other tools" with WordPress. Recognition is not added until the awards are confirmed.
 - Contact: the location card has a description and Location, Local time, Time zone and Work setup rows; the coordinates are gone.
 - Footer: the third column is "Get in touch", and the location reads UTC+8.
@@ -251,16 +251,16 @@ Below lg the sidebar is hidden and the places scroll across the top of the panel
 
 The public pages take on the dashboard's Frost look (public/images/Dashboard), for review before it replaces the ink design.
 
-- **Surfaces.** The page is `bg-dash-panel`. The bands that were ink (home hero, Work, Contact, project pages) are
-  rounded `bg-dash-frame` windows, 8 to 12px in from the edges, with a faint `frost-grid` (`--frost-line`). The About
-  hero keeps its design/build split inside the same window. The footer is a frame holding a white card.
+- **Surfaces.** The page is `bg-dash-panel`. The bands that were ink (home hero, project pages) are
+  rounded `bg-dash-frame` windows (Work's and Contact's were removed on 2027-01-02: their titles sit on the page colour), 8 to 12px in from the edges, with a faint `frost-grid` (`--frost-line`). The About
+  hero keeps its design/build split inside the same window. The footer is a white card (its grey frame was removed 2027-01-02).
 - **Band column.** Content inside a band (and the header) uses `band-column`: 24px of page margin, 32px from 640px,
   so it sits 16 to 20px inside the window on small and mid screens, and the 1120px content width on wide ones.
 - **Cards.** White, `rounded-card` (20px), `shadow-dash-card`, no borders. Icons sit on a 44px `rounded-tile`: grey
   (`bg-dash-panel`) with an ink icon, or ink with a lime icon for the one highlighted card.
 - **Header.** A clear bar with floating parts: the nav is a segmented control (`bg-dash-panel/95` track, white raised
   pill on the current page, gliding with Motion), a white round theme toggle and the ink CTA. It has no dark tone any
-  more. The Work filter and the gallery view switch are the same control, on a sunken track (`shadow-dash-track`).
+  more. The gallery view switch sits on a sunken track (`shadow-dash-track`); the Work filter, the same control, was removed on 2027-01-02.
 - **Buttons.** Full pills. Ink with `shadow-dash-ink` and a lime arrow circle is the primary; white with
   `shadow-dash-raised` is the secondary. Lime stays a fill with ink text: the title highlights and small marks.
 - **Type.** Headings are medium (500) with tighter tracking; eyebrows, categories, labels and facts use the mono

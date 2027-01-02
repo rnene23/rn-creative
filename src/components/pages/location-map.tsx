@@ -237,8 +237,9 @@ export function LocationCard({ title, description, timeZone, details, fly }: Loc
         </button>
       </div>
 
-      {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. */}
-      <div className="keep-light relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-93.5">
+      {/* Dark map panel (the rest of the card stays light): ink sea, faint white land, lime pin. From md it fills the
+          card's height, so the card's 12px padding shows the same above and below it (2027-01-02). */}
+      <div className="keep-light relative h-80 overflow-hidden rounded-card bg-brand-ink md:h-auto md:min-h-93.5">
         <div
           ref={panel}
           role="group"

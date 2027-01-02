@@ -1,18 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ImageIcon } from "lucide-react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { projectHref, showWorkDetails, type Project, type ProjectService } from "@/content/projects";
-import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
+import { projectHref, showWorkDetails, type Project } from "@/content/projects";
 import { motionTokens, smooth } from "@/components/motion/tokens";
 import { FadeImage } from "@/components/ui/fade-image";
 import { RollLabel } from "@/components/ui/roll-label";
 import { ComingSoonButton } from "@/components/ui/coming-soon";
 
 const { duration, stagger } = motionTokens;
-const ALL = "All work";
 
 /** The card's text: tags, title and description (the type line under the title was removed, 2026-12-29). */
 function CardText({ project }: { project: Project }) {
@@ -125,85 +122,23 @@ function WorkCard({ project }: { project: Project }) {
 }
 
 /**
- * Filterable project grid. The filters sit in one white box (14px corners);
- * the active one is an ink box that slides between them. Cards rearrange with layout
- * animation as the filter changes. A project can match several services.
+ * The project grid: every project at once (the filter bar was removed, 2027-01-02). Cards rise in one by one on page
+ * load.
  */
-export function WorkGrid({ projects, services }: { projects: Project[]; services: readonly ProjectService[] }) {
-  const [filter, setFilter] = useState<string>(ALL);
-  // Cards enter one by one on page load; after that, filter changes are immediate.
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setEntered(true), 2600);
-    return () => clearTimeout(timer);
-  }, []);
-  const matches = (project: Project, name: string) => name === ALL || project.services.includes(name as ProjectService);
-  const shown = projects.filter((project) => matches(project, filter));
-  // Every service is a filter, even one with no work yet (2026-12-29); counts come from the entries themselves.
-  const filters = [ALL, ...services];
-
+export function WorkGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="mx-auto w-[calc(100%-2rem)] max-w-content">
-      <LayoutGroup>
-        {/* Scrolls sideways on narrow screens rather than wrapping out of the pill. */}
-        <div className="flex justify-center">
-          <div role="group" aria-label="Filter projects" className="flex max-w-full overflow-x-auto rounded-full bg-dash-inset/85 p-1 shadow-dash-track backdrop-blur-md">
-            {filters.map((name) => {
-              const active = name === filter;
-              const count = projects.filter((project) => matches(project, name)).length;
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(name)}
-                  className={cn(
-                    "relative h-9 shrink-0 rounded-full px-4.5 text-ui font-medium whitespace-nowrap outline-none transition-colors duration-600 ease-smooth focus-visible:ring-3 focus-visible:ring-ring",
-                    active ? "text-brand-ink" : "text-subtle-foreground hover:text-brand-ink",
-                  )}
-                >
-                  {active ? (
-                    <motion.span layoutId="work-filter" transition={smooth(duration.settle)} className="absolute inset-0 rounded-full bg-white shadow-dash-raised" />
-                  ) : null}
-                  <span className="relative flex items-center gap-1">
-                    {name}
-                    <sup className="font-mono text-micro text-subtle-foreground">{count}</sup>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <motion.ul layout className="mt-12 grid md:mt-32.5 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-          <AnimatePresence mode="popLayout" initial={true}>
-            {shown.map((project, index) => (
-              <motion.li
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, y: 32, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1, transition: smooth(duration.reveal, entered ? 0 : 0.3 + index * stagger * 0.75) }}
-                exit={{ opacity: 0, scale: 0.95, transition: smooth(duration.button * 0.67) }}
-                transition={smooth(duration.reveal * 0.75)}
-              >
-                <WorkCard project={project} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
-        {shown.length ? null : (
-          <div className="mt-12 text-center md:mt-32.5">
-            <p className="text-body text-muted-foreground">No work in this category yet.</p>
-            <button
-              type="button"
-              onClick={() => setFilter(ALL)}
-              className="smooth-btn mt-6 inline-flex h-10 items-center rounded-full bg-brand-ink px-5 text-small font-medium text-white shadow-dash-ink outline-none focus-visible:ring-3 focus-visible:ring-ring"
-            >
-              <RollLabel>View all work</RollLabel>
-            </button>
-          </div>
-        )}
-      </LayoutGroup>
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, index) => (
+          <motion.li
+            key={project.slug}
+            initial={{ opacity: 0, y: 32, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: smooth(duration.reveal, 0.3 + index * stagger * 0.75) }}
+          >
+            <WorkCard project={project} />
+          </motion.li>
+        ))}
+      </ul>
     </div>
   );
 }

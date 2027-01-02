@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 /**
  * Contact, laid out as public/images/Contact.jpg (redesign, 2026-12-27 23:36), in the Frost look (2027-01-02): the
- * Work page's rounded dash-frame band (frost-grid) holds the centred 96px title and intro. Three white cards in a row (For employers, For
- * clients, Email) start 67px over the band's bottom edge; the location card
+ * centred 96px title and intro on the page colour (the band behind the header was removed, 2027-01-02, as on Work),
+ * then three white cards in a row (For employers, For clients, Email); the location card
  * (details beside a zoomable map, option E of the map canvas) follows 24px below.
  * No form: sending one needs an email service, which is not approved, so
  * every action is a mailto link.
@@ -25,12 +25,7 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <div className="relative isolate">
-        {/* Frost site (2027-01-02): the band is a rounded dash-frame window, reaching up behind the clear header. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 -top-[calc(var(--spacing-header)-0.5rem)] bottom-0 -z-10 overflow-hidden rounded-frame bg-dash-frame sm:inset-x-3 sm:-top-[calc(var(--spacing-header)-0.75rem)]">
-          <div className="frost-grid absolute inset-0 [--grid-rows:4]" />
-        </div>
-
-        <PageIntro className="band-column pt-16 pb-32 text-center md:pt-23.25 md:pb-45">
+        <PageIntro className="band-column pt-16 pb-12 text-center md:pt-23.25 md:pb-20">
           <h1 id="contact-title" data-intro-title data-intro-reveal className="text-display text-brand-ink">
             <span className="md:block">
               Let&apos;s{" "}
@@ -58,7 +53,7 @@ export default function ContactPage() {
       <div className="relative isolate">
       <div aria-hidden="true" className="page-grid pointer-events-none absolute inset-x-0 top-0 -bottom-25 -z-10" />
       <div className="mx-auto mb-10 w-[calc(100%-2rem)] max-w-content lg:mb-0">
-        <StaggerList className="relative -mt-16.75 grid items-stretch gap-6 md:grid-cols-3">
+        <StaggerList className="relative grid items-stretch gap-6 md:grid-cols-3">
           <StaggerItem>
             <ContactCard icon={Handshake} title={employers.title} body={employers.body}>
               <ArrowLink href={employers.cta.href} tone="ink">
